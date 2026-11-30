@@ -87,6 +87,8 @@ def ayarlar() -> dict:
             "coin_oran": float(os.getenv("CARRY_ALSAT_COIN_ORAN", "0.10") or 0.10),     # coin başına büyüklük ≤ özkaynağın %10'u
             "zarar_ekle": int(os.getenv("CARRY_ALSAT_ZARAR_EKLE", "1") or 1),            # zarardaki pozisyona en fazla 1 ekleme
             "kaldirac": int(os.getenv("CARRY_ALSAT_KALDIRAC", "3") or 3),               # yeni pozisyonda izole marjin + 3x
+            # madde 918: izole + kaldıraç koruma kurallarından AYRI, varsayılan AÇIK (kullanıcı isteği); CARRY_ALSAT_IZOLE=0 kapatır
+            "izole": os.getenv("CARRY_ALSAT_IZOLE", "1").strip() not in ("0", "false", "False"),
             "koruma_dosya": os.getenv("CARRY_ALSAT_KORUMA_DOSYA", os.path.join("defter", "alsat_koruma.json")),
             "donem": os.getenv("CARRY_ALSAT_DONEM", os.path.join("defter", "alsat_donem.json")),   # madde 913: hesap sıfırlanınca yeni dönem
             "gecis_kisit": os.getenv("CARRY_ALSAT_GECIS", "1").strip() not in ("0", "false", "False"),
@@ -158,10 +160,11 @@ class Kapi:
             except Exception:
                 sem = []
         kor = None
+        izole = {"kaldirac": a["kaldirac"]} if a.get("ayri") and a.get("izole") else None
         if self._koruma_acik():
             kor = {"stop_zorunlu": bool(a.get("stop_zorunlu")), "stop_max": a["stop_max"], "coin_oran": a["coin_oran"], "zarar_ekle": a["zarar_ekle"], "kaldirac": a["kaldirac"]}
         return {"acik": neden is None, "neden": neden, "mod": a["mod"], "max_usd": a["max_usd"], "pin_var": bool(a["pin"]), "semboller": sem,
-                "ayri": bool(a.get("ayri")), "gecis": not a.get("ayri") and bool(a.get("gecis_kisit")), "koruma": kor}
+                "ayri": bool(a.get("ayri")), "gecis": not a.get("ayri") and bool(a.get("gecis_kisit")), "koruma": kor, "izole": izole}
 
     # ------------------------------------------------------------ MADDE 912: koruma kuralları
     def _koruma_acik(self) -> bool:
@@ -486,7 +489,7 @@ class Kapi:
             self._elle_isaret(sem)      # emirden ÖNCE: tur sürüyorsa bot bu coine dokunmasın
             kor = o.get("koruma") or {}
             izole_hata = None
-            if kor.get("yeni_poz") and not o["pozisyon"]["adet"]:   # madde 912: sıfırdan açılan pozisyon izole + düşük kaldıraç
+            if self.ayar.get("ayri") and self.ayar.get("izole") and not o["pozisyon"]["adet"]:   # madde 912/918: sıfırdan açılan pozisyon izole + düşük kaldıraç
                 izole_hata = self._izole_kur(sem)
             yon = "BUY" if o["yon"] == "L" else "SELL"
             kw = dict(symbol=sem, side=yon, quantity=o["adet"], newClientOrderId=_cid())
