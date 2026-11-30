@@ -81,6 +81,7 @@ def ayarlar() -> dict:
             "not": os.getenv("CARRY_ALSAT_NOT", os.path.join("defter", "alsat_not.json")),   # madde 904
             # MADDE 912: al-sat koruma kuralları (30 Kas likidasyonu sonrası; yalnız ayrı hesapta). CARRY_ALSAT_KORUMA=0 hepsini kapatır.
             "koruma": os.getenv("CARRY_ALSAT_KORUMA", "1").strip() not in ("0", "false", "False"),
+            "stop_zorunlu": _env_bool("CARRY_ALSAT_STOP_ZORUNLU"),                     # madde 915: kullanıcı isteğiyle varsayılan KAPALI
             "stop_max": float(os.getenv("CARRY_ALSAT_STOP_MAX", "0.25") or 0.25),       # stop fiyattan en fazla %25 uzakta
             "coin_oran": float(os.getenv("CARRY_ALSAT_COIN_ORAN", "0.10") or 0.10),     # coin başına büyüklük ≤ özkaynağın %10'u
             "zarar_ekle": int(os.getenv("CARRY_ALSAT_ZARAR_EKLE", "1") or 1),            # zarardaki pozisyona en fazla 1 ekleme
@@ -157,7 +158,7 @@ class Kapi:
                 sem = []
         kor = None
         if self._koruma_acik():
-            kor = {"stop_max": a["stop_max"], "coin_oran": a["coin_oran"], "zarar_ekle": a["zarar_ekle"], "kaldirac": a["kaldirac"]}
+            kor = {"stop_zorunlu": bool(a.get("stop_zorunlu")), "stop_max": a["stop_max"], "coin_oran": a["coin_oran"], "zarar_ekle": a["zarar_ekle"], "kaldirac": a["kaldirac"]}
         return {"acik": neden is None, "neden": neden, "mod": a["mod"], "max_usd": a["max_usd"], "pin_var": bool(a["pin"]), "semboller": sem,
                 "ayri": bool(a.get("ayri")), "gecis": not a.get("ayri") and bool(a.get("gecis_kisit")), "koruma": kor}
 
@@ -204,7 +205,7 @@ class Kapi:
         yeni_poz = p == 0 or (yeni != 0 and (yeni > 0) != (p > 0))      # sıfırdan ya da ters yöne çeviren
         if not yeni_poz and abs(yeni) <= abs(p) + 1e-12:
             return {"buyutur": False}
-        stop_var = (not yeni_poz) and self._genel_stop_var(sem)
+        stop_var = (not a.get("stop_zorunlu")) or ((not yeni_poz) and self._genel_stop_var(sem))   # madde 915
         if o["tip"] == "LIMIT" and not stop_var:
             raise Hata("Koruma: limit emirde stop emir dolunca konamadığı için yeni pozisyon / ekleme limit emirle açılmıyor. "
                        "Piyasa emri + stop kullan ya da önce pozisyona stop koy.", 403)
@@ -213,7 +214,7 @@ class Kapi:
                 raise Hata("Koruma: stop zorunlu. 'TP / stop ekle'yi açıp stop fiyatı gir "
                            f"(fiyattan en fazla %{a['stop_max'] * 100:g} uzakta).", 403)
             raise Hata("Koruma: bu pozisyonda stop yok, stop'suz pozisyona ekleme yapılmaz. Önce 'Pozisyon' sekmesinden stop koy.", 403)
-        if o["sl"] is not None and abs(o["sl"] / o["fiyat"] - 1) > a["stop_max"] + 1e-9:
+        if a.get("stop_zorunlu") and o["sl"] is not None and abs(o["sl"] / o["fiyat"] - 1) > a["stop_max"] + 1e-9:
             raise Hata(f"Koruma: stop fiyattan en fazla %{a['stop_max'] * 100:g} uzakta olabilir "
                        f"(girilen %{abs(o['sl'] / o['fiyat'] - 1) * 100:.1f}).", 403)
         oz = _hesap_ozet(self.ic)["ozkaynak"]

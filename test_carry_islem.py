@@ -598,7 +598,7 @@ kontrol("904: ayrı hesap değilken not yok", hata_mi(lambda: k_n.not_kaydet({"s
 print("23) koruma / dönem / risk")
 d12 = tempfile.mkdtemp()
 def k12(oz=1000.0, **ek):
-    ek.setdefault("koruma", True)
+    ek.setdefault("koruma", True); ek.setdefault("stop_zorunlu", True)
     k, ic, bil = yeni(ayri=True, stop_max=0.25, coin_oran=0.10, zarar_ekle=1, kaldirac=3,
                       koruma_dosya=os.path.join(d12, "kor.json"), donem=os.path.join(d12, "donem.json"),
                       parca=os.path.join(d12, "parca.json"), defter=os.path.join(d12, "pi.jsonl"), anlik=os.path.join(d12, "anlik.jsonl"), **ek)
@@ -639,6 +639,11 @@ kontrol("912: stop'suz pozisyona ekleme reddedilir (Pozisyon sekmesi)", hata_mi(
 k_k, ic_k, _ = k12(koruma=False)
 k_k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 150, "pin": P})
 kontrol("912: CARRY_ALSAT_KORUMA=0 → eski davranış", ic_k.poz.get("AKEUSDT") == -150 and not ic_k.marjin)
+k_s, ic_s, _ = k12(stop_zorunlu=False)
+k_s.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 50, "pin": P})
+k_s.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 20, "tip": "LIMIT", "fiyat": 1.05, "pin": P})
+kontrol("915: stop zorunlu değilken stopsuz piyasa + limit emir geçer, coin sınırı sürer", ic_s.poz.get("AKEUSDT") == -50
+        and hata_mi(lambda: k_s.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 80, "pin": P}), "100 $", 403))
 k_a, ic_a, _ = yeni(koruma=True)
 kontrol("912: ayrı hesap değilken koruma uygulanmaz", not k_a._koruma_acik() and k_a.durum()["koruma"] is None)
 # risk bildirimi
