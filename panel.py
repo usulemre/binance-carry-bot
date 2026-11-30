@@ -2114,7 +2114,7 @@ async function islIstek(yol, govde){
 }
 function islAc(s, yon){
   const yer = k => { try { return localStorage.getItem(k); } catch(_){ return null; } };
-  ISL = {s, yon: yon || "L", usd: Math.min(50, (ISL_DURUM||{}).max_usd||50), boyut: "usd", risk: 5, tip:"MARKET", fiyat:"", tp:"", sl:"", tpsl: false,
+  ISL = {s, yon: yon || "L", usd: Math.min(50, (ISL_DURUM||{}).max_usd||50), boyut: "usd", risk: 5, tip:"MARKET", fiyat:"", tp:"", sl:"", tpsl: !!(ISL_DURUM||{}).koruma,
          pin:"", poz:null, oniz:null, msj:null, mesgul:false, gor: yon ? "emir" : "poz", adim: null,
          aralik: yer("carry_isl_ar") || "1h", gtur: yer("carry_isl_gt") || "mum"};
   const el = $("#sheet"); el.hidden = false;
@@ -2740,7 +2740,7 @@ function islCiz(){
             <div class="ichip">${[25,50,100,200].filter(v=>v<=(D.max_usd||200)).map(v=>`<button class="${+I.usd==v?"on":""}" onclick="islAyar('usd',${v});islCiz()">${v} $</button>`).join("")}</div>`}
         ${varPoz ? (riskMod ? `<input inputmode="decimal" placeholder="Stop fiyatı (risk buna göre)" aria-label="Stop fiyatı" value="${islGos(I.sl)}" oninput="islAyar('sl',this.value)">${hz("sl",[3,5,10])}` : "")
             + `<p class="ion k">Ekleme sonrası mevcut TP / stop toplam adede göre güncellenir; fiyatlarını Pozisyon'dan değiştirirsin.</p>`
-          : `<button class="iacil ${tpslAcik?"on":""}" onclick="ISL.tpsl=!ISL.tpsl;ISL.oniz=null;islCiz()" ${riskMod?"disabled":""}><span>TP / stop ekle</span><i class="${tpslAcik?"":"oner"}">${tpslAcik?"açık":"kapalı · stop önerilir"}</i></button>
+          : `<button class="iacil ${tpslAcik?"on":""}" onclick="ISL.tpsl=!ISL.tpsl;ISL.oniz=null;islCiz()" ${riskMod?"disabled":""}><span>TP / stop ekle</span><i class="${tpslAcik?"":"oner"}">${tpslAcik?"açık":((ISL_DURUM||{}).koruma?"kapalı · stop zorunlu":"kapalı · stop önerilir")}</i></button>
             ${tpslAcik ? `<div class="iki"><div><input inputmode="decimal" placeholder="TP fiyatı" aria-label="TP fiyatı" value="${islGos(I.tp)}" oninput="islAyar('tp',this.value)">${hz("tp",[3,5,10])}</div>
               <div><input inputmode="decimal" placeholder="Stop fiyatı" aria-label="Stop fiyatı" value="${islGos(I.sl)}" oninput="islAyar('sl',this.value)">${hz("sl",[3,5,10])}</div></div>` : ""}`}
         <div id="isluyr">${islUyari()}</div><div id="isltah">${islTahminMetin()}</div>`;

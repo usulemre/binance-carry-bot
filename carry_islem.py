@@ -79,6 +79,14 @@ def ayarlar() -> dict:
             "anlik": os.getenv("CARRY_ALSAT_ANLIK", os.path.join("defter", "alsat_anlik.jsonl")),
             "parca": os.getenv("CARRY_ALSAT_PARCA", os.path.join("defter", "alsat_parca.json")),   # madde 862
             "not": os.getenv("CARRY_ALSAT_NOT", os.path.join("defter", "alsat_not.json")),   # madde 904
+            # MADDE 912: al-sat koruma kuralları (30 Kas likidasyonu sonrası; yalnız ayrı hesapta). CARRY_ALSAT_KORUMA=0 hepsini kapatır.
+            "koruma": os.getenv("CARRY_ALSAT_KORUMA", "1").strip() not in ("0", "false", "False"),
+            "stop_max": float(os.getenv("CARRY_ALSAT_STOP_MAX", "0.25") or 0.25),       # stop fiyattan en fazla %25 uzakta
+            "coin_oran": float(os.getenv("CARRY_ALSAT_COIN_ORAN", "0.10") or 0.10),     # coin başına büyüklük ≤ özkaynağın %10'u
+            "zarar_ekle": int(os.getenv("CARRY_ALSAT_ZARAR_EKLE", "1") or 1),            # zarardaki pozisyona en fazla 1 ekleme
+            "kaldirac": int(os.getenv("CARRY_ALSAT_KALDIRAC", "3") or 3),               # yeni pozisyonda izole marjin + 3x
+            "koruma_dosya": os.getenv("CARRY_ALSAT_KORUMA_DOSYA", os.path.join("defter", "alsat_koruma.json")),
+            "donem": os.getenv("CARRY_ALSAT_DONEM", os.path.join("defter", "alsat_donem.json")),   # madde 913: hesap sıfırlanınca yeni dönem
             "gecis_kisit": os.getenv("CARRY_ALSAT_GECIS", "1").strip() not in ("0", "false", "False"),
             "ayni_anahtar": bool(os.getenv("ALSAT_API_KEY", "").strip()) and os.getenv("ALSAT_API_KEY", "").strip() == os.getenv("BINANCE_API_KEY", "").strip()}
 
@@ -147,8 +155,97 @@ class Kapi:
                 sem = sorted(self._bilgi or {})
             except Exception:
                 sem = []
+        kor = None
+        if self._koruma_acik():
+            kor = {"stop_max": a["stop_max"], "coin_oran": a["coin_oran"], "zarar_ekle": a["zarar_ekle"], "kaldirac": a["kaldirac"]}
         return {"acik": neden is None, "neden": neden, "mod": a["mod"], "max_usd": a["max_usd"], "pin_var": bool(a["pin"]), "semboller": sem,
-                "ayri": bool(a.get("ayri")), "gecis": not a.get("ayri") and bool(a.get("gecis_kisit"))}
+                "ayri": bool(a.get("ayri")), "gecis": not a.get("ayri") and bool(a.get("gecis_kisit")), "koruma": kor}
+
+    # ------------------------------------------------------------ MADDE 912: koruma kuralları
+    def _koruma_acik(self) -> bool:
+        return bool(self.ayar.get("ayri") and self.ayar.get("koruma"))
+
+    def _koruma_durum(self) -> dict:
+        try:
+            with open(self.ayar.get("koruma_dosya") or "", encoding="utf-8") as f:
+                d = json.load(f)
+            return d if isinstance(d, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def _koruma_yaz(self, d: dict) -> None:
+        yol = self.ayar.get("koruma_dosya")
+        if not yol:
+            return
+        try:
+            os.makedirs(os.path.dirname(yol) or ".", exist_ok=True)
+            with open(yol + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(d, f, ensure_ascii=False)
+            os.replace(yol + ".tmp", yol)
+        except OSError as e:
+            logger.warning("koruma durumu yazılamadı: %s", e)
+
+    def _genel_stop_var(self, sem: str) -> bool:
+        """Pozisyonun TAMAMINI koruyan panel stop'u (genel stop ya da iz süren stop) var mı."""
+        for o in self._acik_algolar(sem):
+            if not str(o.get("clientAlgoId") or "").startswith(ONEK) or _algo_parca(o) is not None:
+                continue
+            t = str(o.get("orderType") or o.get("type") or "")
+            if t.startswith("STOP") or _iz_mi(o):
+                return True
+        return False
+
+    def _koruma(self, o: dict) -> dict:
+        """Pozisyonu büyüten / yeni açan emirde: stop zorunlu (fiyattan ≤ stop_max), coin başına büyüklük ≤ özkaynak × coin_oran,
+        zarardaki pozisyona en fazla zarar_ekle kez ekleme. Küçülten / kapatan emre karışmaz. Dönüş: emir() için bilgi."""
+        a, sem, poz = self.ayar, o["sembol"], o["pozisyon"]
+        p = float(poz.get("adet") or 0)
+        yeni = p + (o["adet"] if o["yon"] == "L" else -o["adet"])
+        yeni_poz = p == 0 or (yeni != 0 and (yeni > 0) != (p > 0))      # sıfırdan ya da ters yöne çeviren
+        if not yeni_poz and abs(yeni) <= abs(p) + 1e-12:
+            return {"buyutur": False}
+        stop_var = (not yeni_poz) and self._genel_stop_var(sem)
+        if o["tip"] == "LIMIT" and not stop_var:
+            raise Hata("Koruma: limit emirde stop emir dolunca konamadığı için yeni pozisyon / ekleme limit emirle açılmıyor. "
+                       "Piyasa emri + stop kullan ya da önce pozisyona stop koy.", 403)
+        if o["sl"] is None and not stop_var:
+            if yeni_poz:
+                raise Hata("Koruma: stop zorunlu. 'TP / stop ekle'yi açıp stop fiyatı gir "
+                           f"(fiyattan en fazla %{a['stop_max'] * 100:g} uzakta).", 403)
+            raise Hata("Koruma: bu pozisyonda stop yok, stop'suz pozisyona ekleme yapılmaz. Önce 'Pozisyon' sekmesinden stop koy.", 403)
+        if o["sl"] is not None and abs(o["sl"] / o["fiyat"] - 1) > a["stop_max"] + 1e-9:
+            raise Hata(f"Koruma: stop fiyattan en fazla %{a['stop_max'] * 100:g} uzakta olabilir "
+                       f"(girilen %{abs(o['sl'] / o['fiyat'] - 1) * 100:.1f}).", 403)
+        oz = _hesap_ozet(self.ic)["ozkaynak"]
+        sinir = max(0.0, oz * a["coin_oran"])
+        buyukluk = abs(yeni) * o["fiyat"]
+        if buyukluk > sinir + 1e-6:
+            simdi = 0.0 if yeni_poz else abs(p) * o["fiyat"]
+            raise Hata(f"Koruma: bir coinde en fazla {sinir:.0f} $ pozisyon (özkaynağın %{a['coin_oran'] * 100:g}'u). "
+                       f"Bu emirle {buyukluk:.0f} $ olurdu" + (f" (şu an {simdi:.0f} $)." if simdi else "."), 403)
+        zararda = (not yeni_poz) and p != 0 and ((o["isaret"] < poz["giris"]) if p > 0 else (o["isaret"] > poz["giris"]))
+        if zararda:
+            st = self._koruma_durum().get(sem) or {}
+            n = int(st.get("n") or 0) if st.get("yon") == ("L" if p > 0 else "S") else 0
+            if n >= a["zarar_ekle"]:
+                raise Hata(f"Koruma: zarardaki pozisyona en fazla {a['zarar_ekle']} kez ekleme yapılır (ortalama düşürme hesabı batırdı). "
+                           "Pozisyonu küçült ya da stop'unu bekle.", 403)
+        return {"buyutur": True, "yeni_poz": yeni_poz, "zararda": zararda, "yon": "L" if yeni > 0 else "S"}
+
+    def _izole_kur(self, sem: str) -> str | None:
+        """Yeni pozisyondan önce izole marjin + düşük kaldıraç (zarar o coinin teminatıyla sınırlı kalsın). Hata metni ya da None."""
+        try:
+            self.ic.futures_change_margin_type(symbol=sem, marginType="ISOLATED")
+        except Exception as e:
+            if "-4046" not in str(e):        # -4046: zaten izole
+                logger.warning("izole marjin kurulamadı %s: %s", sem, str(e)[:160])
+                return "izole marjine geçilemedi: " + binance_turkce(str(e)).removeprefix("Binance: ")[:160]
+        try:
+            self.ic.futures_change_leverage(symbol=sem, leverage=int(self.ayar["kaldirac"]))
+        except Exception as e:
+            logger.warning("kaldıraç ayarlanamadı %s: %s", sem, str(e)[:160])
+            return "kaldıraç ayarlanamadı: " + binance_turkce(str(e)).removeprefix("Binance: ")[:160]
+        return None
 
     def _kapali_neden(self) -> str | None:
         a = self.ayar
@@ -277,9 +374,12 @@ class Kapi:
             raise Hata(f"bu tutarla en küçük adım altında kalıyor (en az {b['min_usd']:g} $)")
         tp, sl = self._tpsl_denetle(y, fiyat, d.get("tp"), d.get("sl"))
         poz = self._pozisyon(sem)
-        return {"sembol": sem, "yon": y, "tip": tip, "adet": adet, "fiyat": fiyat, "isaret": isaret, "usd": round(adet * fiyat, 4),
-                "tp": tp, "sl": sl, "pozisyon": poz, "mod": self.ayar["mod"],
-                "not": "TP/SL limit emri dolunca konulabilir (önce emir dolmalı)" if tip == "LIMIT" and (tp or sl) else ""}
+        o = {"sembol": sem, "yon": y, "tip": tip, "adet": adet, "fiyat": fiyat, "isaret": isaret, "usd": round(adet * fiyat, 4),
+             "tp": tp, "sl": sl, "pozisyon": poz, "mod": self.ayar["mod"],
+             "not": "TP/SL limit emri dolunca konulabilir (önce emir dolmalı)" if tip == "LIMIT" and (tp or sl) else ""}
+        if self._koruma_acik():   # madde 912
+            o["koruma"] = self._koruma(o)
+        return o
 
     # ------------------------------------------------------------ işlemler
     def _kaydet(self, olay: dict) -> None:
@@ -382,6 +482,10 @@ class Kapi:
             sem, b = o["sembol"], self._sembol_bilgi(o["sembol"])
             self._gecis_denetle(sem, o["yon"], o["adet"])
             self._elle_isaret(sem)      # emirden ÖNCE: tur sürüyorsa bot bu coine dokunmasın
+            kor = o.get("koruma") or {}
+            izole_hata = None
+            if kor.get("yeni_poz") and not o["pozisyon"]["adet"]:   # madde 912: sıfırdan açılan pozisyon izole + düşük kaldıraç
+                izole_hata = self._izole_kur(sem)
             yon = "BUY" if o["yon"] == "L" else "SELL"
             kw = dict(symbol=sem, side=yon, quantity=o["adet"], newClientOrderId=_cid())
             if o["tip"] == "LIMIT":
@@ -401,8 +505,22 @@ class Kapi:
                     self._tpsl_yeniden(sem, b)
                 except Exception as ex:
                     sonuc["tpsl_hata"] = f"emir doldu ama mevcut TP/SL yeni adede göre güncellenemedi: {binance_turkce(str(ex)).removeprefix('Binance: ')}"
+            if kor.get("buyutur"):   # madde 912: zarardaki ekleme sayacı (yeni pozisyonda sıfırlanır)
+                D = self._koruma_durum()
+                st = D.get(sem) if not kor.get("yeni_poz") else None
+                if not st or st.get("yon") != kor["yon"]:
+                    st = {"yon": kor["yon"], "n": 0}
+                if kor.get("zararda"):
+                    st["n"] = int(st.get("n") or 0) + 1
+                st["t"] = int(self.saat() * 1000)
+                D[sem] = st
+                self._koruma_yaz(D)
+            if izole_hata:
+                sonuc["izole_hata"] = izole_hata
             self._kaydet({"olay": "emir", **{k: o[k] for k in ("sembol", "yon", "tip", "adet", "fiyat", "usd", "tp", "sl")},
-                          "orderId": e.get("orderId"), "durum": e.get("status"), "tpsl_hata": sonuc.get("tpsl_hata")})
+                          "orderId": e.get("orderId"), "durum": e.get("status"), "tpsl_hata": sonuc.get("tpsl_hata"),
+                          **({"koruma": {k: kor[k] for k in ("yeni_poz", "zararda") if k in kor}} if kor.get("buyutur") else {}),
+                          **({"izole_hata": izole_hata} if izole_hata else {})})
             ad = sem.replace("USDT", "")
             self._haber(f"🖐 PANEL: {ad} {'LONG' if o['yon'] == 'L' else 'SHORT'} {o['tip']} {o['usd']:.0f} $ (adet {o['adet']:g})"
                         + (f" · TP {o['tp']:g}" if o["tp"] else "") + (f" · SL {o['sl']:g}" if o["sl"] else "")
@@ -1178,7 +1296,7 @@ class Kapi:
             except Exception as e:
                 logger.warning("al-sat hesap özkaynağı okunamadı: %s", e)
             try:
-                bas = int((self.saat() - 30 * 86400) * 1000)
+                bas = max(int((self.saat() - 30 * 86400) * 1000), int(donem_oku(self).get("t") or 0))   # madde 913
                 for x in self.ic.futures_income_history(startTime=bas, limit=1000) or []:
                     t, v = x.get("incomeType"), float(x.get("income") or 0)
                     if t == "REALIZED_PNL":
@@ -1225,17 +1343,95 @@ def _hesap_ozet(ic, ayrinti: bool = False) -> dict:
            "acik": float(h.get("totalUnrealizedProfit") or 0)}
     if ayrinti:   # madde 860: pozisyon teminatı, açık emir teminatı, boşta (yeni işlemde kullanılabilir) bakiye
         out.update(teminat=float(h.get("totalPositionInitialMargin") or 0), emir_teminat=float(h.get("totalOpenOrderInitialMargin") or 0),
-                   bosta=float(h.get("availableBalance") or 0))
+                   bosta=float(h.get("availableBalance") or 0), bakim=float(h.get("totalMaintMargin") or 0))
+    return out
+
+
+def donem_oku(kapi: "Kapi") -> dict:
+    """MADDE 913: al-sat dönemi {t (ms), sermaye}. Yoksa {} (bütün geçmiş tek dönem)."""
+    try:
+        with open(kapi.ayar.get("donem") or "", encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) and int(d.get("t") or 0) > 0 else {}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def donem_yaz(kapi: "Kapi", t_ms: int, sermaye: float, neden: str) -> None:
+    yol = kapi.ayar.get("donem")
+    if not yol:
+        return
+    os.makedirs(os.path.dirname(yol) or ".", exist_ok=True)
+    eski = donem_oku(kapi)
+    gecmis_ = (eski.get("onceki") or []) + ([{k: eski[k] for k in ("t", "sermaye") if k in eski}] if eski else [])
+    with open(yol + ".tmp", "w", encoding="utf-8") as f:
+        json.dump({"t": int(t_ms), "sermaye": round(float(sermaye), 4), "neden": neden, "onceki": gecmis_[-20:]}, f, ensure_ascii=False)
+    os.replace(yol + ".tmp", yol)
+    logger.info("al-sat yeni dönem: %s, sermaye %.2f (%s)", t_ms, sermaye, neden)
+
+
+def _son_anlik(yol: str) -> dict | None:
+    try:
+        with open(yol, "rb") as f:
+            f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 4096))
+            L = [l for l in f.read().decode("utf-8", "ignore").splitlines() if l.strip()]
+        return json.loads(L[-1]) if L else None
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+RISK_MARJIN = (0.5, 0.8)        # madde 914: bakım marjini / özkaynak eşikleri (1,0 = likidasyon)
+RISK_DUSUS = (0.3, 0.5)         # dönem sermayesinden düşüş eşikleri
+
+
+def risk_denetle(kapi: "Kapi", h: dict) -> list:
+    """MADDE 914: sunucu tarafı risk bildirimi (panel kapalıyken de). Her eşik bir kez çalar; risk eşiğin altına inince yeniden kurulur.
+    Bildirim kapi.bildir ile (Telegram ayarlıysa gider). Dönüş: gönderilen metinler."""
+    oz = float(h.get("ozkaynak") or 0)
+    if oz <= 0:
+        return []
+    oran = float(h.get("bakim") or 0) / oz
+    serm = float(donem_oku(kapi).get("sermaye") or 0)
+    dusus = (1 - oz / serm) if serm > 0 else 0.0
+    st = getattr(kapi, "_risk_durum", None)
+    if st is None:
+        st = kapi._risk_durum = {"m": 0, "d": 0}
+    out = []
+    km = sum(oran >= e for e in RISK_MARJIN)
+    if km > st["m"]:
+        out.append(f"🚨 AL-SAT RİSK: bakım marjini özkaynağın %{oran * 100:.0f}'i (%100'de hesap likide olur). Özkaynak {oz:.0f} $. "
+                   "Pozisyon küçült ya da stop'ları kontrol et.")
+    st["m"] = km if km > st["m"] else min(st["m"], sum(oran >= e * 0.8 for e in RISK_MARJIN))
+    kd = sum(dusus >= e for e in RISK_DUSUS)
+    if kd > st["d"]:
+        out.append(f"⚠️ AL-SAT: hesap dönem başından %{dusus * 100:.0f} aşağıda ({serm:.0f} $ → {oz:.0f} $).")
+    st["d"] = kd if kd > st["d"] else min(st["d"], sum(dusus >= e * 0.8 for e in RISK_DUSUS))
+    for m in out:
+        logger.warning(m)
+        kapi._haber(m)
     return out
 
 
 def anlik_kaydet(kapi: "Kapi", simdi: float | None = None) -> dict | None:
-    """MADDE 852: al-sat hesabının özkaynak noktası → defter/alsat_anlik.jsonl (5 dk'da bir; yalnız ayrı hesapta)."""
+    """MADDE 852: al-sat hesabının özkaynak noktası → defter/alsat_anlik.jsonl (5 dk'da bir; yalnız ayrı hesapta).
+    MADDE 913: hesap sıfırdayken bakiye geri gelirse (demo 'Reset Asset') yeni dönem açılır. MADDE 914: risk bildirimi."""
     if not kapi.ayar.get("ayri"):
         return None
-    h = _hesap_ozet(kapi.ic)
+    hh = _hesap_ozet(kapi.ic, ayrinti=True)
+    h = {k: hh[k] for k in ("ozkaynak", "cuzdan", "acik")}
     nokta = {"t": int((simdi or kapi.saat()) * 1000), **{k: round(v, 4) for k, v in h.items()}}
     yol = kapi.ayar.get("anlik") or os.path.join("defter", "alsat_anlik.jsonl")
+    onceki = _son_anlik(yol)
+    if onceki is not None and float(onceki.get("cuzdan") or 0) < 1 and h["cuzdan"] >= 1 and abs(h["acik"]) < 1e-9:
+        try:
+            donem_yaz(kapi, nokta["t"], h["cuzdan"], "hesap sıfırdan yeniden bakiyelendi")
+            kapi._haber(f"🔄 AL-SAT: yeni dönem başladı, bakiye {h['cuzdan']:.0f} $.")
+        except OSError as e:
+            logger.warning("al-sat dönem yazılamadı: %s", e)
+    try:
+        risk_denetle(kapi, hh)
+    except Exception as e:
+        logger.warning("al-sat risk denetimi: %s", str(e)[:160])
     os.makedirs(os.path.dirname(yol) or ".", exist_ok=True)
     with open(yol, "a", encoding="utf-8") as f:
         f.write(json.dumps(nokta) + "\n")
@@ -1308,7 +1504,9 @@ def gecmis(kapi: "Kapi", gun: int = 90) -> dict:
         raise Hata("al-sat ayrı hesabı bağlı değil", 409)
     simdi = int(kapi.saat() * 1000)
     h = _hesap_ozet(kapi.ic)
-    G = [g for g in _gelirler(kapi.ic, simdi - gun * 86400 * 1000, simdi) if str(g.get("asset") or "USDT") == "USDT"]
+    don = donem_oku(kapi)                 # madde 913: yalnız bu dönem (hesap sıfırlanıp yeniden bakiyelendiyse öncesi sayılmaz)
+    don_t = int(don.get("t") or 0)
+    G = [g for g in _gelirler(kapi.ic, max(simdi - gun * 86400 * 1000, don_t), simdi) if str(g.get("asset") or "USDT") == "USDT"]
     tur = lambda g: str(g.get("incomeType") or "")
     islem = [g for g in G if tur(g) != "TRANSFER"]
     top = {"gerceklesen": 0.0, "funding": 0.0, "komisyon": 0.0, "diger": 0.0}
@@ -1329,7 +1527,8 @@ def gecmis(kapi: "Kapi", gun: int = 90) -> dict:
             for l in f:
                 try:
                     x = json.loads(l)
-                    N.append((int(x["t"]), float(x["ozkaynak"])))
+                    if int(x["t"]) >= don_t:
+                        N.append((int(x["t"]), float(x["ozkaynak"])))
                 except (ValueError, KeyError, TypeError):
                     continue
     except OSError:
@@ -1386,7 +1585,7 @@ def gecmis(kapi: "Kapi", gun: int = 90) -> dict:
     return {"onceki": onceki_elle(kapi), "coin_ozet": coin_ozet, "kapanislar": kap,
             "baslangic": round(bas, 2), "ozkaynak": round(h["ozkaynak"], 2), "acik": round(h["acik"], 2), "toplam": round(toplam, 2),
             "oran": round(toplam / bas, 6) if bas > 0 else None, "ozet": {k: round(v, 2) for k, v in top.items()},
-            "gunler": gunler[-gun:], "egri": egri}
+            "gunler": gunler[-gun:], "egri": egri, "donem": {"t": don_t, "sermaye": don.get("sermaye")} if don_t else None}
 
 
 def uygulama(kapi_fabrika=None):

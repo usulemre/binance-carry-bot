@@ -594,6 +594,83 @@ kontrol("904: boş metin notu siler", k04._notlar() == [], k04._notlar())
 k_n, _, _ = yeni()
 kontrol("904: ayrı hesap değilken not yok", hata_mi(lambda: k_n.not_kaydet({"sembol": "AKEUSDT", "metin": "x"}), kod=409))
 
+# 23. madde 912-914: al-sat koruma kuralları, yeni dönem, sunucu risk bildirimi
+print("23) koruma / dönem / risk")
+d12 = tempfile.mkdtemp()
+def k12(oz=1000.0, **ek):
+    ek.setdefault("koruma", True)
+    k, ic, bil = yeni(ayri=True, stop_max=0.25, coin_oran=0.10, zarar_ekle=1, kaldirac=3,
+                      koruma_dosya=os.path.join(d12, "kor.json"), donem=os.path.join(d12, "donem.json"),
+                      parca=os.path.join(d12, "parca.json"), defter=os.path.join(d12, "pi.jsonl"), anlik=os.path.join(d12, "anlik.jsonl"), **ek)
+    ic.oz = oz
+    ic.futures_account = lambda: {"totalMarginBalance": str(ic.oz), "totalWalletBalance": str(ic.oz), "totalUnrealizedProfit": "0",
+                                  "totalMaintMargin": str(getattr(ic, "bakim", 0))}
+    ic.marjin, ic.kaldirac = [], []
+    ic.futures_change_margin_type = lambda **kw: ic.marjin.append(kw)
+    ic.futures_change_leverage = lambda **kw: ic.kaldirac.append(kw)
+    ic.futures_income_history = lambda **kw: []
+    ic.fiyat["AKEUSDT"] = 1.0
+    return k, ic, bil
+for f_ in ("kor.json", "donem.json"):
+    try: os.remove(os.path.join(d12, f_))
+    except OSError: pass
+k, ic, _ = k12()
+P = "482913"
+kontrol("912: durum koruma ayarlarını verir", (k.durum()["koruma"] or {}).get("kaldirac") == 3)
+kontrol("912: stopsuz yeni pozisyon reddedilir", hata_mi(lambda: k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 50, "pin": P}), "stop zorunlu", 403) and not ic.emirler)
+kontrol("912: %30 uzak stop reddedilir", hata_mi(lambda: k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 50, "sl": 1.3, "pin": P}), "%25", 403) and not ic.emirler)
+kontrol("912: limit emirle yeni pozisyon reddedilir", hata_mi(lambda: k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 50, "tip": "LIMIT", "fiyat": 1.05, "sl": 1.2, "pin": P}), "limit", 403))
+kontrol("912: coin sınırı (özkaynak 1000 → 100 $)", hata_mi(lambda: k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 150, "sl": 1.2, "pin": P}), "100 $", 403) and not ic.emirler)
+r = k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 80, "sl": 1.2, "pin": P})
+kontrol("912: stoplu yeni pozisyon açılır, önce izole + 3x", ic.poz.get("AKEUSDT") == -80 and ic.marjin == [{"symbol": "AKEUSDT", "marginType": "ISOLATED"}]
+        and ic.kaldirac == [{"symbol": "AKEUSDT", "leverage": 3}] and any(a["type"] == "STOP_MARKET" for a in ic.algolar), (ic.poz, ic.marjin, r))
+kontrol("912: ekleme sınırı aşarsa reddedilir", hata_mi(lambda: k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 50, "pin": P}), "100 $", 403))
+k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 20, "pin": P})
+kontrol("912: stoplu pozisyona stop vermeden ekleme olur, izole tekrar kurulmaz", ic.poz["AKEUSDT"] == -100 and len(ic.marjin) == 1)
+k.emir({"sembol": "AKEUSDT", "yon": "L", "usd": 30, "pin": P})
+kontrol("912: küçülten emre koruma karışmaz", ic.poz["AKEUSDT"] == -70)
+ic.oz = 10000.0
+ic.fiyat["AKEUSDT"] = 1.1   # short zararda
+k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 100, "pin": P})
+kontrol("912: zarardaki pozisyona 1. ekleme olur", ic.poz["AKEUSDT"] < -70 and k._koruma_durum()["AKEUSDT"]["n"] == 1, k._koruma_durum())
+kontrol("912: zarardaki pozisyona 2. ekleme reddedilir", hata_mi(lambda: k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 100, "pin": P}), "zarardaki", 403))
+ic.algo_acik["AKEUSDT"] = []   # stop kalktı
+kontrol("912: stop'suz pozisyona ekleme reddedilir (Pozisyon sekmesi)", hata_mi(lambda: k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 50, "pin": P}), "Pozisyon", 403))
+k_k, ic_k, _ = k12(koruma=False)
+k_k.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 150, "pin": P})
+kontrol("912: CARRY_ALSAT_KORUMA=0 → eski davranış", ic_k.poz.get("AKEUSDT") == -150 and not ic_k.marjin)
+k_a, ic_a, _ = yeni(koruma=True)
+kontrol("912: ayrı hesap değilken koruma uygulanmaz", not k_a._koruma_acik() and k_a.durum()["koruma"] is None)
+# risk bildirimi
+k, ic, bil = k12(oz=1000.0)
+bil.clear()
+ci.risk_denetle(k, {"ozkaynak": 1000, "bakim": 600})
+kontrol("914: bakım/özkaynak %60 → bir bildirim", len(bil) == 1 and "%60" in bil[0], bil)
+ci.risk_denetle(k, {"ozkaynak": 1000, "bakim": 620})
+kontrol("914: aynı kademe tekrar çalmaz", len(bil) == 1)
+ci.risk_denetle(k, {"ozkaynak": 1000, "bakim": 850})
+kontrol("914: %85 → ikinci bildirim", len(bil) == 2)
+ci.risk_denetle(k, {"ozkaynak": 1000, "bakim": 100}); ci.risk_denetle(k, {"ozkaynak": 1000, "bakim": 600})
+kontrol("914: risk inip yeniden çıkınca tekrar çalar", len(bil) == 3, bil)
+# yeni dönem
+with open(os.path.join(d12, "anlik.jsonl"), "w") as f:
+    f.write(json.dumps({"t": 1, "ozkaynak": 0.0, "cuzdan": 0.0, "acik": 0.0}) + "\n")
+ic.oz, ic.bakim = 5000.0, 0
+bil.clear()
+ci.anlik_kaydet(k)
+dn = ci.donem_oku(k)
+kontrol("913: sıfır bakiyeden 5000'e dönünce yeni dönem yazılır + bildirim", dn.get("sermaye") == 5000.0 and dn.get("t", 0) > 1 and any("yeni dönem" in m for m in bil), (dn, bil))
+ci.anlik_kaydet(k)
+kontrol("913: ikinci noktada dönem değişmez", ci.donem_oku(k)["t"] == dn["t"])
+eski_t = dn["t"]
+ic.futures_income_history = lambda **kw: [x for x in [{"incomeType": "REALIZED_PNL", "income": "-4000", "symbol": "AKEUSDT", "time": eski_t - 5000, "asset": "USDT"},
+                                                       {"incomeType": "REALIZED_PNL", "income": "25", "symbol": "AKEUSDT", "time": eski_t + 5000, "asset": "USDT"}]
+                                          if x["time"] >= kw.get("startTime", 0)]
+ic.oz = 5025.0
+SAAT[0] = eski_t / 1000 + 60
+g = ci.gecmis(k)
+kontrol("913: geçmiş yalnız yeni dönemi sayar (başlangıç 5000, gerçekleşen +25)", g["baslangic"] == 5000.0 and g["ozet"]["gerceklesen"] == 25.0 and g["donem"]["t"] == eski_t, g["ozet"])
+
 if basarisiz:
     print(f"BASARISIZ: {len(basarisiz)}")
     for t in basarisiz:
