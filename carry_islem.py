@@ -79,8 +79,8 @@ def ayarlar() -> dict:
             "anlik": os.getenv("CARRY_ALSAT_ANLIK", os.path.join("defter", "alsat_anlik.jsonl")),
             "parca": os.getenv("CARRY_ALSAT_PARCA", os.path.join("defter", "alsat_parca.json")),   # madde 862
             "not": os.getenv("CARRY_ALSAT_NOT", os.path.join("defter", "alsat_not.json")),   # madde 904
-            # MADDE 912: al-sat koruma kuralları (30 Kas likidasyonu sonrası; yalnız ayrı hesapta). CARRY_ALSAT_KORUMA=0 hepsini kapatır.
-            "koruma": os.getenv("CARRY_ALSAT_KORUMA", "1").strip() not in ("0", "false", "False"),
+            # MADDE 912: al-sat koruma kuralları (30 Kas likidasyonu sonrası; yalnız ayrı hesapta). Madde 916: varsayılan kapalı.
+            "koruma": _env_bool("CARRY_ALSAT_KORUMA"),   # madde 916: kullanıcı isteğiyle varsayılan KAPALI (=1 geri açar)
             "stop_zorunlu": _env_bool("CARRY_ALSAT_STOP_ZORUNLU"),                     # madde 915: kullanıcı isteğiyle varsayılan KAPALI
             "stop_max": float(os.getenv("CARRY_ALSAT_STOP_MAX", "0.25") or 0.25),       # stop fiyattan en fazla %25 uzakta
             "coin_oran": float(os.getenv("CARRY_ALSAT_COIN_ORAN", "0.10") or 0.10),     # coin başına büyüklük ≤ özkaynağın %10'u
