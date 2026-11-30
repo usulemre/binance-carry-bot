@@ -315,10 +315,12 @@ class Kapi:
     def _pozisyon(self, sem: str) -> dict:
         for p in self.c.get_open_positions():
             if p.get("symbol") == sem and abs(float(p.get("positionAmt") or 0)) > 0:
+                izw = float(p.get("isolatedWallet") or 0)   # madde 919: izole pozisyonun kendi teminatı (v3'te marginType yok)
+                izole = izw > 0 or str(p.get("marginType") or "").lower() == "isolated"
                 return {"adet": float(p["positionAmt"]), "giris": float(p.get("entryPrice") or 0),
                         "kz": float(p.get("unRealizedProfit") or p.get("unrealizedProfit") or 0),
-                        "likidasyon": float(p.get("liquidationPrice") or 0)}
-        return {"adet": 0.0, "giris": 0.0, "kz": 0.0, "likidasyon": 0.0}
+                        "likidasyon": float(p.get("liquidationPrice") or 0), "izole": izole, "teminat": round(izw, 4) if izole else None}
+        return {"adet": 0.0, "giris": 0.0, "kz": 0.0, "likidasyon": 0.0, "izole": False, "teminat": None}
 
     @staticmethod
     def _fiyat_yuvarla(f: float, b: dict) -> str:
@@ -596,6 +598,40 @@ class Kapi:
             self._kaydet({"olay": "iz", "sembol": sem, "oran": oran, "aktif": aktif, "adet": poz["adet"]})
             self._haber(f"🖐 PANEL: {sem.replace('USDT', '')} iz süren stop " + (f"%{oran:g}" + (f" · başlama {aktif:g}" if aktif else "") if oran else "kaldırıldı"))
             return {"iz": out}
+
+    def teminat(self, d: dict) -> dict:
+        """MADDE 919: izole pozisyona teminat ekle / çıkar (Binance positionMargin; type 1 = ekle, 2 = çıkar). Yalnız ayrı hesapta."""
+        with self._kilit:
+            self._pin(d.get("pin"))
+            if not self.ayar.get("ayri"):
+                raise Hata("teminat ayarı yalnız al-sat ayrı hesabında", 409)
+            sem = str(d.get("sembol") or "").upper()
+            self._sembol_bilgi(sem)
+            tur = str(d.get("tur") or "ekle")
+            if tur not in ("ekle", "cikar"):
+                raise Hata("tür 'ekle' ya da 'cikar' olmalı")
+            try:
+                miktar = round(float(d.get("miktar")), 2)
+            except (TypeError, ValueError):
+                raise Hata("tutar ($) geçersiz")
+            if not miktar > 0:
+                raise Hata("tutar sıfırdan büyük olmalı")
+            poz = self._pozisyon(sem)
+            if not poz["adet"]:
+                raise Hata(f"{sem.replace('USDT', '')} için açık pozisyon yok", 404)
+            if not poz.get("izole"):
+                raise Hata("Bu pozisyon çapraz marjinde: teminatı zaten hesabın tamamı. Teminat ekleme yalnız izole pozisyonda olur.", 409)
+            if tur == "ekle":
+                bosta = _hesap_ozet(self.ic, ayrinti=True)["bosta"]
+                if miktar > bosta + 1e-6:
+                    raise Hata(f"Boştaki bakiye {bosta:.2f} $; en fazla bu kadar eklenebilir.")
+            self.ic.futures_change_position_margin(symbol=sem, amount=f"{miktar:.2f}", type=1 if tur == "ekle" else 2)
+            yeni = self._pozisyon(sem)
+            self._kaydet({"olay": "teminat", "sembol": sem, "tur": tur, "miktar": miktar, "onceki_lik": poz["likidasyon"],
+                          "yeni_lik": yeni["likidasyon"], "teminat": yeni.get("teminat")})
+            self._haber(f"🖐 PANEL: {sem.replace('USDT', '')} teminat {'+' if tur == 'ekle' else '−'}{miktar:.2f} $ · likidasyon "
+                        f"{poz['likidasyon']:g} → {yeni['likidasyon']:g}")
+            return {"teminat": {"tur": tur, "miktar": miktar, "pozisyon": yeni}}
 
     def tpsl(self, d: dict) -> dict:
         with self._kilit:
@@ -1674,6 +1710,10 @@ def uygulama(kapi_fabrika=None):
     @app.post("/not")
     def r_not():
         return calistir(lambda: kapi().not_kaydet(govde()))
+
+    @app.post("/teminat")
+    def r_teminat():
+        return calistir(lambda: kapi().teminat(govde()))
 
     @app.post("/iz")
     def r_iz():

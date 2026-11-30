@@ -686,6 +686,28 @@ k17, ic17, _ = yeni(max_usd=0.0)
 k17.emir({"sembol": "BTCUSDT", "yon": "L", "usd": 5000, "pin": "482913"})
 kontrol("917: max_usd=0 → tek emir sınırı yok", abs(ic17.poz.get("BTCUSDT", 0)) > 0.05, ic17.poz)
 
+# 24. madde 919: izole teminat ekle / çıkar
+k19, ic19, bil19 = k12(koruma=False)
+k19.c.get_open_positions = (lambda eski: lambda: [{**x, "isolatedWallet": str(getattr(ic19, "izw", {}).get(x["symbol"], 0))} for x in eski()])(k19.c.get_open_positions)
+ic19.tm = []
+def _tm(**kw):
+    ic19.tm.append(kw); ic19.izw[kw["symbol"]] += float(kw["amount"]) * (1 if kw["type"] == 1 else -1)
+ic19.futures_change_position_margin = _tm
+ic19.futures_account = lambda: {"totalMarginBalance": "1000", "totalWalletBalance": "1000", "totalUnrealizedProfit": "0", "availableBalance": "600"}
+kontrol("919: pozisyon yokken reddedilir", hata_mi(lambda: k19.teminat({"sembol": "AKEUSDT", "miktar": 50, "pin": P}), kod=404))
+k19.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 150, "pin": P})
+ic19.izw = {"AKEUSDT": 0.0}
+kontrol("919: çapraz pozisyonda reddedilir", hata_mi(lambda: k19.teminat({"sembol": "AKEUSDT", "miktar": 50, "pin": P}), "çapraz", 409))
+ic19.izw = {"AKEUSDT": 50.0}
+kontrol("919: pozisyon izole + teminat bilgisi verir", k19.pozisyon("AKEUSDT")["pozisyon"]["izole"] is True and k19.pozisyon("AKEUSDT")["pozisyon"]["teminat"] == 50.0)
+kontrol("919: PIN yanlışsa reddedilir", hata_mi(lambda: k19.teminat({"sembol": "AKEUSDT", "miktar": 50, "pin": "000000"}), kod=403) and not ic19.tm)
+kontrol("919: boştakinden fazla eklenmez", hata_mi(lambda: k19.teminat({"sembol": "AKEUSDT", "miktar": 700, "pin": P}), "600") and not ic19.tm)
+r19 = k19.teminat({"sembol": "AKEUSDT", "miktar": 100.456, "pin": P})
+kontrol("919: ekle → type 1, 2 ondalık, yeni teminat döner", ic19.tm[-1] == {"symbol": "AKEUSDT", "amount": "100.46", "type": 1} and r19["teminat"]["pozisyon"]["teminat"] == 150.46, (ic19.tm, r19))
+k19.teminat({"sembol": "AKEUSDT", "tur": "cikar", "miktar": 30, "pin": P})
+kontrol("919: çıkar → type 2, deftere yazılır, bildirim", ic19.tm[-1]["type"] == 2 and "teminat" in open(k19.ayar["defter"]).read() and any("teminat" in m for m in bil19))
+kontrol("919: geçersiz tür reddedilir", hata_mi(lambda: k19.teminat({"sembol": "AKEUSDT", "tur": "x", "miktar": 5, "pin": P})))
+
 if basarisiz:
     print(f"BASARISIZ: {len(basarisiz)}")
     for t in basarisiz:

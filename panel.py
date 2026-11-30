@@ -2576,6 +2576,48 @@ async function islNotKaydet(){
   ISL.poz.not = d.not ? d.not.metin : null; ISL.notDuz = false; ISL.notMetin = null; ISL.notMsj = null; islCiz();
   const P = ELLE_OZ && (ELLE_OZ.pozisyonlar||[]).find(x=>x.sembol == s); if (P) P.not = ISL.poz.not || undefined;
 }
+// MADDE 919: İZOLE TEMİNAT — izole pozisyona teminat ekle / çıkar; yazarken yeni likidasyon tahmini.
+// Tahmin: bakım oranı (mmr) şimdiki likidasyondan çıkarılır. Short: W − |q|(L−E) = mmr·|q|·L ; long: W + q(L−E) = mmr·q·L.
+function islTmLik(pz, delta){
+  const q = pz.adet, E = pz.giris, L = pz.likidasyon, W = +pz.teminat || 0; if (!(q && E > 0 && L > 0 && W > 0)) return null;
+  const a = Math.abs(q), W2 = W + delta; if (W2 <= 0) return null;
+  if (q < 0){ const m = (W - a * (L - E)) / (a * L); return (W2 + a * E) / (a * (1 + m)); }
+  const m = (W + q * (L - E)) / (q * L), v = (q * E - W2) / (q * (1 - m)); return v > 0 ? v : 0;
+}
+function islTmHtml(){
+  if (!(ISL_DURUM||{}).ayri) return "";
+  const PR = ISL.poz, pz = PR.pozisyon; if (!pz.izole) return "";
+  const W = +pz.teminat || 0, bosta = ELLE_OZ && ELLE_OZ.hesap ? ELLE_OZ.hesap.bosta : null;
+  if (!ISL.tmAc) return `<button class="iacil kucuk2" onclick="ISL.tmAc=true;ISL.tmTur=ISL.tmTur||'ekle';islCiz()"><span>Teminat ekle / çıkar</span><i>izole · pozisyonun teminatı ${para(W)}</i></button>`;
+  const ek = ISL.tmTur != "cikar";
+  return `<div class="iiz"><div class="ibas" style="margin-top:0">Teminat <span class="k">· izole, şu an ${para(W)}${bosta!=null ? ` · boşta ${para(bosta)}` : ""}</span></div>
+    <div class="k" style="font-size:12px;margin:2px 0 6px">Teminat ekledikçe likidasyon fiyatı uzaklaşır; kayıp en fazla bu pozisyonun teminatı kadar olur. Eklediğin para boştaki bakiyeden düşer, çıkarınca geri döner.</div>
+    <div class="iseg kucuk"><button class="${ek?"on":""}" onclick="ISL.tmTur='ekle';islCiz()">Ekle</button><button class="${ek?"":"on"}" onclick="ISL.tmTur='cikar';islCiz()">Çıkar</button></div>
+    <div class="ichip">${[100,250,500,1000].map(v=>`<button class="${+ISL.tm==v?"on":""}" onclick="ISL.tm=${v};islCiz()">${v} $</button>`).join("")}</div>
+    <div style="margin-top:8px"><input inputmode="decimal" placeholder="tutar ($)" aria-label="teminat tutarı dolar" value="${islGos(ISL.tm)}" oninput="ISL.tm=islSayi(this.value);islTmTahmin()"></div>
+    <div class="k" id="tmtah" style="font-size:12.5px;margin-top:6px">${islTmTahminMetin()}</div>
+    <div class="iseg kucuk"><button class="birincil" onclick="islTmOnay()">${ek ? "Teminat ekle" : "Teminat çıkar"}</button><button onclick="ISL.tmAc=false;islCiz()">Vazgeç</button></div></div>`;
+}
+function islTmTahminMetin(){
+  if (!ISL || !islPozVar()) return ""; const pz = ISL.poz.pozisyon, v = +ISL.tm || 0, ek = ISL.tmTur != "cikar";
+  if (!(v > 0)) return "Tutar seç ya da yaz.";
+  if (!ek && v >= (+pz.teminat || 0)) return `<span class="uyr">Teminatın tamamı çıkarılamaz (şu an ${para(+pz.teminat || 0)}).</span>`;
+  const L2 = islTmLik(pz, ek ? v : -v), ref = ISL.poz.isaret || pz.giris;
+  if (L2 == null) return "Yeni likidasyon tahmin edilemedi; Binance işlemden sonra gösterir.";
+  return `Likidasyon ${piyFiyat(pz.likidasyon)} → ≈ <b>${piyFiyat(L2)}</b>${ref > 0 && L2 > 0 ? ` <span class="k">(şimdiki fiyattan %${Math.abs((L2 / ref - 1) * 100).toFixed(0)} uzak)</span>` : ""}`;
+}
+function islTmTahmin(){ const e = $("#tmtah"); if (e) e.innerHTML = islTmTahminMetin(); }
+function islTmOnay(){
+  if (!ISL || !islPozVar()) return; const pz = ISL.poz.pozisyon, v = Math.round((+ISL.tm || 0) * 100) / 100, ek = ISL.tmTur != "cikar";
+  if (!(v > 0) || (!ek && v >= (+pz.teminat || 0))){ islTmTahmin(); return; }
+  const L2 = islTmLik(pz, ek ? v : -v);
+  ISL.adim = {tur: "teminat", baslik: `${ISL.s.replace(/USDT$/,"")} teminat ${ek ? "ekle" : "çıkar"}`,
+    satir: [["Tutar", (ek ? "+" : "−") + para(v)], ["Teminat", `${para(+pz.teminat || 0)} → ${para((+pz.teminat || 0) + (ek ? v : -v))}`],
+            ["Likidasyon", `${piyFiyat(pz.likidasyon)} → ${L2 != null ? "≈ " + piyFiyat(L2) : "işlemden sonra"}`]],
+    not: [ek ? "Para boştaki bakiyeden bu pozisyona ayrılır; pozisyon kapanınca kalan teminat bakiyeye döner." : "Çıkan para boştaki bakiyeye döner; likidasyon yaklaşır."],
+    dugme: ek ? "Ekle" : "Çıkar", renk: ek ? "vurgu" : "tehlike", yol: "teminat", govde: {sembol: ISL.s, tur: ek ? "ekle" : "cikar", miktar: v}};
+  ISL.msj = null; islCiz();
+}
 function islIzHtml(){
   const PR = ISL.poz, pz = PR.pozisyon, uz = pz.adet > 0, Z = PR.tpsl.find(x=>x.tur=="IZ"), ac = ISL.izAc || false;
   const ref = PR.isaret || pz.giris, gecerli = v => v > 0 && (uz ? v > ref : v < ref);
@@ -2641,10 +2683,10 @@ async function islOnayla(){   // basılı tutma tamamlanınca
   const d = await islIstek(yol, {...A.govde, pin: ISL.pin});
   if (!ISL) return; ISL.mesgul = false;
   if (!d.ok){ ISL.msj = {hata: d.hata}; islCiz(); return; }
-  const pdIdi = A.pd; ISL.adim = null; ISL.oniz = null; if (pdIdi) ISL.pd = null; if (yol == "iz") ISL.izAc = false;
+  const pdIdi = A.pd; ISL.adim = null; ISL.oniz = null; if (pdIdi) ISL.pd = null; if (yol == "iz") ISL.izAc = false; if (yol == "teminat"){ ISL.tmAc = false; ISL.tm = ""; }
   ISL.msj = {ok: pdIdi ? "Bu alımın TP / stop'u kaydedildi" : yol=="emir" ? `${d.emir.durum=="FILLED" ? "Doldu" : d.emir.durum=="NEW" ? "Emir bekliyor" : "Gönderildi"}: ${d.emir.tip=="LIMIT"?"limit":"piyasa"} ${d.emir.adet.toLocaleString("tr-TR")} adet`
                  + (d.tpsl && d.tpsl.length ? `, ${d.tpsl.map(x=>(x.tur=="SL"?"stop":x.tur)+" "+piyFiyat(x.fiyat)).join(", ")}` : "") + (d.tpsl_hata ? `. ⚠️ ${d.tpsl_hata}` : "")
-             : yol=="kapat" ? `Kapatıldı: ${d.kapat.adet.toLocaleString("tr-TR")} adet` : yol=="tpsl" ? "TP / stop kaydedildi" : yol=="iz" ? (d.iz ? `İz süren stop kuruldu: %${islGos(d.iz.oran)}` : "İz süren stop kaldırıldı") : `Silindi: ${d.iptal} emir`, durum: yol=="emir" ? d.emir.durum : ""};
+             : yol=="kapat" ? `Kapatıldı: ${d.kapat.adet.toLocaleString("tr-TR")} adet` : yol=="tpsl" ? "TP / stop kaydedildi" : yol=="teminat" ? `Teminat ${d.teminat.tur=="ekle" ? "eklendi" : "çıkarıldı"}: ${para(d.teminat.miktar)} · likidasyon ${piyFiyat(d.teminat.pozisyon.likidasyon)}` : yol=="iz" ? (d.iz ? `İz süren stop kuruldu: %${islGos(d.iz.oran)}` : "İz süren stop kaldırıldı") : `Silindi: ${d.iptal} emir`, durum: yol=="emir" ? d.emir.durum : ""};
   islCiz();
   const yNot = yol=="emir" && String(ISL.yeniNot||"").trim(), yS = ISL.s; if (yol=="emir") ISL.yeniNot = "";
   setTimeout(async ()=>{ if (!ISL) return;
@@ -2717,6 +2759,7 @@ function islCiz(){
           ${kut("TP", tTP ? fg(tTP.fiyat) + uzak(tTP.fiyat, PR.isaret) : "<span class='k'>yok</span>")}${kut("Stop", tSL ? fg(tSL.fiyat) + uzak(tSL.fiyat, PR.isaret) : PR.tpsl.some(x=>x.tur=="IZ") ? `<span class="k">iz süren %${islGos(PR.tpsl.find(x=>x.tur=="IZ").oran)}</span>` : "<span class='uyr'>yok</span>")}
           ${kut("Likidasyon", pz.likidasyon>0 ? fg(pz.likidasyon) : "—")}</div>
         ${likU!=null ? `<div class="ilik"><div class="ilikb"><span style="width:${Math.max(4, Math.min(100, likU / 50 * 100)).toFixed(0)}%" class="${likU<10?"kr":likU<30?"tu":"ye"}"></span></div><span class="k">likidasyona %${likU.toFixed(0)} uzak</span></div>` : ""}${islGelirHtml(PR, pz)}</div>
+        ${islTmHtml()}
         ${islNotHtml()}
         <div class="ibas">Kapat</div><div class="iseg kucuk"><button onclick="islKapatOnay(0.25)">%25</button><button onclick="islKapatOnay(0.5)">%50</button><button class="tehlike" onclick="islKapatOnay(1)">Tümü</button></div>
         <div class="ibas">${(PR.parcalar||[]).length > 1 ? "Pozisyonun tamamı için TP / stop" : "TP / stop"}</div>
@@ -3833,7 +3876,7 @@ def uygulama(klasorler: list[str]):
 
     @app.post("/api/islem/<yol>")
     def islem_post(yol):
-        if yol not in ("onizle", "emir", "tpsl", "iz", "not", "kapat", "iptal"):
+        if yol not in ("onizle", "emir", "tpsl", "iz", "not", "kapat", "iptal", "teminat"):
             return jsonify({"ok": False, "hata": "bilinmeyen işlem"}), 404
         if request.headers.get("X-Carry-Islem") != "1" or not request.is_json:
             return jsonify({"ok": False, "hata": "geçersiz istek"}), 403
