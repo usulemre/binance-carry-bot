@@ -64,8 +64,9 @@ def _env_bool(ad: str) -> bool:
 
 
 def ayarlar() -> dict:
+    # madde 917: CARRY_ISLEM_MAX_USD varsayılan 0 = tek emir sınırı yok (kullanıcı isteği)
     return {"acik": _env_bool("CARRY_PANEL_ISLEM"), "pin": os.getenv("CARRY_ISLEM_PIN", "").strip(),
-            "max_usd": float(os.getenv("CARRY_ISLEM_MAX_USD", "200") or 200), "mod": os.getenv("BINANCE_MODE", "demo"),
+            "max_usd": float(os.getenv("CARRY_ISLEM_MAX_USD", "0") or 0), "mod": os.getenv("BINANCE_MODE", "demo"),
             "canli_izin": _env_bool("CARRY_ISLEM_CANLI"), "elle": os.getenv("CARRY_ELLE", "0") not in ("0", "false", "False", ""),
             "defter": os.getenv("CARRY_ISLEM_DEFTER", os.path.join("defter", "panel_islem.jsonl")),
             "elle_panel": os.getenv("CARRY_ELLE_PANEL", os.path.join("defter", "carry_elle_panel.json")),
@@ -357,7 +358,7 @@ class Kapi:
             usd = float(d.get("usd"))
         except (TypeError, ValueError):
             raise Hata("tutar ($) geçersiz")
-        if usd > self.ayar["max_usd"] + 1e-9:
+        if self.ayar["max_usd"] > 0 and usd > self.ayar["max_usd"] + 1e-9:
             raise Hata(f"tek emir en fazla {self.ayar['max_usd']:g} $ (CARRY_ISLEM_MAX_USD)")
         if usd < b["min_usd"]:
             raise Hata(f"tek emir en az {b['min_usd']:g} $ (Binance alt sınırı)")

@@ -2089,7 +2089,8 @@ function piyasaBoya(zorla){
 // Her emir / kapat / TP-SL / iptal PIN ister (PIN yalnız bu pencere açıkken bellekte; kaydedilmez). Emirler `panel_` önekli gider ->
 // bot coini kullanıcıya bırakır (madde 830). Hesap fiyatı (demo) piyasa listesindeki gerçek fiyattan farklı olabilir: önizleme hesabın
 // işaret fiyatını gösterir.
-let ISL_DURUM = null, ISL = null, ISL_SEM = null;   // ISL_SEM: hesapta işlem gören sözleşmeler (madde 847)
+let ISL_DURUM = null, ISL = null, ISL_SEM = null;
+function islMax(){ const m = (ISL_DURUM||{}).max_usd; return m > 0 ? m : (m === 0 ? Infinity : 200); }   // madde 917: 0 = tek emir sınırı yok   // ISL_SEM: hesapta işlem gören sözleşmeler (madde 847)
 const islYok = s => !!(ISL_SEM && !ISL_SEM.has(s));
 const ea = v => String(v==null?"":v).replace(/[&"<>']/g, c=>({"&":"&amp;",'"':"&quot;","<":"&lt;",">":"&gt;","'":"&#39;"}[c]));
 async function islDurum(){
@@ -2114,7 +2115,7 @@ async function islIstek(yol, govde){
 }
 function islAc(s, yon){
   const yer = k => { try { return localStorage.getItem(k); } catch(_){ return null; } };
-  ISL = {s, yon: yon || "L", usd: Math.min(50, (ISL_DURUM||{}).max_usd||50), boyut: "usd", risk: 5, tip:"MARKET", fiyat:"", tp:"", sl:"", tpsl: !!((ISL_DURUM||{}).koruma||{}).stop_zorunlu,
+  ISL = {s, yon: yon || "L", usd: Math.min(50, islMax()), boyut: "usd", risk: 5, tip:"MARKET", fiyat:"", tp:"", sl:"", tpsl: !!((ISL_DURUM||{}).koruma||{}).stop_zorunlu,
          pin:"", poz:null, oniz:null, msj:null, mesgul:false, gor: yon ? "emir" : "poz", adim: null,
          aralik: yer("carry_isl_ar") || "1h", gtur: yer("carry_isl_gt") || "mum"};
   const el = $("#sheet"); el.hidden = false;
@@ -2368,7 +2369,7 @@ function islYuzde(alan, y){
 }
 function islTPSL(){ return islPozVar() || !ISL.tpsl && ISL.boyut!="risk" ? {tp:"", sl:""} : {tp: ISL.tp, sl: ISL.sl}; }
 function islBoyutUsd(){   // gönderilecek pozisyon büyüklüğü ($)
-  const I = ISL, mx = (ISL_DURUM||{}).max_usd || 200;
+  const I = ISL, mx = islMax();
   if (I.boyut!="risk") return +I.usd;
   const ref = islRef(), sl = +I.sl, r = +I.risk; if (!(ref>0 && sl>0 && r>0) || sl==ref) return 0;
   return Math.min(mx, Math.floor(r * ref / Math.abs(ref - sl) * 100 + 1e-6) / 100);   // kayan nokta artığı bir kuruş kaybettirmesin
@@ -2380,7 +2381,7 @@ function islTahminMetin(){
   const q = u / ref, sg = I.yon=="L" ? 1 : -1, T = islTPSL(), tp = +T.tp, sl = +T.sl;
   const kTP = tp>0 ? q * (tp - ref) * sg : null, kSL = sl>0 ? q * (sl - ref) * sg : null, kom = u * 0.0005;
   const sat = (a, b, cls="") => `<div><span>${a}</span><b class="${cls}">${b}</b></div>`;
-  return `<div class="itg">${sat("Pozisyon", para(u) + (I.boyut=="risk" && u >= ((ISL_DURUM||{}).max_usd||200) ? " <span class='uyr'>(sınır)</span>" : ""))}${sat("Adet", "≈ " + (q >= 100 ? Math.round(q).toLocaleString("tr-TR") : (+q.toPrecision(4)).toLocaleString("tr-TR")))}
+  return `<div class="itg">${sat("Pozisyon", para(u) + (I.boyut=="risk" && u >= islMax() ? " <span class='uyr'>(sınır)</span>" : ""))}${sat("Adet", "≈ " + (q >= 100 ? Math.round(q).toLocaleString("tr-TR") : (+q.toPrecision(4)).toLocaleString("tr-TR")))}
     ${kTP!=null ? sat("TP'de", "▲ " + isaretli(kTP), "art") : ""}${kSL!=null ? sat("Stop'ta", "▼ " + isaretli(kSL), "eks") : ""}
     ${kTP>0 && kSL<0 ? sat("Risk / ödül", "1 : " + (kTP / -kSL).toFixed(1).replace(".",",")) : ""}${sat("Komisyon", "≈\u00a0" + para(kom))}</div>`;
 }
@@ -2391,7 +2392,7 @@ function islUyari(){   // sunucuya gitmeden önce yazarken uyar (sunucu yine de 
   if (tp > 0 && (uzun ? tp <= ref : tp >= ref)) U.push(`TP fiyatın ${uzun ? "üstünde" : "altında"} olmalı (şimdi ${piyFiyat(ref)}).`);
   if (sl > 0 && (uzun ? sl >= ref : sl <= ref)) U.push(`Stop fiyatın ${uzun ? "altında" : "üstünde"} olmalı (şimdi ${piyFiyat(ref)}).`);
   if (I.gor=="emir" && I.tip=="LIMIT" && +I.fiyat > 0 && m > 0 && Math.abs(+I.fiyat / m - 1) > 0.2) U.push("Limit fiyatı şimdiki fiyatın ±%20'si içinde olmalı.");
-  if (I.gor=="emir" && I.boyut!="risk" && +I.usd > ((ISL_DURUM||{}).max_usd||200)) U.push(`Tek emir en fazla ${(ISL_DURUM||{}).max_usd||200} $.`);
+  if (I.gor=="emir" && I.boyut!="risk" && +I.usd > islMax()) U.push(`Tek emir en fazla ${islMax()} $.`);
   return U.map(x=>`<p class="iuyr" role="alert">⚠ ${x}</p>`).join("");
 }
 function islTahmin(){ const e = $("#isltah"); if (e) e.innerHTML = islTahminMetin(); const u = $("#isluyr"); if (u) u.innerHTML = islUyari(); }
@@ -2737,7 +2738,7 @@ function islCiz(){
             <div class="ichip">${[2,5,10,20].map(v=>`<button class="${+I.risk==v?"on":""}" onclick="islAyar('risk',${v});islCiz()">${v} $</button>`).join("")}</div>
             <p class="ion k">Stop'a kadar en fazla bu kadar kaybedersin; pozisyon büyüklüğü buna göre hesaplanır.</p>`
           : `<div class="ipara"><input inputmode="decimal" aria-label="Tutar" value="${islGos(I.usd)}" oninput="islAyar('usd',this.value)"><span>$</span></div>
-            <div class="ichip">${[25,50,100,200].filter(v=>v<=(D.max_usd||200)).map(v=>`<button class="${+I.usd==v?"on":""}" onclick="islAyar('usd',${v});islCiz()">${v} $</button>`).join("")}</div>`}
+            <div class="ichip">${[25,50,100,200,500,1000].filter(v=>v<=islMax()).map(v=>`<button class="${+I.usd==v?"on":""}" onclick="islAyar('usd',${v});islCiz()">${v} $</button>`).join("")}</div>`}
         ${varPoz ? (riskMod ? `<input inputmode="decimal" placeholder="Stop fiyatı (risk buna göre)" aria-label="Stop fiyatı" value="${islGos(I.sl)}" oninput="islAyar('sl',this.value)">${hz("sl",[3,5,10])}` : "")
             + `<p class="ion k">Ekleme sonrası mevcut TP / stop toplam adede göre güncellenir; fiyatlarını Pozisyon'dan değiştirirsin.</p>`
           : `<button class="iacil ${tpslAcik?"on":""}" onclick="ISL.tpsl=!ISL.tpsl;ISL.oniz=null;islCiz()" ${riskMod?"disabled":""}><span>TP / stop ekle</span><i class="${tpslAcik?"":"oner"}">${tpslAcik?"açık":(((ISL_DURUM||{}).koruma||{}).stop_zorunlu?"kapalı · stop zorunlu":"kapalı · stop önerilir")}</i></button>

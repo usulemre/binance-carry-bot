@@ -676,6 +676,10 @@ SAAT[0] = eski_t / 1000 + 60
 g = ci.gecmis(k)
 kontrol("913: geçmiş yalnız yeni dönemi sayar (başlangıç 5000, gerçekleşen +25)", g["baslangic"] == 5000.0 and g["ozet"]["gerceklesen"] == 25.0 and g["donem"]["t"] == eski_t, g["ozet"])
 
+k17, ic17, _ = yeni(max_usd=0.0)
+k17.emir({"sembol": "BTCUSDT", "yon": "L", "usd": 5000, "pin": "482913"})
+kontrol("917: max_usd=0 → tek emir sınırı yok", abs(ic17.poz.get("BTCUSDT", 0)) > 0.05, ic17.poz)
+
 if basarisiz:
     print(f"BASARISIZ: {len(basarisiz)}")
     for t in basarisiz:
