@@ -2595,6 +2595,7 @@ function almDenetle(s, p){
   ALM = ALM.filter(a=>!cal.includes(a));
   for (const a of cal){ ALM_CAL.unshift({...a, p, tc: Date.now()}); almCal(a, p); }
   ALM_CAL = ALM_CAL.slice(0, 10); almKaydet(); almBagla();
+  uyariGonder({alarmlar: ALM, calanlar_ek: cal.map(a=>({...a, p, tc: Date.now()}))});   // madde 930: sunucu aynı alarmı tekrar çaldırmasın
   if (ISL && ISL.s == s) islCiz(); else if (sayfa == "alsat") ciz();
 }
 function almCal(a, p){
@@ -2608,7 +2609,7 @@ function almCal(a, p){
   try { const C = new (window.AudioContext || window.webkitAudioContext)(), o = C.createOscillator(), g = C.createGain();
     o.frequency.value = a.yon > 0 ? 880 : 520; g.gain.setValueAtTime(0.12, C.currentTime); g.gain.exponentialRampToValueAtTime(0.001, C.currentTime + 0.6);
     o.connect(g).connect(C.destination); o.start(); o.stop(C.currentTime + 0.6); } catch(_){}
-  try { if (window.Notification && Notification.permission == "granted"){ const n = new Notification("Fiyat alarmı · " + ad, {body: m, tag: "alm-" + a.id, icon: "panel_varlik/ikon-192.png"}); n.onclick = () => { focus(); islAc(a.s); n.close(); }; } } catch(_){}
+  try { if (window.Notification && Notification.permission == "granted" && BLD.durum != "acik"){ const n = new Notification("Fiyat alarmı · " + ad, {body: m, tag: "alm-" + a.id, icon: "panel_varlik/ikon-192.png"}); n.onclick = () => { focus(); islAc(a.s); n.close(); }; } } catch(_){}
 }
 function almKur(s, v){
   v = parseFloat(islSayi(v)); const p = almFiyat(s);
@@ -2617,10 +2618,11 @@ function almKur(s, v){
   if (Math.abs(v / p - 1) < 0.0005) return "Alarm fiyatı şu anki fiyata çok yakın.";
   if (ALM.filter(a=>a.s == s).length >= 5) return "Bir coine en fazla 5 alarm.";
   ALM.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), s, f: v, yon: v > p ? 1 : -1, t: Date.now(), p0: p}); almKaydet(); almBagla();
+  uyariGonder({alarmlar: ALM});   // madde 930
   try { if (window.Notification && Notification.permission == "default") Notification.requestPermission(); } catch(_){}
   return null;
 }
-function almSil(id){ ALM = ALM.filter(a=>a.id != id); almKaydet(); almBagla(); if (ISL) islCiz(); if (sayfa == "alsat") ciz(); }
+function almSil(id){ ALM = ALM.filter(a=>a.id != id); almKaydet(); almBagla(); uyariGonder({alarmlar: ALM}); if (ISL) islCiz(); if (sayfa == "alsat") ciz(); }
 function islAlmKur(){ if (!ISL) return; const h = almKur(ISL.s, ISL.alm); ISL.almMsj = h; if (!h) ISL.alm = ""; islCiz(); }
 function islAlmYuzde(y){ if (!ISL) return; const p = almFiyat(ISL.s); if (!p) return; ISL.alm = String(+(p * (1 + y / 100)).toPrecision(6)); ISL.almMsj = null; islCiz(); }
 const almUzak = a => { const p = almFiyat(a.s); return p ? (a.f / p - 1) * 100 : null; };
@@ -2633,7 +2635,7 @@ function islAlmHtml(){
       <div class="ichip">${[-10,-5,-2,2,5,10].map(y=>`<button onclick="islAlmYuzde(${y})">${y>0?"+":"−"}${Math.abs(y)}%</button>`).join("")}</div>
       <div class="ialf"><input inputmode="decimal" placeholder="alarm fiyatı" aria-label="alarm fiyatı" value="${ea(ISL.alm||"")}" oninput="ISL.alm=this.value" onkeydown="if(event.key=='Enter')islAlmKur()"><button class="ibtn" onclick="islAlmKur()">Alarm kur</button></div>
       ${ISL.almMsj ? `<div class="imsj hata">${ea(ISL.almMsj)}</div>` : ""}
-      <p class="k" style="margin:6px 2px 0;line-height:1.4">Gerçek piyasa işaret fiyatı hedefi geçince sayfada uyarı${bil=="granted" ? ", tarayıcı bildirimi" : ""} ve ses. Panel açıkken çalışır (bu tarayıcıda saklanır).${bil=="denied" ? " Tarayıcı bildirimleri kapalı." : bil=="default" ? " İlk alarmda bildirim izni istenir." : ""}</p>`}</div>`;
+      <p class="k" style="margin:6px 2px 0;line-height:1.4">Gerçek piyasa işaret fiyatı hedefi geçince sayfada uyarı${bil=="granted" ? ", tarayıcı bildirimi" : ""} ve ses. Alarm sunucuda saklanır: panel kapalıyken de ${BLD.durum == "acik" ? "telefonuna bildirim gelir" : "denetlenir — telefona gelmesi için ☰ Menü → Bildirimler"}.</p>`}</div>`;
 }
 // MADDE 906: RİSK UYARILARI — panel tarafında (emir değil), fiyat alarmıyla aynı uyarı yolu (sayfa uyarısı + bildirim + titreşim + ses).
 // 1) pozisyon zararı her `kz` $ kademesini aşınca  2) fiyat 15 dk içinde pozisyona karşı %`hiz` gidince (30 dk'da bir)
@@ -2643,7 +2645,28 @@ const RU_VAR = {acik: true, kz: 250, hiz: 10, hesap: 1000, lik: 50, fon: 3};   /
 let RU = (()=>{ try { return {...RU_VAR, ...(JSON.parse(localStorage.getItem("carry_risk_uyari") || "{}") || {})}; } catch(_){ return {...RU_VAR}; } })();
 let RU_D = (()=>{ try { return JSON.parse(localStorage.getItem("carry_risk_durum") || "{}") || {}; } catch(_){ return {}; } })(), RU_IZ = {};
 function ruKaydet(){ try { localStorage.setItem("carry_risk_uyari", JSON.stringify(RU)); localStorage.setItem("carry_risk_durum", JSON.stringify(RU_D)); } catch(_){} }
-function ruAyar(k, v){ if (k == "acik") RU.acik = !!v; else { v = parseFloat(islSayi(v)); if (!(v > 0)) return; RU[k] = v; } RU_D = {}; ruKaydet(); almCanliBoya.k = null; }
+function ruAyar(k, v){ if (k == "acik") RU.acik = !!v; else { v = parseFloat(islSayi(v)); if (!(v > 0)) return; RU[k] = v; } RU_D = {}; ruKaydet(); almCanliBoya.k = null; uyariGonder({ru: RU}); }
+// MADDE 930: alarmlar + risk eşikleri SUNUCUDA (alsat_izci) — panel kurulanı yazar, açılışta ve dakikada bir okur (başka cihazdaki değişiklik
+// ve sunucuda çalan alarmlar buraya gelir). Sunucu kaydı hiç yazılmamışsa (rev 0) bu tarayıcıdaki eski alarmlar / eşikler bir kez taşınır.
+async function uyariGonder(g){
+  if (VERI_GOMULU) return;
+  try { const d = await (await fetch("api/islem/uyari", {method: "POST", headers: {"Content-Type": "application/json", "X-Carry-Islem": "1"}, body: JSON.stringify(g)})).json();
+    if (d && d.ok) uyariUygula(d, false); } catch(_){}
+}
+function uyariUygula(d, tam){
+  const onceA = JSON.stringify(ALM), onceC = JSON.stringify(ALM_CAL.map(c=>c.id));
+  ALM = Array.isArray(d.alarmlar) ? d.alarmlar : ALM;
+  if (Array.isArray(d.calanlar)){ const yerel = ALM_CAL.filter(c=>!d.calanlar.some(x=>x.id == c.id)); ALM_CAL = d.calanlar.concat(yerel).sort((a,b)=>(b.tc||0)-(a.tc||0)).slice(0, 10); }
+  if (d.ru && tam){ const yeni = {...RU_VAR, ...d.ru}; if (JSON.stringify(yeni) != JSON.stringify(RU)){ RU = yeni; RU_D = {}; ruKaydet(); } }
+  almKaydet(); almBagla();
+  if (JSON.stringify(ALM) != onceA || JSON.stringify(ALM_CAL.map(c=>c.id)) != onceC){ if (ISL) islCiz(); else if (ALAN == "alsat") ciz(); }
+}
+async function uyariYukle(){
+  if (VERI_GOMULU) return;
+  try { const d = await (await fetch("api/islem/uyari", {cache: "no-store"})).json(); if (!d || !d.ok) return;
+    if (!d.rev && (ALM.length || JSON.stringify({...RU_VAR, ...RU}) != JSON.stringify(RU_VAR))) return uyariGonder({alarmlar: ALM, ru: RU});
+    uyariUygula(d, true); } catch(_){}
+}
 function ruCal(s, baslik, metin, tur){
   ALM_CAL.unshift({id: "r" + Date.now().toString(36), s: s || "", tur: "risk", baslik, metin, tc: Date.now()}); ALM_CAL = ALM_CAL.slice(0, 10); almKaydet();
   const ad = s ? s.replace(/USDT$/,"") : "";
@@ -2655,7 +2678,7 @@ function ruCal(s, baslik, metin, tur){
   try { navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 300]); } catch(_){}
   try { const C = new (window.AudioContext || window.webkitAudioContext)(); for (const [i, fr] of [[0, 660], [0.25, 440]]){ const o = C.createOscillator(), g = C.createGain();
     o.frequency.value = fr; g.gain.setValueAtTime(0.14, C.currentTime + i); g.gain.exponentialRampToValueAtTime(0.001, C.currentTime + i + 0.22); o.connect(g).connect(C.destination); o.start(C.currentTime + i); o.stop(C.currentTime + i + 0.24); } } catch(_){}
-  try { if (window.Notification && Notification.permission == "granted"){ const n = new Notification("⚠️ " + baslik, {body: metin, tag: "ru-" + tur + "-" + ad, icon: "panel_varlik/ikon-192.png"}); n.onclick = () => { focus(); if (s) islAc(s); n.close(); }; } } catch(_){}
+  try { if (window.Notification && Notification.permission == "granted" && BLD.durum != "acik"){ const n = new Notification("⚠️ " + baslik, {body: metin, tag: "ru-" + tur + "-" + ad, icon: "panel_varlik/ikon-192.png"}); n.onclick = () => { focus(); if (s) islAc(s); n.close(); }; } } catch(_){}
 }
 function ruKademe(anahtar, k, cal){   // k: şu anki kademe (0 = eşik altı). Yükselince uyar; iki kademe düşünce taban iner (yeniden uyarabilsin)
   const o = RU_D[anahtar];
@@ -2694,7 +2717,7 @@ function ruHtml(){
   return `<div class="ruk"><div class="ruh"><button class="gayr" onclick="olayAc('asru')" aria-expanded="${ac}">${ac?"▾":"▸"} Risk uyarıları <span class="k">${RU.acik ? `açık · zarar her ${para(RU.kz)}, %${islGos(RU.hiz)} / 15 dk` : "kapalı"}</span></button>
       <button class="rus ${RU.acik?"on":""}" role="switch" aria-checked="${RU.acik}" aria-label="Risk uyarıları" onclick="ruAyar('acik',${!RU.acik});ciz()"><i></i></button></div>
     ${!ac ? "" : `${g("kz", "Pozisyon zararı", "$", "her bu kadar zararda bir kez")}${g("hiz", "Hızlı ters hareket", "%", "15 dakika içinde, pozisyonuna karşı")}${g("hesap", "Hesabın toplam zararı", "$", "açık K/Z, her bu kadarda bir kez")}${g("lik", "Likidasyona yaklaşma", "%", "bu kadar, yarısı ve beşte biri kala")}${g("fon", "Funding yükü", "%", "günlük funding büyüklüğün bu kadarını aşınca")}
-      <p class="k" style="margin:6px 2px 0;line-height:1.4">Emir değil, haber verir. Panel açıkken çalışır; sayfa açıldığında mevcut durum taban alınır, ondan sonraki kötüleşmelerde uyarır.</p>`}</div>`;
+      <p class="k" style="margin:6px 2px 0;line-height:1.4">Emir değil, haber verir. Eşikler sunucuda saklanır; sunucu 20 sn'de bir denetler — panel kapalıyken de ${BLD.durum == "acik" ? "telefonuna bildirim gelir" : "telefona gelmesi için ☰ Menü → Bildirimler"}. İlk görülen durum taban alınır, ondan sonraki kötüleşmelerde uyarır.</p>`}</div>`;
 }
 function asAlarmHtml(){   // Al-Sat ana sayfasında tüm alarmlar + son çalanlar
   if (!(ISL_DURUM||{}).ayri && !ALM.length && !ALM_CAL.length) return "";
@@ -4194,6 +4217,7 @@ async function yukle(){
 }
 yukle(); if(!VERI_GOMULU){ setInterval(yukle, 60000); setInterval(canliBoya, 1000); }
 if(!VERI_GOMULU && "serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js"); }catch(e){} }
+if(!VERI_GOMULU){ bldDurum(); setTimeout(uyariYukle, 1500); setInterval(uyariYukle, 60000); }   // madde 929 / 930
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ()=>VERI && ciz());
 </script></body></html>"""
 
@@ -4327,6 +4351,10 @@ def uygulama(klasorler: list[str]):
     def islem_gecmis():
         return _islem_ilet("GET", "gecmis")
 
+    @app.get("/api/islem/uyari")   # madde 930: alarmlar + risk eşikleri (sunucu kaydı)
+    def islem_uyari():
+        return _islem_ilet("GET", "uyari")
+
     @app.get("/api/islem/pozisyon/<sem>")
     def islem_poz(sem):
         if not re.match(r"^[A-Z0-9]{2,20}USDT$", sem or ""):
@@ -4335,7 +4363,7 @@ def uygulama(klasorler: list[str]):
 
     @app.post("/api/islem/<yol>")
     def islem_post(yol):
-        if yol not in ("onizle", "emir", "tpsl", "iz", "not", "kapat", "iptal", "teminat"):
+        if yol not in ("onizle", "emir", "tpsl", "iz", "not", "kapat", "iptal", "teminat", "uyari"):
             return jsonify({"ok": False, "hata": "bilinmeyen işlem"}), 404
         if request.headers.get("X-Carry-Islem") != "1" or not request.is_json:
             return jsonify({"ok": False, "hata": "geçersiz istek"}), 403

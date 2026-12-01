@@ -740,6 +740,14 @@ kontrol("929: bilinmeyen push servisi 400", _a929.post("/bildirim/abone", json={
 kontrol("929: abone yokken deneme 502", _a929.post("/bildirim/dene", json={}).status_code == 502)
 kontrol("929: bilinmeyen yol 404", _a929.post("/bildirim/x", json={}).status_code == 404)
 
+# 24d. madde 930: alarmlar / risk eşikleri sunucu kaydı
+os.environ["CARRY_ALSAT_UYARI"] = os.path.join(_tf929.mkdtemp(), "uyari.json")
+_u0 = _a929.get("/uyari").get_json()
+kontrol("930: boş kayıt rev 0, varsayılan eşikler", _u0["ok"] and _u0["rev"] == 0 and _u0["alarmlar"] == [] and _u0["ru"]["kz"] == 250, _u0)
+_u1 = _a929.post("/uyari", json={"alarmlar": [{"id": "a", "s": "BTCUSDT", "f": 1e5, "yon": 1}], "ru": {"kz": 100}}).get_json()
+kontrol("930: yazılır ve okunur", _u1["ok"] and _u1["rev"] == 1 and _u1["alarmlar"][0]["s"] == "BTCUSDT" and _a929.get("/uyari").get_json()["ru"]["kz"] == 100, _u1)
+kontrol("930: JSON olmayan gövde reddedilir", _a929.post("/uyari", data="x").status_code == 400)
+
 if basarisiz:
     print(f"BASARISIZ: {len(basarisiz)}")
     for t in basarisiz:

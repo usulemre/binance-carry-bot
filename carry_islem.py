@@ -91,6 +91,7 @@ def ayarlar() -> dict:
             "izole": os.getenv("CARRY_ALSAT_IZOLE", "1").strip() not in ("0", "false", "False"),
             "koruma_dosya": os.getenv("CARRY_ALSAT_KORUMA_DOSYA", os.path.join("defter", "alsat_koruma.json")),
             "donem": os.getenv("CARRY_ALSAT_DONEM", os.path.join("defter", "alsat_donem.json")),   # madde 913: hesap sıfırlanınca yeni dönem
+            "uyari": os.getenv("CARRY_ALSAT_UYARI", os.path.join("defter", "alsat_uyari.json")),   # madde 930: alarmlar + risk eşikleri (sunucu)
             "gecis_kisit": os.getenv("CARRY_ALSAT_GECIS", "1").strip() not in ("0", "false", "False"),
             "ayni_anahtar": bool(os.getenv("ALSAT_API_KEY", "").strip()) and os.getenv("ALSAT_API_KEY", "").strip() == os.getenv("BINANCE_API_KEY", "").strip()}
 
@@ -1753,6 +1754,20 @@ def uygulama(kapi_fabrika=None):
             return {"ulasan": n}
         raise Hata("bilinmeyen", 404)
 
+    # MADDE 930: fiyat alarmları + risk eşikleri sunucuda (panel kapalıyken de denetlenir, telefona bildirim)
+    def _uyari_yol() -> str:
+        return ayarlar().get("uyari") or os.path.join("defter", "alsat_uyari.json")
+
+    @app.get("/uyari")
+    def r_uyari():
+        import alsat_izci
+        return calistir(lambda: alsat_izci.gorunum(alsat_izci.oku(_uyari_yol())))
+
+    @app.post("/uyari")
+    def r_uyari_yaz():
+        import alsat_izci
+        return calistir(lambda: alsat_izci.ayar_guncelle(_uyari_yol(), govde()))
+
     @app.get("/bildirim/anahtar")
     def r_bld_anahtar():
         return calistir(lambda: _bld("anahtar"))
@@ -1826,6 +1841,30 @@ def _anlik_dongu(app) -> None:
         time.sleep(ANLIK_ARA_SN)
 
 
+def _uyari_dongu(app) -> None:
+    """MADDE 930: 20 sn'de bir fiyat alarmları + al-sat risk uyarıları (alsat_izci). Hata döngüyü durdurmaz."""
+    import alsat_izci
+
+    def gonder(m, acil):
+        import bildirim
+        bildirim.gonder(m, acil=acil)
+
+    def poz():
+        try:
+            return alsat_izci.kapi_pozisyonlari(app.config["kapi"]())
+        except Exception as e:
+            logger.info("al-sat pozisyonları okunamadı (uyarı): %s", str(e)[:120])
+            return None
+    iz = alsat_izci.Izci(ayarlar().get("uyari") or os.path.join("defter", "alsat_uyari.json"), alsat_izci.piyasa_fiyatlari, poz,
+                         alsat_izci.fon_araliklari, gonder)
+    while True:
+        try:
+            iz.tur()
+        except Exception as e:
+            logger.warning("al-sat uyarı turu: %s", str(e)[:200])
+        time.sleep(alsat_izci.TUR_SN)
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="carry panel işlem kapısı (yalnız 127.0.0.1)")
@@ -1836,6 +1875,7 @@ def main(argv=None) -> int:
     print(f"carry-islem: http://127.0.0.1:{a.port} (yalnız yerel; panel /api/islem/* buraya iletir)")
     app = uygulama()
     threading.Thread(target=_anlik_dongu, args=(app,), daemon=True).start()   # madde 852
+    threading.Thread(target=_uyari_dongu, args=(app,), daemon=True).start()   # madde 930
     serve(app, host="127.0.0.1", port=a.port, threads=2)
     return 0
 
