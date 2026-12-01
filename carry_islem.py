@@ -1295,6 +1295,7 @@ class Kapi:
                                "parca_tp": len(p_tp), "parca_sl": len(p_sl),
                                "kz": float(p.get("unRealizedProfit") or p.get("unrealizedProfit") or 0),
                                "likidasyon": float(p.get("liquidationPrice") or 0), "tp": tp, "sl": sl, "iz": iz,
+                               "izole": float(p.get("isolatedWallet") or 0) > 0 or str(p.get("marginType", "")).lower() == "isolated",   # madde 920
                                "pay": None if ayri else self._payim(sem, a, float(p.get("entryPrice") or 0))})   # madde 843
                 m = self._muhasebe(sem)
                 if m and not self.ayar.get("ayri") and m.get("q_k") is not None:   # madde 851: geçişte yalnız kullanıcının payı
@@ -1385,6 +1386,18 @@ def _hesap_ozet(ic, ayrinti: bool = False) -> dict:
     if ayrinti:   # madde 860: pozisyon teminatı, açık emir teminatı, boşta (yeni işlemde kullanılabilir) bakiye
         out.update(teminat=float(h.get("totalPositionInitialMargin") or 0), emir_teminat=float(h.get("totalOpenOrderInitialMargin") or 0),
                    bosta=float(h.get("availableBalance") or 0), bakim=float(h.get("totalMaintMargin") or 0))
+        # madde 920: toplamın tutması için teminatın dağılımı — çapraz pozisyonların kilitli teminatı + izole cüzdanlar
+        # (izole cüzdan = başlangıç teminatı + panelden eklenen teminat; totalPositionInitialMargin eklenen teminatı içermez).
+        cap = izo = izo_kz = 0.0
+        for p in h.get("positions") or []:
+            if not float(p.get("positionAmt") or 0):
+                continue
+            izw = float(p.get("isolatedWallet") or 0)
+            if izw > 0 or str(p.get("isolated")).lower() == "true":
+                izo += izw; izo_kz += float(p.get("unrealizedProfit") or 0)
+            else:
+                cap += float(p.get("initialMargin") or 0)
+        out.update(capraz_teminat=cap, izole_cuzdan=izo, izole_kz=izo_kz)
     return out
 
 

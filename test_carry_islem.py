@@ -713,4 +713,21 @@ if basarisiz:
     for t in basarisiz:
         print(f"  - {t}")
     sys.exit(1)
+# 25. madde 920: bakiye dağılımı — çapraz teminat + izole cüzdan + izole K/Z, boşta ile toplamı özkaynağa eşit
+class _IcB:
+    def futures_account(self):
+        return {"totalMarginBalance": "5394.83", "totalWalletBalance": "4945.10", "totalUnrealizedProfit": "449.73",
+                "totalPositionInitialMargin": "1062.47", "totalOpenOrderInitialMargin": "0", "availableBalance": "2510.42", "totalMaintMargin": "73.6",
+                "positions": [{"symbol": "RIVERUSDT", "positionAmt": "-1532.7", "initialMargin": "70.46", "unrealizedProfit": "-210.38", "isolatedWallet": "0", "isolated": False},
+                              {"symbol": "BLESSUSDT", "positionAmt": "-34134", "initialMargin": "258.40", "unrealizedProfit": "84.99", "isolatedWallet": "0", "isolated": False},
+                              {"symbol": "EULUSDT", "positionAmt": "-709.9", "initialMargin": "42.05", "unrealizedProfit": "-42.97", "isolatedWallet": "0", "isolated": False},
+                              {"symbol": "BULLAUSDT", "positionAmt": "-8582", "initialMargin": "194.74", "unrealizedProfit": "10.06", "isolatedWallet": "0", "isolated": False},
+                              {"symbol": "VANAUSDT", "positionAmt": "-546.73", "initialMargin": "150.65", "unrealizedProfit": "-53.00", "isolatedWallet": "629.43", "isolated": True},
+                              {"symbol": "FIGHTUSDT", "positionAmt": "-81320", "initialMargin": "346.17", "unrealizedProfit": "661.04", "isolatedWallet": "1079.87", "isolated": True},
+                              {"symbol": "XUSDT", "positionAmt": "0", "initialMargin": "0", "unrealizedProfit": "0", "isolatedWallet": "5", "isolated": True}]}
+hb = ci._hesap_ozet(_IcB(), ayrinti=True)
+assert abs(hb["capraz_teminat"] - 565.65) < 0.01 and abs(hb["izole_cuzdan"] - 1709.30) < 0.01 and abs(hb["izole_kz"] - 608.04) < 0.01, hb
+assert abs(hb["bosta"] + hb["capraz_teminat"] + hb["izole_cuzdan"] + hb["izole_kz"] - hb["ozkaynak"]) < 2, hb
+assert "capraz_teminat" not in ci._hesap_ozet(_IcB())
+
 print("Tüm panel işlem kapısı testleri geçti.")
