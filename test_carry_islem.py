@@ -708,6 +708,28 @@ k19.teminat({"sembol": "AKEUSDT", "tur": "cikar", "miktar": 30, "pin": P})
 kontrol("919: çıkar → type 2, deftere yazılır, bildirim", ic19.tm[-1]["type"] == 2 and "teminat" in open(k19.ayar["defter"]).read() and any("teminat" in m for m in bil19))
 kontrol("919: geçersiz tür reddedilir", hata_mi(lambda: k19.teminat({"sembol": "AKEUSDT", "tur": "x", "miktar": 5, "pin": P})))
 
+# 24b. madde 923: kaldıraç kademesi tavanı emir göndermeden denetlenir
+k23, ic23, _ = k12(koruma=False, max_usd=0)
+ic23.futures_leverage_bracket = lambda symbol: [{"symbol": symbol, "brackets": [
+    {"bracket": 1, "initialLeverage": 20, "notionalCap": 120, "notionalFloor": 0},
+    {"bracket": 2, "initialLeverage": 5, "notionalCap": 400, "notionalFloor": 120},
+    {"bracket": 3, "initialLeverage": 2, "notionalCap": 2000, "notionalFloor": 400}]}]
+kontrol("923: yeni izole 3x → tavan 400 $ (kaldıraç ≥ 3 kademeleri)", k23.onizle({"sembol": "AKEUSDT", "yon": "S", "usd": 150})["kaldirac_tavan"] == {"kaldirac": 3, "max_usd": 400.0})
+try:
+    k23.onizle({"sembol": "AKEUSDT", "yon": "S", "usd": 450}); _m23 = "hata yok"
+except ci.Hata as e:
+    _m23 = e.mesaj
+kontrol("923: tavanı aşan yeni pozisyon emirden önce reddedilir", "en fazla 400 $" in _m23, _m23)
+k23.emir({"sembol": "AKEUSDT", "yon": "S", "usd": 150, "pin": P})
+ic23.futures_position_information = lambda symbol=None: [{"symbol": symbol, "positionAmt": "-150"}]   # v3: kaldıraç yok
+ic23.futures_account = lambda: {"totalMarginBalance": "1000", "positions": [{"symbol": "AKEUSDT", "leverage": "20"}]}
+kontrol("923: mevcut 20x pozisyona ekleme: kalan payı söyler", hata_mi(lambda: k23.onizle({"sembol": "AKEUSDT", "yon": "S", "usd": 50}), "ekleyebilirsin"))
+kontrol("923: küçültme denetlenmez", "kaldirac_tavan" not in k23.onizle({"sembol": "AKEUSDT", "yon": "L", "usd": 50}))
+ic23.futures_leverage_bracket = lambda symbol: (_ for _ in ()).throw(RuntimeError("yok"))
+k23._tavan_onb = {}
+kontrol("923: kademe okunamazsa emir engellenmez", "kaldirac_tavan" not in k23.onizle({"sembol": "AKEUSDT", "yon": "S", "usd": 20}))
+kontrol("923: -2027 Türkçe", "kaldıracını düşür" in ci.binance_turkce("APIError(code=-2027): Exceeded the maximum allowable position at current leverage."))
+
 if basarisiz:
     print(f"BASARISIZ: {len(basarisiz)}")
     for t in basarisiz:

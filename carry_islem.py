@@ -113,6 +113,7 @@ BINANCE_TR = {
     -4061: "Pozisyon yönü ayarı uyumsuz (hesapta hedge modu açık olabilir; panel tek yönlü mod bekler).",
     -5022: "Post-only emir hemen dolacağı için reddedildi. Fiyatı değiştir ya da piyasa emri kullan.",
     -4140: "Bu coin şu an işleme kapalı.",
+    -2027: "Bu kaldıraçta bu coin için izin verilen en büyük pozisyon aşılıyor. Tutarı küçült ya da coinin kaldıracını düşür (düşük kaldıraçta tavan yükselir).",   # madde 923
     -1013: "Emir Binance'in sınır kurallarına uymuyor (adet / fiyat / tutar). Değerleri kontrol et.",
 }
 
@@ -252,6 +253,38 @@ class Kapi:
             return "kaldıraç ayarlanamadı: " + binance_turkce(str(e)).removeprefix("Binance: ")[:160]
         return None
 
+    def _kaldirac_tavan(self, sem: str, yeni: bool) -> dict | None:
+        """MADDE 923: Binance'in kaldıraç kademesi — L x kaldıraçta tutulabilecek en büyük pozisyon (notionalCap). Yeni izole pozisyon
+        panelin kaldıracıyla (ayar kaldirac) açılır; mevcut pozisyonda coinin şu anki kaldıracı. Okunamazsa None (emir Binance'e gider,
+        reddedilirse -2027 Türkçe mesajı)."""
+        try:
+            L = None
+            if yeni and self.ayar.get("ayri") and self.ayar.get("izole"):
+                L = int(self.ayar["kaldirac"])
+            else:
+                for p in self.ic.futures_position_information(symbol=sem) or []:
+                    if p.get("leverage") not in (None, ""):
+                        L = int(float(p["leverage"])); break
+                if not L:   # v3 positionRisk kaldıraç vermiyor; hesap özetinin pozisyon listesinde var
+                    for p in (self.ic.futures_account() or {}).get("positions") or []:
+                        if p.get("symbol") == sem and p.get("leverage") not in (None, ""):
+                            L = int(float(p["leverage"])); break
+            if not L:
+                return None
+            onb = getattr(self, "_tavan_onb", None)
+            if onb is None:
+                onb = self._tavan_onb = {}
+            k = onb.get(sem)
+            if not k or self.saat() - k[0] > 6 * 3600:
+                r = self.ic.futures_leverage_bracket(symbol=sem)
+                r = r[0] if isinstance(r, list) and r else r
+                k = onb[sem] = (self.saat(), [(int(x["initialLeverage"]), float(x["notionalCap"])) for x in (r or {}).get("brackets") or []])
+            caps = [cap for lv, cap in k[1] if lv >= L]
+            return {"kaldirac": L, "max_usd": max(caps)} if caps else None
+        except Exception as e:
+            logger.info("kaldıraç kademesi okunamadı %s: %s", sem, str(e)[:120])
+            return None
+
     def _kapali_neden(self) -> str | None:
         a = self.ayar
         if not a["acik"]:
@@ -381,9 +414,20 @@ class Kapi:
             raise Hata(f"bu tutarla en küçük adım altında kalıyor (en az {b['min_usd']:g} $)")
         tp, sl = self._tpsl_denetle(y, fiyat, d.get("tp"), d.get("sl"))
         poz = self._pozisyon(sem)
+        buyutur = not poz["adet"] or (poz["adet"] > 0) == (y == "L")
+        tv = self._kaldirac_tavan(sem, not poz["adet"]) if buyutur else None   # madde 923: emir göndermeden kaldıraç tavanı
+        if tv:
+            simdi = abs(poz["adet"]) * isaret
+            if simdi + adet * fiyat > tv["max_usd"] * 0.995:
+                kal = max(0.0, tv["max_usd"] * 0.995 - simdi)
+                raise Hata(f"{sem.replace('USDT', '')} için {tv['kaldirac']}x kaldıraçta en fazla {tv['max_usd']:,.0f} $ pozisyon tutulabilir"
+                           + (f"; şu an {simdi:,.0f} $ var, en fazla {kal:,.0f} $ ekleyebilirsin" if simdi else "")
+                           + ". Tutarı küçült ya da coinin kaldıracını Binance'te düşür (düşük kaldıraçta tavan yükselir).")
         o = {"sembol": sem, "yon": y, "tip": tip, "adet": adet, "fiyat": fiyat, "isaret": isaret, "usd": round(adet * fiyat, 4),
              "tp": tp, "sl": sl, "pozisyon": poz, "mod": self.ayar["mod"],
              "not": "TP/SL limit emri dolunca konulabilir (önce emir dolmalı)" if tip == "LIMIT" and (tp or sl) else ""}
+        if tv:
+            o["kaldirac_tavan"] = tv
         if self._koruma_acik():   # madde 912
             o["koruma"] = self._koruma(o)
         return o

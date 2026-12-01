@@ -4005,7 +4005,7 @@ def main(argv=None) -> int:
         return 2
     from waitress import serve
     print(f"panel: http://{a.host}:{a.port}  (salt okunur)")
-    serve(uygulama(klasorler), host=a.host, port=a.port, threads=4)
+    serve(uygulama(klasorler), host=a.host, port=a.port, threads=8)   # madde 923: sayfa açılışında coin simgeleri kuyruk biriktiriyordu
     return 0
 
 
