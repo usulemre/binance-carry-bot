@@ -35,4 +35,10 @@ G.rapor([os.path.abspath("A"), os.path.abspath("B")], "rapor.html", pdf=True)
 h = open("rapor.html").read()
 for x in ("T4", "T7K 1,15x + koşullu stop", "CCCUSDT", "+2,00%", "+4,00%"):
     if x not in h: hata.append(f"raporda yok: {x}")
+# MADDE 931: ölçek 0,4'te kitap sütunu kâr/zararın TAMAMINI gösterir (yüzdeyle tutarlı); transfer ölçekli payıyla
+_s = [{"ozkaynak": 5000.0, "kitap": 2000.0, "sermaye_olcek": 0.4, "gelir_24s": {"TRANSFER": 0}},
+      {"ozkaynak": 4900.0, "kitap": 1960.0, "sermaye_olcek": 0.4, "gelir_24s": {"TRANSFER": 0}},
+      {"ozkaynak": 5900.0, "kitap": 2360.0, "sermaye_olcek": 0.4, "gelir_24s": {"TRANSFER": 1000}}]
+_k = G.kitap_seri(_s)
+if _k != [2000.0, 1900.0, 2300.0]: hata.append(f"kitap_seri {_k} != [2000, 1900, 2300]")
 print("HATA:", hata if hata else "yok")

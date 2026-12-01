@@ -215,11 +215,29 @@ td.l,th.l{text-align:left} .pos{color:#1d7a4c;font-weight:600} .neg{color:#b3392
 .sayfa{page-break-before:always}"""
 
 
+def kitap_seri(sat: list) -> list:
+    """MADDE 931: gün sonu kitap ($) — panel madde 731 ile aynı: kitap = önceki kitap + kâr/zararın TAMAMI (+ transferin ölçekli payı).
+    Defterdeki `kitap` alanı özkaynak × CARRY_SERMAYE_OLCEK'tir; ölçek < 1 iken kâr/zararı ölçek kadar küçük gösterir (0,4'te
+    2,5 kat) — pozisyonlar kitaba göre açıldığı için kâr/zararın hepsi kitabındır. Yüzde sütunuyla ve "Son" ile tutarlı."""
+    out, kit, onc = [], None, None
+    for k in sat:
+        oz = k.get("ozkaynak")
+        if kit is None or onc is None or oz is None or onc.get("ozkaynak") is None:
+            kit = k.get("kitap", oz)
+        else:
+            t = float((k.get("gelir_24s") or {}).get("TRANSFER", 0) or 0)
+            kit = kit + (oz - onc["ozkaynak"] - t) + t * float(k.get("sermaye_olcek", 1.0) or 1.0)
+        out.append(round(kit, 4) if kit is not None else None); onc = k
+    return out
+
+
 def rapor(klasorler: list, cikti: str = "demo_defteri.html", pdf: bool = False) -> str:
     kitap = []
     for k in klasorler:
         yol = os.path.join(k, DEFTER_DOSYA)
         satir = [json.loads(l) for l in open(yol, encoding="utf-8") if l.strip()] if os.path.exists(yol) else []
+        for x, v in zip(satir, kitap_seri(satir)):   # madde 931: rapor kitabı = kâr/zararın tamamı
+            x["_kitap"] = v
         kitap.append((_ad(k, satir), satir))
     tarihler = sorted({s["tarih"] for _, sat in kitap for s in sat})
     h = [f"<!doctype html><html lang='tr'><head><meta charset='utf-8'><title>Demo Defteri</title><style>{CSS}</style></head><body>"]
@@ -247,7 +265,7 @@ def rapor(klasorler: list, cikti: str = "demo_defteri.html", pdf: bool = False) 
     for t in tarihler:
         h.append(f"<tr><td class='l'>{t}</td>" + "".join(
             f"<td class='{_sinif(d.get(t, {}).get('gun_getiri'))}'>{_yuzde(d.get(t, {}).get('gun_getiri'))}"
-            f"<br><span class='k'>{_para(d[t].get('kitap', d[t]['ozkaynak'])) if t in d else ''}</span></td>" for d in idx) + "</tr>")
+            f"<br><span class='k'>{_para(d[t].get('_kitap', d[t].get('kitap', d[t]['ozkaynak']))) if t in d else ''}</span></td>" for d in idx) + "</tr>")
     h.append("</table>")
     # her profil: gün gün ne aldı
     for ad, sat in kitap:
@@ -256,7 +274,7 @@ def rapor(klasorler: list, cikti: str = "demo_defteri.html", pdf: bool = False) 
             dg = s["degisim"]; poz = s["pozisyonlar"]
             L = sorted([(k, v) for k, v in poz.items() if v["yon"] == "L"], key=lambda x: -x[1]["usd"])
             S = sorted([(k, v) for k, v in poz.items() if v["yon"] == "S"], key=lambda x: -x[1]["usd"])
-            h.append(f"<h3 style='font-size:13px;margin:14px 0 2px'>{s['tarih']} · kitap {_para(s.get('kitap', s['ozkaynak']))} · gün "
+            h.append(f"<h3 style='font-size:13px;margin:14px 0 2px'>{s['tarih']} · kitap {_para(s.get('_kitap', s.get('kitap', s['ozkaynak'])))} · gün "
                      f"<span class='{_sinif(s.get('gun_getiri'))}'>{_yuzde(s.get('gun_getiri'))}</span> · funding "
                      f"{s['gelir_24s']['FUNDING_FEE']:+.2f} $ · gerçekleşen {s['gelir_24s']['REALIZED_PNL']:+.2f} $ · komisyon "
                      f"{s['gelir_24s']['COMMISSION']:+.2f} $</h3>")
