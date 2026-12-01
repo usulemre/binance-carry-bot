@@ -737,6 +737,8 @@ _a929 = ci.uygulama(lambda: yeni()[0]).test_client()
 _k929 = _a929.get("/bildirim/anahtar").get_json()
 kontrol("929: anahtar üretilir (87 karakter b64url)", _k929["ok"] and len(_k929["anahtar"]) == 87 and _k929["abone"] == 0, _k929)
 kontrol("929: bilinmeyen push servisi 400", _a929.post("/bildirim/abone", json={"sub": {"endpoint": "https://evil.example.com/x"}}).status_code == 400)
+kontrol("929: bilgisayar abone olamaz (yalnız telefon)", _a929.post("/bildirim/abone", json={"sub": {"endpoint": "https://fcm.googleapis.com/fcm/send/PC"}, "cihaz": "macOS"}).status_code == 400)
+kontrol("929: bilinmeyen push servisi telefondan da 400", _a929.post("/bildirim/abone", json={"sub": {"endpoint": "https://evil.example.com/x"}, "cihaz": "Android"}).status_code == 400)
 kontrol("929: abone yokken deneme 502", _a929.post("/bildirim/dene", json={}).status_code == 502)
 kontrol("929: bilinmeyen yol 404", _a929.post("/bildirim/x", json={}).status_code == 404)
 

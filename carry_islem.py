@@ -1739,6 +1739,8 @@ def uygulama(kapi_fabrika=None):
         if yol == "anahtar":
             return {"anahtar": web_push.anahtar()["pub"], "abone": len(web_push.aboneler())}
         if yol == "abone":
+            if not re.search(r"android|iphone|ipad|ios", str((d or {}).get("cihaz") or ""), re.I):   # yalnız telefona (kullanıcı isteği)
+                raise Hata("bildirimler yalnız telefona açılır")
             try:
                 r = web_push.abone_ekle((d or {}).get("sub") or {}, (d or {}).get("cihaz") or "")
             except ValueError as e:

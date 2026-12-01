@@ -1484,7 +1484,10 @@ function menuAc(){ const m = $("#menu"); m.hidden = false;
   const on = m.querySelector(".ms.on"); if (on) on.focus(); }
 // MADDE 929: TELEFONA BİLDİRİM — bu tarayıcıyı Web Push'a abone eder; sunucu (bildirim.gonder) her mesajı abonelere de yollar.
 let BLD = {durum: "?", msj: "", is: false};
+// bildirimler yalnız telefona (kullanıcı isteği): bilgisayarda abonelik ve tarayıcı bildirimi yok, sayfa içi uyarı + ses kalır
+const BLD_MOBIL = !!((navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
 function bldHtml(){
+  if (!BLD_MOBIL && BLD.durum != "acik") return `<div class="k">Bildirimler yalnız telefona gelir. Telefonda paneli aç → ☰ Menü → Bildirimler → 🔔 Bildirimleri aç.</div>`;
   const D = BLD.durum, b = (f, t, c) => `<button class="mblb ${c||""}" onclick="${f}" ${BLD.is ? "disabled" : ""}>${t}</button>`;
   const ac = D == "acik" ? `<div class="mbls on">● Bu cihaza bildirim açık</div><div class="k">Bot stop'ları, sağlık kapısı, tur hataları, Al-Sat emirleri ve risk uyarıları panel kapalıyken de telefona gelir.</div><div class="mblr">${b("bldDene()", "Deneme gönder")}${b("bldKapat()", "Kapat", "ikinci")}</div>`
     : D == "kapali" ? `<div class="k">Panel kapalıyken de bot stop'ları, Al-Sat emirleri ve risk uyarıları telefonuna gelsin.</div><div class="mblr">${b("bldAc()", "🔔 Bildirimleri aç", "ana")}</div>`
@@ -1512,7 +1515,7 @@ async function bldAc(){
       const r = await navigator.serviceWorker.ready, k = await (await fetch("api/bildirim/anahtar", {cache: "no-store"})).json();
       let sb = await r.pushManager.getSubscription();
       if (!sb) sb = await r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64u(k.anahtar)});
-      const d = await bldPost("abone", {sub: sb.toJSON(), cihaz: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ""});
+      const d = await bldPost("abone", {sub: sb.toJSON(), cihaz: (navigator.userAgentData && navigator.userAgentData.platform) || (navigator.userAgent.match(/Android|iPhone|iPad|iPod/i) || [navigator.platform || ""])[0]});
       BLD.msj = d.ok ? "Açıldı — birkaç saniye içinde deneme bildirimi gelecek." : "Kaydedilemedi: " + (d.hata || "?");
     }
   } catch(e){ BLD.msj = "Açılamadı: " + (e && e.message || e); }
@@ -2609,7 +2612,7 @@ function almCal(a, p){
   try { const C = new (window.AudioContext || window.webkitAudioContext)(), o = C.createOscillator(), g = C.createGain();
     o.frequency.value = a.yon > 0 ? 880 : 520; g.gain.setValueAtTime(0.12, C.currentTime); g.gain.exponentialRampToValueAtTime(0.001, C.currentTime + 0.6);
     o.connect(g).connect(C.destination); o.start(); o.stop(C.currentTime + 0.6); } catch(_){}
-  try { if (window.Notification && Notification.permission == "granted" && BLD.durum != "acik"){ const n = new Notification("Fiyat alarmı · " + ad, {body: m, tag: "alm-" + a.id, icon: "panel_varlik/ikon-192.png"}); n.onclick = () => { focus(); islAc(a.s); n.close(); }; } } catch(_){}
+  try { if (BLD_MOBIL && window.Notification && Notification.permission == "granted" && BLD.durum != "acik"){ const n = new Notification("Fiyat alarmı · " + ad, {body: m, tag: "alm-" + a.id, icon: "panel_varlik/ikon-192.png"}); n.onclick = () => { focus(); islAc(a.s); n.close(); }; } } catch(_){}
 }
 function almKur(s, v){
   v = parseFloat(islSayi(v)); const p = almFiyat(s);
@@ -2619,7 +2622,7 @@ function almKur(s, v){
   if (ALM.filter(a=>a.s == s).length >= 5) return "Bir coine en fazla 5 alarm.";
   ALM.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), s, f: v, yon: v > p ? 1 : -1, t: Date.now(), p0: p}); almKaydet(); almBagla();
   uyariGonder({alarmlar: ALM});   // madde 930
-  try { if (window.Notification && Notification.permission == "default") Notification.requestPermission(); } catch(_){}
+  try { if (BLD_MOBIL && window.Notification && Notification.permission == "default") Notification.requestPermission(); } catch(_){}
   return null;
 }
 function almSil(id){ ALM = ALM.filter(a=>a.id != id); almKaydet(); almBagla(); uyariGonder({alarmlar: ALM}); if (ISL) islCiz(); if (sayfa == "alsat") ciz(); }
@@ -2635,7 +2638,7 @@ function islAlmHtml(){
       <div class="ichip">${[-10,-5,-2,2,5,10].map(y=>`<button onclick="islAlmYuzde(${y})">${y>0?"+":"−"}${Math.abs(y)}%</button>`).join("")}</div>
       <div class="ialf"><input inputmode="decimal" placeholder="alarm fiyatı" aria-label="alarm fiyatı" value="${ea(ISL.alm||"")}" oninput="ISL.alm=this.value" onkeydown="if(event.key=='Enter')islAlmKur()"><button class="ibtn" onclick="islAlmKur()">Alarm kur</button></div>
       ${ISL.almMsj ? `<div class="imsj hata">${ea(ISL.almMsj)}</div>` : ""}
-      <p class="k" style="margin:6px 2px 0;line-height:1.4">Gerçek piyasa işaret fiyatı hedefi geçince sayfada uyarı${bil=="granted" ? ", tarayıcı bildirimi" : ""} ve ses. Alarm sunucuda saklanır: panel kapalıyken de ${BLD.durum == "acik" ? "telefonuna bildirim gelir" : "denetlenir — telefona gelmesi için ☰ Menü → Bildirimler"}.</p>`}</div>`;
+      <p class="k" style="margin:6px 2px 0;line-height:1.4">Gerçek piyasa işaret fiyatı hedefi geçince sayfada uyarı${bil=="granted" && BLD_MOBIL ? ", tarayıcı bildirimi" : ""} ve ses. Alarm sunucuda saklanır: panel kapalıyken de ${BLD.durum == "acik" ? "telefonuna bildirim gelir" : "denetlenir — telefona gelmesi için ☰ Menü → Bildirimler"}.</p>`}</div>`;
 }
 // MADDE 906: RİSK UYARILARI — panel tarafında (emir değil), fiyat alarmıyla aynı uyarı yolu (sayfa uyarısı + bildirim + titreşim + ses).
 // 1) pozisyon zararı her `kz` $ kademesini aşınca  2) fiyat 15 dk içinde pozisyona karşı %`hiz` gidince (30 dk'da bir)
@@ -2678,7 +2681,7 @@ function ruCal(s, baslik, metin, tur){
   try { navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 300]); } catch(_){}
   try { const C = new (window.AudioContext || window.webkitAudioContext)(); for (const [i, fr] of [[0, 660], [0.25, 440]]){ const o = C.createOscillator(), g = C.createGain();
     o.frequency.value = fr; g.gain.setValueAtTime(0.14, C.currentTime + i); g.gain.exponentialRampToValueAtTime(0.001, C.currentTime + i + 0.22); o.connect(g).connect(C.destination); o.start(C.currentTime + i); o.stop(C.currentTime + i + 0.24); } } catch(_){}
-  try { if (window.Notification && Notification.permission == "granted" && BLD.durum != "acik"){ const n = new Notification("⚠️ " + baslik, {body: metin, tag: "ru-" + tur + "-" + ad, icon: "panel_varlik/ikon-192.png"}); n.onclick = () => { focus(); if (s) islAc(s); n.close(); }; } } catch(_){}
+  try { if (BLD_MOBIL && window.Notification && Notification.permission == "granted" && BLD.durum != "acik"){ const n = new Notification("⚠️ " + baslik, {body: metin, tag: "ru-" + tur + "-" + ad, icon: "panel_varlik/ikon-192.png"}); n.onclick = () => { focus(); if (s) islAc(s); n.close(); }; } } catch(_){}
 }
 function ruKademe(anahtar, k, cal){   // k: şu anki kademe (0 = eşik altı). Yükselince uyar; iki kademe düşünce taban iner (yeniden uyarabilsin)
   const o = RU_D[anahtar];
