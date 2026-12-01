@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """MADDE 671 testleri: panel salt okunur; anahtar sızdırmaz; şifre; güvenlik başlıkları; dış arayüz şifresiz reddedilir; özet doğru."""
 import os, sys, json, tempfile
+os.environ["CARRY_PUSH_DIZIN"] = tempfile.mkdtemp()   # madde 929: test gerçek VAPID anahtarına / aboneliklere dokunmaz
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _h = 0
 def kontrol(ad, ok, ek=""):
@@ -162,7 +163,13 @@ _sy = app.get("/").data
 kontrol("sayfada ayar kartı, eski 'ayar ONERILEN' başlığı yok", b"ayarKart" in _sy and b"Kitap ($) \xc2\xb7 ayar" not in _sy)
 # MADDE 738: SW dış istekleri (Binance) yakalamaz; sürüm değişti (eski SW eski CSP ile Binance'i engelliyordu)
 _swj = app.get("/sw.js").data.decode()
-kontrol("SW dış kaynaklı isteğe karışmaz", "u.origin!==location.origin" in _swj and "carry-kabuk-v3" in _swj)
+kontrol("SW dış kaynaklı isteğe karışmaz", "u.origin!==location.origin" in _swj and "carry-kabuk-v4" in _swj)
+# MADDE 929: SW push gelince mesajı panelden çeker, bildirime dokununca paneli açar
+kontrol("SW push + bildirim tıklaması", 'addEventListener("push"' in _swj and "api/bildirim/son" in _swj and "notificationclick" in _swj)
+_bk = app.get("/api/bildirim/anahtar").get_json()
+kontrol("bildirim anahtarı 65 baytlık nokta (b64url 87 karakter)", _bk["ok"] and len(_bk["anahtar"]) == 87, _bk)
+kontrol("bildirim aboneliği CSRF başlığı olmadan reddedilir", app.post("/api/bildirim/abone", json={"sub": {}}).status_code == 403)
+kontrol("bilinmeyen push servisi reddedilir", app.post("/api/bildirim/abone", json={"sub": {"endpoint": "https://evil.example.com/x"}}, headers={"X-Carry-Islem": "1"}).status_code == 400)
 # MADDE 740: gömülü yazı tipi + dosyadan simge; CSP font-src 'self'; önbelleğe alınabilir
 _f = app.get("/font/inter-latin.woff2")
 kontrol("yazı tipi sunuluyor (woff2, önbelleklenir)", _f.status_code == 200 and _f.data[:4] == b"wOF2" and "no-store" not in _f.headers.get("Cache-Control", ""), _f.headers.get("Cache-Control"))

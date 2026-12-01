@@ -960,6 +960,9 @@ header.kucuk>div:first-child{display:flex;align-items:center;gap:12px;min-width:
 #menu .ms.on{border-color:var(--vurgu);background:color-mix(in srgb,var(--vurgu) 14%,var(--kart2))}#menu .ms b{display:block;font-size:16px}#menu .ms span.k{font-size:12.5px}#menu .ms i{font-style:normal;font-size:24px}
 #menu .mp{overflow-y:auto;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px))}#menu .mtp{display:flex;justify-content:space-between;align-items:center;margin:0 2px 4px}#menu .mtp b{font-size:20px}
 #menu .mh{margin-top:8px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;font-size:11px}#menu .mz{display:block;margin-top:4px;font-size:13px;color:var(--soluk);font-variant-numeric:tabular-nums}#menu .mz b{display:inline;font-size:14px;color:var(--yazi)}
+#mbl{display:flex;flex-direction:column;gap:6px;padding:2px 2px 4px}#mbl .k{font-size:12.5px;line-height:1.4}.mbls{font-size:13.5px;font-weight:600}.mbls.on{color:var(--art)}
+.mblr{display:flex;gap:8px;flex-wrap:wrap}.mblb{border:1px solid var(--cizgi);background:var(--kart2);color:var(--yazi);font:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:10px;min-height:40px;cursor:pointer}
+.mblb.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff}.mblb.ikinci{color:var(--soluk)}.mblb:disabled{opacity:.6}.mblm{font-size:12.5px;color:var(--uyari)}
 #menu .mtm{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--kart2);border-radius:12px;padding:3px}#menu .mtm button{height:44px;border:0;border-radius:9px;background:none;color:var(--soluk);font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}#menu .mtm button.on{background:var(--kart);color:var(--yazi);box-shadow:0 1px 3px rgba(0,0,0,.2)}#menu .mtm i{font-style:normal}
 #menu .mal{margin-top:auto;padding:12px 4px 4px;border-top:1px solid var(--cizgi);display:flex;flex-direction:column;gap:4px;font-size:12px}
 .tema{border:1px solid var(--cizgi);background:var(--kart);color:var(--soluk);border-radius:999px;width:30px;height:30px;font-size:14px;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -1475,8 +1478,59 @@ function menuAc(){ const m = $("#menu"); m.hidden = false;
     ${b("bot", "🤖", "Bot", "carry botu" + (k ? ` · ${k.mod=="live"?"canlı":"demo"}` : ""), botOz)}${b("alsat", "💱", "Al-Sat", "kendi alım satımın — bottan ayrı", asOz)}
     <div class="mh">Görünüm</div>
     <div class="mtm" role="radiogroup" aria-label="Tema">${T.map(([t,i,ad])=>`<button role="radio" aria-checked="${tema==t}" class="${tema==t?"on":""}" onclick="temaSec('${t}')"><i aria-hidden="true">${i}</i>${ad}</button>`).join("")}</div>
+    <div class="mh">Bildirimler</div><div id="mbl">${bldHtml()}</div>
     <div class="mal">${cn ? cn.outerHTML.replace('id="canliust"', "") : ""}<span class="k">Fiyatlar Binance'ten canlı · tema bu cihazda saklanır</span></div></div>`;
+  if (BLD.durum == "?") bldDurum().then(bldBoya);
   const on = m.querySelector(".ms.on"); if (on) on.focus(); }
+// MADDE 929: TELEFONA BİLDİRİM — bu tarayıcıyı Web Push'a abone eder; sunucu (bildirim.gonder) her mesajı abonelere de yollar.
+let BLD = {durum: "?", msj: "", is: false};
+function bldHtml(){
+  const D = BLD.durum, b = (f, t, c) => `<button class="mblb ${c||""}" onclick="${f}" ${BLD.is ? "disabled" : ""}>${t}</button>`;
+  const ac = D == "acik" ? `<div class="mbls on">● Bu cihaza bildirim açık</div><div class="k">Bot stop'ları, sağlık kapısı, tur hataları, Al-Sat emirleri ve risk uyarıları panel kapalıyken de telefona gelir.</div><div class="mblr">${b("bldDene()", "Deneme gönder")}${b("bldKapat()", "Kapat", "ikinci")}</div>`
+    : D == "kapali" ? `<div class="k">Panel kapalıyken de bot stop'ları, Al-Sat emirleri ve risk uyarıları telefonuna gelsin.</div><div class="mblr">${b("bldAc()", "🔔 Bildirimleri aç", "ana")}</div>`
+    : D == "red" ? `<div class="k">Bu tarayıcı bildirim iznini reddetmiş. Chrome'da adres çubuğundaki kilit simgesi → İzinler → Bildirimler → İzin ver, sonra sayfayı yenile.</div>`
+    : D == "yok" ? `<div class="k">Bu tarayıcı bildirim desteklemiyor. Telefonda Chrome ile panelin https adresinden aç.</div>` : `<div class="k">denetleniyor…</div>`;
+  return ac + (BLD.msj ? `<div class="mblm">${ea(BLD.msj)}</div>` : "");
+}
+function bldBoya(){ const e = document.getElementById("mbl"); if (e) e.innerHTML = bldHtml(); }
+async function bldDurum(){
+  try {
+    if (!window.isSecureContext || !("serviceWorker" in navigator) || !("PushManager" in window) || !window.Notification) return BLD.durum = "yok";
+    if (Notification.permission == "denied") return BLD.durum = "red";
+    const r = await navigator.serviceWorker.getRegistration(), sb = r && await r.pushManager.getSubscription();
+    BLD.durum = sb ? "acik" : "kapali";
+  } catch(_){ BLD.durum = "yok"; }
+  return BLD.durum;
+}
+const b64u = s => { const b = atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const bldPost = (yol, govde) => fetch("api/bildirim/" + yol, {method: "POST", headers: {"Content-Type": "application/json", "X-Carry-Islem": "1"}, body: JSON.stringify(govde || {})}).then(r => r.json());
+async function bldAc(){
+  BLD.is = true; BLD.msj = ""; bldBoya();
+  try {
+    if (await Notification.requestPermission() != "granted"){ BLD.msj = "Bildirim izni verilmedi."; }
+    else {
+      const r = await navigator.serviceWorker.ready, k = await (await fetch("api/bildirim/anahtar", {cache: "no-store"})).json();
+      let sb = await r.pushManager.getSubscription();
+      if (!sb) sb = await r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64u(k.anahtar)});
+      const d = await bldPost("abone", {sub: sb.toJSON(), cihaz: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ""});
+      BLD.msj = d.ok ? "Açıldı — birkaç saniye içinde deneme bildirimi gelecek." : "Kaydedilemedi: " + (d.hata || "?");
+    }
+  } catch(e){ BLD.msj = "Açılamadı: " + (e && e.message || e); }
+  BLD.is = false; await bldDurum(); bldBoya();
+}
+async function bldKapat(){
+  BLD.is = true; bldBoya();
+  try { const r = await navigator.serviceWorker.getRegistration(), sb = r && await r.pushManager.getSubscription();
+    if (sb){ await bldPost("iptal", {endpoint: sb.endpoint}); await sb.unsubscribe(); } BLD.msj = "Bu cihazda bildirimler kapatıldı."; }
+  catch(e){ BLD.msj = "Kapatılamadı: " + (e && e.message || e); }
+  BLD.is = false; await bldDurum(); bldBoya();
+}
+async function bldDene(){
+  BLD.is = true; bldBoya();
+  try { const d = await bldPost("dene"); BLD.msj = d.ok ? "Gönderildi — birkaç saniye içinde gelmeli." : "Gönderilemedi: " + (d.hata || "?"); }
+  catch(e){ BLD.msj = "Gönderilemedi: " + (e && e.message || e); }
+  BLD.is = false; bldBoya();
+}
 function temaSec(t){ tema = t; try { localStorage.setItem("carry_tema", t); } catch(_){} temaUygula(); if (VERI) ciz(); if (!$("#menu").hidden) menuAc(); }
 function menuKapat(){ const m = $("#menu"); if (m){ m.hidden = true; m.innerHTML = ""; } }
 addEventListener("keydown", e=>{ if (e.key === "Escape" && !$("#menu").hidden) menuKapat(); });
@@ -4144,12 +4198,23 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ()=>VERI &
 </script></body></html>"""
 
 
-SW_JS = """const K="carry-kabuk-v3";
+SW_JS = """const K="carry-kabuk-v4";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(K).then(c=>c.addAll(["./","ikon-192.png","ikon-512.png","font/inter-latin.woff2","font/inter-latin-ext.woff2"])));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(x=>x!==K).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);
   if(u.origin!==location.origin||e.request.method!=="GET"||u.pathname.includes("/api/")||u.pathname.includes("/paket/"))return;   // madde 738: Binance vb. dış istekler SW'den GEÇMEZ   // veri ve paket önbelleğe ALINMAZ
   e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(K).then(c=>c.put(e.request,k));return r;}).catch(()=>caches.match(e.request)));});
+// MADDE 929: yüksüz push gelince son mesajları panelden çek, görülmemişleri göster (en çok 3); son gösterilen id küçük bir önbellekte
+self.addEventListener("push",e=>{e.waitUntil((async()=>{const C=await caches.open("carry-bildirim");let son=0;
+  try{const r=await C.match("son");if(r)son=+(await r.text())||0;}catch(_){}
+  let L=[];try{const d=await (await fetch("api/bildirim/son?n=5&sonra="+son,{cache:"no-store"})).json();L=(d&&d.liste)||[];}catch(_){}
+  if(!L.length){try{const d=await (await fetch("api/bildirim/son?n=1",{cache:"no-store"})).json();L=(d&&d.liste)||[];}catch(_){}}
+  if(!L.length)return self.registration.showNotification("Carry",{body:"Yeni bildirim var — paneli aç",icon:"ikon-192.png",tag:"carry"});
+  for(const m of L.slice(-3))await self.registration.showNotification(m.baslik||"Carry",{body:m.metin||"",icon:"ikon-192.png",badge:"ikon-192.png",
+    tag:"carry-"+m.id,requireInteraction:!!m.acil,vibrate:m.acil?[300,120,300,120,300]:[200],data:{url:"./"}});
+  try{await C.put("son",new Response(String(L[L.length-1].id)));}catch(_){}})());});
+self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{
+  for(const c of cs){if("focus" in c)return c.focus();}return clients.openWindow((e.notification.data&&e.notification.data.url)||"./");}));});
 """
 
 
@@ -4278,6 +4343,47 @@ def uygulama(klasorler: list[str]):
         if org and org.split("://", 1)[-1].rstrip("/") != request.host:
             return jsonify({"ok": False, "hata": "başka kökenden istek reddedildi"}), 403
         return _islem_ilet("POST", yol, request.get_data(cache=False)[:4096])
+
+    # MADDE 929: telefona bildirim (Web Push). Abonelik / iptal / deneme POST'ları işlem kapısıyla aynı CSRF şartında.
+    def _bld_post_ok():
+        if request.headers.get("X-Carry-Islem") != "1" or not request.is_json:
+            return False
+        org = request.headers.get("Origin")
+        return not (org and org.split("://", 1)[-1].rstrip("/") != request.host)
+
+    @app.get("/api/bildirim/anahtar")
+    def bld_anahtar():
+        import web_push
+        return jsonify({"ok": True, "anahtar": web_push.anahtar()["pub"], "abone": len(web_push.aboneler())})
+
+    @app.get("/api/bildirim/son")
+    def bld_son():
+        import web_push
+        try:
+            n, sonra = int(request.args.get("n", 5)), int(request.args.get("sonra", 0))
+        except ValueError:
+            n, sonra = 5, 0
+        return jsonify({"ok": True, "liste": web_push.son(n, sonra)})
+
+    @app.post("/api/bildirim/<yol>")
+    def bld_post(yol):
+        import web_push
+        if yol not in ("abone", "iptal", "dene"):
+            return jsonify({"ok": False, "hata": "bilinmeyen"}), 404
+        if not _bld_post_ok():
+            return jsonify({"ok": False, "hata": "geçersiz istek"}), 403
+        d = request.get_json(silent=True) or {}
+        try:
+            if yol == "abone":
+                r = web_push.abone_ekle(d.get("sub") or {}, d.get("cihaz") or "")
+                web_push.gonder("Carry · bildirimler açık", "Bot stop'ları, sağlık kapısı, tur hataları, Al-Sat emirleri ve risk uyarıları bu cihaza gelecek.")
+                return jsonify({"ok": True, **r})
+            if yol == "iptal":
+                return jsonify({"ok": True, "abone": web_push.abone_sil(str(d.get("endpoint") or ""))})
+            n = web_push.gonder("Carry · deneme", "Bildirimler çalışıyor ✓ (" + _yerel().strftime("%H:%M") + ")")
+            return jsonify({"ok": n > 0, "ulasan": n, **({} if n else {"hata": "hiçbir cihaza ulaşmadı"})})
+        except ValueError as e:
+            return jsonify({"ok": False, "hata": str(e)}), 400
 
     @app.get("/paket/<ad>")
     def paket(ad):

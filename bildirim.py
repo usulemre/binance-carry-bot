@@ -85,8 +85,20 @@ def gonder(metin: str, dosya: str | None = None, anahtar: str | None = None, kis
            acil: bool = False, _requests=None) -> bool:
     """Mesaj (ve isteğe bağlı dosya) gönderir. Ayarsızsa / kısılmışsa / hata olursa False; ASLA istisna fırlatmaz."""
     try:
-        if not ayarli() or kisilmali(anahtar, kisma_sn):
+        if kisilmali(anahtar, kisma_sn):
             return False
+        # MADDE 929: telefona bildirim (Web Push) — panelden "Bildirimleri aç" denmiş tarayıcılara; Telegram'dan bağımsız
+        push_ok = False
+        try:
+            import web_push
+            if web_push.abone_var():
+                push_ok = web_push.gonder(("🚨 " if acil else "") + f"Carry · {kurulum_adi()}", metin, acil=acil) > 0
+        except Exception:
+            push_ok = False
+        if not ayarli():
+            if push_ok:
+                _isaretle(anahtar)
+            return push_ok
         req = _requests
         if req is None:
             import requests as req
@@ -103,12 +115,12 @@ def gonder(metin: str, dosya: str | None = None, anahtar: str | None = None, kis
                          data={"chat_id": chat, "text": govde, "disable_notification": not acil,
                                "disable_web_page_preview": True}, timeout=10)
         ok = getattr(r, "status_code", 0) == 200
-        if ok:
+        if ok or push_ok:
             _isaretle(anahtar)
         else:
             # token'ı loga YAZMA (hata gövdesi token içermez; URL içerir -> URL'yi yazmıyoruz)
             logger.warning("telegram bildirimi gönderilemedi (HTTP %s)", getattr(r, "status_code", "?"))
-        return ok
+        return ok or push_ok
     except Exception as e:
         logger.warning("telegram bildirimi gönderilemedi (%s)", type(e).__name__)
         return False
