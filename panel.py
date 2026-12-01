@@ -3310,18 +3310,19 @@ function ozetSayfa(k, svc, sv){   // madde 758: sade — kahraman alan kartsız,
 // dağılımı, aynı uzunlukta). Şerit: %5-%95 bandı, ortanca çizgisi, gerçekleşen nokta. Güç düşükken bunu açıkça söyler.
 function sapmaHtml(k){
   const S = k.sapma; if (!S || S.hata) return "";
-  if (S.durum == "YETERSİZ") return `<div class="kart sapk"><div class="dnk">Sonuç beklenen aralıkta mı?</div><div class="k" style="margin-top:6px">${S.gun} gün veri var, karşılaştırma 7. günde başlar.</div></div>`;
+  if (S.durum == "YETERSİZ") return `<div class="kart sapk"><div class="dnk">Bu dönem geçmişe göre nasıl?</div><div class="k" style="margin-top:6px">${S.gun} gün veri var, karşılaştırma 7. günde başlar.</div></div>`;
   const B = S.bant, yz = v => (v < 0 ? "−" : "+") + "%" + Math.abs(v * 100).toFixed(1).replace(".", ",");
   const lo = Math.min(B.p1, S.gercek) - 0.02, hi = Math.max(B.p95, S.gercek) + 0.02, x = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
   const ton = S.durum == "CİDDİ SAPMA" ? "eks" : S.durum == "BEKLENENİN ALTINDA" ? "uy" : S.durum == "NORMAL" ? "ok" : "ok";
-  const ad = {"CİDDİ SAPMA": "Beklenenin çok altında", "BEKLENENİN ALTINDA": "Beklenenin altında", "NORMAL": "Beklenen aralıkta", "BEKLENENİN ÇOK ÜSTÜNDE": "Beklenenin çok üstünde"}[S.durum] || S.durum;
+  const ad = {"CİDDİ SAPMA": "Geçmişe göre çok kötü dönem", "BEKLENENİN ALTINDA": "Geçmişe göre kötü dönem", "NORMAL": "Geçmişteki gibi", "BEKLENENİN ÇOK ÜSTÜNDE": "Geçmişe göre çok iyi dönem"}[S.durum] || S.durum;
   const kac = Math.max(1, Math.round(S.yuzdelik));
-  return `<div class="kart sapk"><div class="dnh"><span class="dnk">Sonuç beklenen aralıkta mı?</span><span class="sapc ${ton}">${ad}</span></div>
+  return `<div class="kart sapk"><div class="dnh"><span class="dnk">Bu dönem geçmişe göre nasıl?</span><span class="sapc ${ton}">${ad}</span></div>
     <div class="saps" role="img" aria-label="Gerçekleşen ${yz(S.gercek)}, beklenen aralık ${yz(B.p5)} ile ${yz(B.p95)}">
       <i class="sapb" style="left:${x(B.p5)}%;width:${(x(B.p95) - x(B.p5)).toFixed(2)}%"></i><i class="sapo" style="left:${x(B.orta)}%"></i><i class="sapn ${ton}" style="left:${x(S.gercek)}%"></i></div>
     <div class="sapl"><span>${yz(B.p5)}</span><span>ortanca ${yz(B.orta)}</span><span>${yz(B.p95)}</span></div>
     <div class="sapm"><b class="${S.gercek >= 0 ? "art" : "eks"}">${yz(S.gercek)}</b> son ${S.gun} günde (${ea(S.kaynak)})${S.demo ? ` · demo hesapla ${yz(S.demo.gercek)}` : ""}</div>
-    <div class="k" style="margin-top:4px;line-height:1.45">Geriye dönük testte aynı uzunluktaki dönemlerin ${S.yuzdelik < 50 ? `yalnız %${kac}'i bundan kötü` : `%${Math.max(1, Math.round(100 - S.yuzdelik))}'i bundan iyi`}.
+    <div class="k" style="margin-top:4px;line-height:1.45">Stratejinin 2020'den beri geriye dönük testteki ${S.gun} günlük dönemlerinin ${S.yuzdelik < 50 ? `yalnız %${kac}'i bundan kötü` : `%${Math.max(1, Math.round(100 - S.yuzdelik))}'i bundan iyi`}.
+      Bu, botun testten saptığını değil, dönemin ne kadar sıra dışı olduğunu ölçer: aynı günlerin geriye dönük testi de benzer sonuç veriyorsa sorun icrada değil, piyasadadır.
       ${S.guc < 50 ? `Bu süre kısa: strateji tamamen bozulmuş olsa bile test bunu yalnız %${Math.round(S.guc)} olasılıkla yakalardı — tek başına karar verdirmez.` : ""}${S.dusus != null ? ` En büyük düşüş ${yz(S.dusus)}.` : ""}</div></div>`;
 }
 // madde 881: Özet'te pozisyon dengesi — long / short büyüklüğü tek çubukta, sayılar, net ve açık K/Z; dokununca Pozisyonlar
