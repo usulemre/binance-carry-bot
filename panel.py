@@ -2350,7 +2350,7 @@ function tvKur(){
   TV.hac = ch.addSeries(L.HistogramSeries, {priceFormat: {type: "volume"}, lastValueVisible: false, priceLineVisible: false}, 1);
   ch.priceScale("right").applyOptions({scaleMargins: {top: 0.08, bottom: 0.06}});
   try { const P = ch.panes(); if (P[1]) P[1].setHeight(Math.max(60, Math.round(kutu.clientHeight * 0.16))); } catch(_){}
-  TV.isaret = L.createSeriesMarkers(TV.mum, []);
+  TV.isaret = L.createSeriesMarkers(TV.mum, []); TV.isaretCz = L.createSeriesMarkers(TV.cz, []);   // madde 926: çizgi modunda da (gizli serinin işareti çizilmez)
   ch.subscribeCrosshairMove(prm => tvLejant(prm && prm.time != null ? prm.seriesData.get(TV.mum) : null));
   ch.timeScale().subscribeVisibleLogicalRangeChange(r => { if (r && r.from < 40 && TV && !TV.yuk && !TV.bitti) tvEski(); });
   tvVeri(true);
@@ -2418,9 +2418,11 @@ function tvIslMetin(bt){   // madde 926: imlecin mumundaki işlemlerin (yön · 
 }
 function tvCizgiler(){
   const T = TV, L = window.LightweightCharts; if (!T || !T.mum) return;
-  for (const c of T.cizgiler || []) try { T.mum.removePriceLine(c); } catch(_){}
+  for (const [sr, c] of T.cizgiler || []) try { sr.removePriceLine(c); } catch(_){}
   T.cizgiler = [];
-  const ekle = (v, ad, renk, kesik) => { v = +v; if (v > 0) T.cizgiler.push(T.mum.createPriceLine({price: v, color: renk, lineWidth: 1, lineStyle: kesik ? L.LineStyle.Dashed : L.LineStyle.Solid, axisLabelVisible: true, title: ad})); };
+  // madde 926: çizgiler iki seride de (mum / çizgi modu hangisi görünürse onunla birlikte görünür)
+  const ekle = (v, ad, renk, kesik) => { v = +v; if (!(v > 0)) return; const o = {price: v, color: renk, lineWidth: 1, lineStyle: kesik ? L.LineStyle.Dashed : L.LineStyle.Solid, axisLabelVisible: true, title: ad};
+    for (const sr of [T.mum, T.cz]) T.cizgiler.push([sr, sr.createPriceLine(o)]); };
   const vr = css("--vurgu"), ar_ = css("--art"), ek = css("--eks"), uy = css("--uyari"), mor = css("--mor");
   if (T.kaynak == "isl" && ISL && ISL.s == T.s){
     const P = ISL.poz && ISL.poz.pozisyon, TT = (ISL.poz && ISL.poz.tpsl) || [];
@@ -2448,7 +2450,7 @@ function tvIsaretler(){
     (T.islBar[bt] = T.islBar[bt] || []).push(x);
     const al = x.yon == "AL"; M.push({time: bt, position: al ? "belowBar" : "aboveBar", color: al ? css("--art") : css("--eks"), shape: al ? "arrowUp" : "arrowDown", text: ""}); }
   M.sort((a,b)=>a.time - b.time);
-  try { T.isaret.setMarkers(M); } catch(_){}
+  try { T.isaret.setMarkers(M); T.isaretCz.setMarkers(M); } catch(_){}
 }
 function tvAr(a){
   if (!TV || !TV_SN[a] || TV.ar == a) return; TV.ar = a; try { localStorage.setItem("carry_tv_ar", a); } catch(_){}
