@@ -1175,7 +1175,7 @@ th{color:var(--soluk);font-weight:500}td.l,th.l{text-align:left}.tablo{overflow-
 .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 4px}.kpi>div{background:var(--kart2);border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;gap:1px;min-width:0}.kpi span{font-size:11px;color:var(--soluk)}.kpi b{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi b.art{color:var(--art)}.kpi b.eks{color:var(--eks)}.kpi i{font-style:normal;font-size:11px;color:var(--soluk);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (max-width:380px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .asfn{cursor:pointer;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--kart2);font-size:13px}.asfn>b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.asfn b.art{color:var(--art)}.asfn b.eks{color:var(--eks)}
 .isl .igl.alm{stroke:var(--mor)}.isl .ige.alm rect{fill:var(--mor)}.isl .igad.alm rect{stroke:var(--mor)}.isl .igad.alm text{fill:var(--mor)}
-.apfn{display:block;font-size:11.5px;color:var(--soluk);margin-top:1px}.apfn b{font-weight:600;font-variant-numeric:tabular-nums}.apfn b.art{color:var(--art)}.apfn b.eks{color:var(--eks)}
+.aps.apfy{white-space:nowrap}.apfn{display:block;font-size:11.5px;color:var(--soluk);margin-top:1px}.apfn b{font-weight:600;font-variant-numeric:tabular-nums}.apfn b.art{color:var(--art)}.apfn b.eks{color:var(--eks)}
 .igel{margin-top:12px;padding-top:10px;border-top:1px solid var(--cizgi);font-size:13px}.igel>div{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.igel b{font-variant-numeric:tabular-nums}.igel b.art{color:var(--art)}.igel b.eks{color:var(--eks)}.igelb{font-weight:650}.igelt{border-top:1px dashed var(--cizgi);margin-top:4px;padding-top:6px!important;font-weight:700;font-size:14px}
 .ruk{margin-top:6px;border-top:1px solid var(--cizgi)}.ruh{display:flex;align-items:center;gap:8px}.ruh .gayr{flex:1;padding:12px 0}.rus{flex:none;width:46px;height:28px;border-radius:999px;border:1px solid var(--cizgi);background:var(--kart2);position:relative;cursor:pointer;padding:0}.rus i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--soluk);transition:left .15s}.rus.on{background:var(--art);border-color:var(--art)}.rus.on i{left:21px;background:#fff}
 .rua{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--cizgi)}.rua>span:first-child{display:flex;flex-direction:column;font-size:13.5px;min-width:0}.rua small{color:var(--soluk);font-size:11.5px}.ruv{display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums;color:var(--soluk)}.ruv input{width:78px;height:38px;border-radius:10px;border:1px solid var(--cizgi);background:var(--kart2);color:var(--yazi);font:inherit;font-size:15px;text-align:right;padding:0 10px}
@@ -1911,6 +1911,14 @@ function asBakiye(E, P){   // madde 861: görsel — halka (pozisyonlarda / boş
 }
 // MADDE 896: Al-Sat sıradaki funding — işaret akışındaki oran (r) ve ödeme zamanı (T); en yakın ödeme anındaki coinlerin toplamı
 // (+ alırsın / − ödersin = −adet × işaret × oran) ve 24 saatlik tahmin (her coin kendi ödeme sıklığıyla, oran sabit varsayılır).
+// MADDE 921: funding YÜKÜ — şu anki gerçek piyasa oranı aynı kalırsa bu pozisyonun günlük funding'i ($) ve büyüklüğe oranı.
+// Negatif = ödüyorsun. Oran ya da ödeme aralığı bilinmiyorsa null (aralık yüklenmediyse 8 sa varsayılır).
+function asFonGun(x){
+  const F = AS_FR[x.sembol], f = AS_F[x.sembol]; if (!F || !(f > 0) || !x.adet) return null;
+  const gun = -x.adet * f * F.r * 24 / ((FON_ARA||{})[x.sembol] || 8), buy = Math.abs(x.adet) * f;
+  return {gun, oran: buy > 0 ? gun / buy : 0, ara: (FON_ARA||{})[x.sembol] || 8, r: F.r};
+}
+const AS_FON_ROZET = 0.02;   // günde büyüklüğün %2'sinden fazla ödüyorsan satırda rozet
 function asFunding(P){
   const L = (P||[]).map(x=>({x, F: AS_FR[x.sembol], f: AS_F[x.sembol]})).filter(o=>o.F && o.f > 0 && o.x.adet);
   if (!L.length) return "";
@@ -2073,7 +2081,7 @@ function elleHtml(){   // madde 864: yeniden tasarım — özet şerit, tek stop
     const stopVar = x.sl || x.parca_sl || x.iz, tpsl = [x.tp ? `TP ${piyFiyat(x.tp)}` : x.parca_tp ? `TP ${x.parca_tp}/${n} alım` : "", x.sl ? `stop ${piyFiyat(x.sl)}` : x.parca_sl ? `stop ${x.parca_sl}/${n} alım` : "", x.iz ? `iz süren %${islGos(x.iz)}` : ""].filter(Boolean);
     return `<a class="apr" href="#piyasa" onclick="islAc('${x.sembol}');return false"><i class="ass ${sinif(x.kz)}" id="ass-${x.sembol}"></i>
       <span class="apik">${coinIkon(ad)}<span class="iyon2 ${uz?"L":"S"}">${uz?"L":"S"}</span></span>
-      <span class="aprm"><span class="aprt"><b>${ad}</b>${n > 1 ? `<span class="pyn">${n} alım</span>` : ""}${x.not ? `<span class="apn" title="${ea(x.not)}" aria-label="not var">📝</span>` : ""}${stopVar || stopsuzHepsi ? "" : `<span class="aps" title="stop yok">stop yok</span>`}</span>
+      <span class="aprm"><span class="aprt"><b>${ad}</b>${n > 1 ? `<span class="pyn">${n} alım</span>` : ""}${x.not ? `<span class="apn" title="${ea(x.not)}" aria-label="not var">📝</span>` : ""}${stopVar || stopsuzHepsi ? "" : `<span class="aps" title="stop yok">stop yok</span>`}${(()=>{ const G = asFonGun(x); return G && G.oran <= -AS_FON_ROZET ? `<span class="aps apfy" title="şu anki oranla günlük funding">funding günde ${isaretli(G.gun)} · %${(-G.oran*100).toFixed(1).replace(".",",")}</span>` : ""; })()}</span>
         <span class="k2">${x.pay && x.pay.devralinan ? `${elleKisa(x)}` : `<span class="nw">${para(deger)}</span> · <span class="nw">${elleAdet(x.adet)}</span> <span class="nw">@ ${piyFiyat(x.giris)}</span>`}</span>${tpsl.length ? `<span class="aptp">${tpsl.join(" · ")}</span>` : ""}${x.gelir && Math.abs(x.gelir.fon) >= 0.01 ? `<span class="apfn"><span class="nw">funding <b class="${sinif(x.gelir.fon)}">${isaretli(x.gelir.fon)}</b></span> · <span class="nw">net <b class="${sinif(asNet(x))}" id="asnet-${x.sembol}">${isaretli(asNet(x))}</b></span></span>` : ""}</span>
       <span class="aprk ${sinif(x.kz)}" id="askz-${x.sembol}"><b>${x.kz>=0?"▲":"▼"}\u00a0${isaretli(x.kz)}</b><span>${(kp>=0?"+":"")+kp.toFixed(1).replace(".",",")+"%"}</span></span></a>`; };
   return `${E.baglanti ? `<div class="imsj hata" role="status" style="margin:8px 0">⚠ Bağlantı yok — gösterilenler son alınan veriler. ${ea(E.baglanti.split(".")[0])}.</div>` : ""}${asBakiye(E, P)}${asRisk(E, P)}<div class="kart apk"><div class="apkh"><div><b>Açık pozisyonlar</b>${P.length ? `<span class="say">${P.length}</span>` : ""}</div>${P.length ? `<b id="astop" class="${sinif(top)}">${top>=0?"▲":"▼"}\u00a0${isaretli(top)}</b>` : ""}</div>
@@ -2276,7 +2284,7 @@ function islAlmHtml(){
 // 1) pozisyon zararı her `kz` $ kademesini aşınca  2) fiyat 15 dk içinde pozisyona karşı %`hiz` gidince (30 dk'da bir)
 // 3) hesabın açık K/Z'si her `hesap` $ kademesini aşınca  4) likidasyona %`lik`, yarısı ve beşte biri kala.
 // Kademe durumu tarayıcıda saklanır; ilk görülen durum sessizce taban olur (sayfa açılınca mevcut zararlar için uyarı yağmaz).
-const RU_VAR = {acik: true, kz: 250, hiz: 10, hesap: 1000, lik: 50};
+const RU_VAR = {acik: true, kz: 250, hiz: 10, hesap: 1000, lik: 50, fon: 3};   // madde 921: fon = günlük funding büyüklüğün %fon'unu aşınca
 let RU = (()=>{ try { return {...RU_VAR, ...(JSON.parse(localStorage.getItem("carry_risk_uyari") || "{}") || {})}; } catch(_){ return {...RU_VAR}; } })();
 let RU_D = (()=>{ try { return JSON.parse(localStorage.getItem("carry_risk_durum") || "{}") || {}; } catch(_){ return {}; } })(), RU_IZ = {};
 function ruKaydet(){ try { localStorage.setItem("carry_risk_uyari", JSON.stringify(RU)); localStorage.setItem("carry_risk_durum", JSON.stringify(RU_D)); } catch(_){} }
@@ -2316,7 +2324,12 @@ function riskDenetle(){
         deg = ruKademe("lik:" + s, k, () => ruCal(s, `${ad} likidasyona %${Math.round(u)} kaldı`, `likidasyon ${piyFiyat(x.likidasyon)} · fiyat ${piyFiyat(f)}`, "lik")) || deg; }
     }
   }
-  for (const k of Object.keys(RU_D)) if (/^(kz|lik):/.test(k) && !P.some(x=>k.endsWith(":" + x.sembol))){ delete RU_D[k]; deg = true; }   // kapanan pozisyon
+  if (RU.fon > 0 && FON_ARA) for (const x of P){   // madde 921: funding yükü kademesi (her RU.fon %'de bir); aralıklar yüklenmeden ölçme
+    const G = asFonGun(x), s = x.sembol, ad = s.replace(/USDT$/,""); if (!G) continue;
+    deg = ruKademe("fon:" + s, G.oran < 0 ? Math.floor(-G.oran * 100 / RU.fon) : 0, () => ruCal(s, `${ad} funding günde ${isaretli(G.gun)}`,
+      `büyüklüğün %${(-G.oran*100).toFixed(1).replace(".",",")}'i · oran ${G.r < 0 ? "−" : ""}%${Math.abs(G.r*100).toFixed(3).replace(".",",")} / ${G.ara} sa · ${x.adet < 0 ? "short" : "long"} ödüyor`, "fon")) || deg;
+  }
+  for (const k of Object.keys(RU_D)) if (/^(kz|lik|fon):/.test(k) && !P.some(x=>k.endsWith(":" + x.sembol))){ delete RU_D[k]; deg = true; }   // kapanan pozisyon
   if (RU.hesap > 0 && P.length){ const T = P.reduce((a,x)=>a + asKz(x), 0);
     deg = ruKademe("hesap", T < 0 ? Math.floor(-T / RU.hesap) : 0, () => ruCal("", `Hesabın açık zararı ${isaretli(T)}`, `${P.length} pozisyon · eşik her ${para(RU.hesap)}`, "hesap")) || deg; }
   if (deg) ruKaydet();
@@ -2325,7 +2338,7 @@ function ruHtml(){
   const ac = ACIK.has("asru"), g = (k, ad, birim, alt) => `<label class="rua"><span>${ad}<small>${alt}</small></span><span class="ruv">${birim == "%" ? "%" : ""}<input inputmode="decimal" value="${islGos(RU[k])}" onchange="ruAyar('${k}',this.value)" aria-label="${ad}">${birim == "$" ? " $" : ""}</span></label>`;
   return `<div class="ruk"><div class="ruh"><button class="gayr" onclick="olayAc('asru')" aria-expanded="${ac}">${ac?"▾":"▸"} Risk uyarıları <span class="k">${RU.acik ? `açık · zarar her ${para(RU.kz)}, %${islGos(RU.hiz)} / 15 dk` : "kapalı"}</span></button>
       <button class="rus ${RU.acik?"on":""}" role="switch" aria-checked="${RU.acik}" aria-label="Risk uyarıları" onclick="ruAyar('acik',${!RU.acik});ciz()"><i></i></button></div>
-    ${!ac ? "" : `${g("kz", "Pozisyon zararı", "$", "her bu kadar zararda bir kez")}${g("hiz", "Hızlı ters hareket", "%", "15 dakika içinde, pozisyonuna karşı")}${g("hesap", "Hesabın toplam zararı", "$", "açık K/Z, her bu kadarda bir kez")}${g("lik", "Likidasyona yaklaşma", "%", "bu kadar, yarısı ve beşte biri kala")}
+    ${!ac ? "" : `${g("kz", "Pozisyon zararı", "$", "her bu kadar zararda bir kez")}${g("hiz", "Hızlı ters hareket", "%", "15 dakika içinde, pozisyonuna karşı")}${g("hesap", "Hesabın toplam zararı", "$", "açık K/Z, her bu kadarda bir kez")}${g("lik", "Likidasyona yaklaşma", "%", "bu kadar, yarısı ve beşte biri kala")}${g("fon", "Funding yükü", "%", "günlük funding büyüklüğün bu kadarını aşınca")}
       <p class="k" style="margin:6px 2px 0;line-height:1.4">Emir değil, haber verir. Panel açıkken çalışır; sayfa açıldığında mevcut durum taban alınır, ondan sonraki kötüleşmelerde uyarır.</p>`}</div>`;
 }
 function asAlarmHtml(){   // Al-Sat ana sayfasında tüm alarmlar + son çalanlar
