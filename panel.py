@@ -1048,6 +1048,12 @@ nav.alt .nok{position:absolute;top:6px;right:calc(50% - 22px);width:8px;height:8
 .ddk.eks{background:color-mix(in srgb,var(--eks) 10%,var(--kart));border-color:color-mix(in srgb,var(--eks) 35%,transparent)}
 .ddb{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}.ddk.uyari b{color:var(--uyari)}.ddk.eks b{color:var(--eks)}
 .ddm{font-size:12.5px;margin-top:4px;line-height:1.45;opacity:.85}
+svg[data-gz]{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#gzk{position:fixed;inset:0;pointer-events:none;z-index:60}#gzk i,#gzk div{position:fixed;display:block}#gzk [hidden]{display:none!important}
+.gzl{width:0;border-left:1px dashed var(--soluk);margin-left:-.5px}.gzh{height:0;border-top:1px dashed var(--soluk)}
+.gzd{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;box-shadow:0 0 0 2px var(--kart)}
+.gzt{max-width:min(92vw,360px);padding:5px 9px;border-radius:8px;background:var(--yazi);color:var(--bg);font-size:12px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;white-space:normal;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.gzf{padding:1px 5px;border-radius:3px;background:var(--yazi);color:var(--bg);font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sapk{padding:14px}.sapc{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid currentColor}.sapc.ok{color:var(--art)}.sapc.uy{color:var(--uyari)}.sapc.eks{color:var(--eks)}
 .saps{position:relative;height:14px;margin:6px 0 4px;border-radius:999px;background:var(--kart2)}.saps i{position:absolute;top:0;height:100%}
 .sapb{background:color-mix(in srgb,var(--vurgu) 22%,transparent);border-radius:999px}.sapo{width:2px;margin-left:-1px;background:var(--vurgu)}
@@ -1734,13 +1740,13 @@ function asEgri(E){
   const yuk = v[v.length-1] >= v[0], renk = css(yuk ? "--art" : "--eks"), ilk = Y(v[0]);
   const yol = E.map((x,i)=>`${i?"L":"M"}${X(x[0]).toFixed(1)} ${Y(x[1]).toFixed(1)}`).join("");
   const tz = t => new Date(t).toLocaleString("tr-TR", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
-  const hit = E.map((x,i)=>{ const a = i ? (X(E[i-1][0]) + X(x[0])) / 2 : sol, b = i < E.length-1 ? (X(x[0]) + X(E[i+1][0])) / 2 : W - sol;
-    return `<rect x="${a.toFixed(1)}" y="0" width="${Math.max(1, b - a).toFixed(1)}" height="${H - alt}" fill="transparent"><title>${tz(x[0])} · ${para(x[1])}</title></rect>`; }).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" class="asg" role="img" aria-label="Al-sat hesap eğrisi">
+  const gz = gzKayit("asegri", {px: E.map(x=>X(x[0])), py: E.map(x=>Y(x[1])), lab: E.map((x,i)=>`${i == E.length-1 ? "şimdi" : tz(x[0])} · ${para(x[1])}`),
+    renk, alt: H - alt});   // madde 924: <title> yerine gezinme (dokunmatikte de çalışır)
+  return `<svg viewBox="0 0 ${W} ${H}" class="asg" role="img" aria-label="Al-sat hesap eğrisi"${gz}>
     <line x1="${sol}" x2="${W - sol}" y1="${ilk.toFixed(1)}" y2="${ilk.toFixed(1)}" stroke="${css("--cizgi")}" stroke-dasharray="3 4"/>
     <path d="${yol}" fill="none" stroke="${renk}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${X(t1).toFixed(1)}" cy="${Y(v[v.length-1]).toFixed(1)}" r="4" fill="${renk}" stroke="${css("--kart")}" stroke-width="2"/>
-    <text x="${sol}" y="${H - 4}" class="asgt">${tz(t0)}</text><text x="${W - sol}" y="${H - 4}" class="asgt" text-anchor="end">şimdi</text>${hit}</svg>`;
+    <text x="${sol}" y="${H - 4}" class="asgt">${tz(t0)}</text><text x="${W - sol}" y="${H - 4}" class="asgt" text-anchor="end">şimdi</text></svg>`;
 }
 // madde 855: al-sat verisini botun Geçmiş bileşenlerinin beklediği biçime çevirir (seri: tarih / kitap / gün getirisi)
 function asK(A){
@@ -2255,7 +2261,13 @@ function islGrafik(W, H){
   et.sort((a,b)=>a.y-b.y); for (let i = 1; i < et.length; i++) if (et[i].y - et[i-1].y < 15) et[i].y = et[i-1].y + 15;
   for (let i = et.length - 1; i >= 0; i--){ if (et[i].y > h - 7) et[i].y = h - 7; if (i < et.length - 1 && et[i+1].y - et[i].y < 15) et[i].y = et[i+1].y - 15; }
   for (const e of et){ const c = e.c; g += `<g class="ige ${c.cls}"><rect x="${w + 2}" y="${e.y - 7.5}" width="${sag - 3}" height="15" rx="3"/><text x="${w + 6}" y="${e.y + 4}">${e.disari ? (e.y < h/2 ? "↑" : "↓") : ""}${piyFiyat(c.v)}</text>${e.disari ? `<title>${c.ad} ${piyFiyat(c.v)} (grafik dışında)</title>` : ""}</g>`; }
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${I.s} fiyat grafiği">${g}</svg>`;
+  // madde 924: gezinme — mum ortası, kapanışa yapışan nokta; balonda zaman + açılış / yüksek / düşük / kapanış + mumun değişimi;
+  // imleç hizasında yatay çizgi ve o seviyenin fiyatı (sağ sütunda)
+  const mz = t => I.aralik == "1d" ? gzTarih(t) : `${gzTarih(t)} ${gzSaat(t)}`;
+  const gz = gzKayit("isl", {px: D.map(x=>X(x[0]) + (w / n) / 2), py: D.map(x=>Y(x[4])), w, alt: h, renk: "var(--yazi)",
+    lab: D.map(([t, o, hh, l, c])=>`${mz(t)} · A ${piyFiyat(o)} · Y ${piyFiyat(hh)} · D ${piyFiyat(l)} · K ${piyFiyat(c)} (${c >= o ? "+" : "−"}%${Math.abs((c / o - 1) * 100).toFixed(2).replace(".", ",")})`),
+    fiyat: vy => piyFiyat(lo + (h - vy) / h * (hi - lo))});
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${I.s} fiyat grafiği"${gz}>${g}</svg>`;
 }
 // MADDE 853: pencere açılınca fiyat HEMEN (REST) ve pencere açıkken o coinin kendi canlı akışı — Piyasa sekmesi açık olmasa da
 let ISL_WS = null;
@@ -2893,7 +2905,54 @@ async function mumYukle(k){
   canliBoya();
 }
 const fiyatYaz = v => v==null ? "—" : v.toLocaleString("tr-TR", v>=1000 ? {minimumFractionDigits:2,maximumFractionDigits:2} : {minimumSignificantDigits:5,maximumSignificantDigits:5});
-function cizgi(seri, W, H, renk, yatay, kimlik="c", xs=null, yatayAralikta=false, minAralik=0){
+// MADDE 924: GRAFİKTE GEZİNME — fare / parmak (yana sürükleyerek) en yakın noktaya yapışan dikey çizgi + nokta + saat ve değer balonu;
+// mum grafiğinde ayrıca imleç hizasında yatay çizgi ve o seviyenin fiyatı. Grafik kendini kaydeder (GZ_K[kimlik]: viewBox
+// koordinatında noktalar + etiketler); katman body'de sabit durur (grafik her saniye yeniden çizilse de silinmez).
+const GZ_K = {}; let GZ_P = null, GZ_T = 0;
+function gzKayit(id, o){ GZ_K[id] = o; return ` data-gz="${ea(id)}"`; }
+function gzEl(){ let e = document.getElementById("gzk");
+  if (!e){ e = document.createElement("div"); e.id = "gzk"; e.hidden = true; e.setAttribute("aria-hidden", "true");
+    e.innerHTML = '<i class="gzl"></i><i class="gzh"></i><i class="gzd"></i><div class="gzf"></div><div class="gzt"></div>'; document.body.appendChild(e); }
+  return e; }
+function gzGizle(){ const e = document.getElementById("gzk"); if (e) e.hidden = true; GZ_P = null; }
+function gzGoster(svg, cx, cy){
+  const o = GZ_K[svg.getAttribute("data-gz")]; if (!o || !o.px || !o.px.length) return gzGizle();
+  const r = svg.getBoundingClientRect(), vb = svg.viewBox && svg.viewBox.baseVal; if (!r.width || !vb || !vb.width) return gzGizle();
+  const sx = r.width / vb.width, sy = r.height / vb.height, mx = (cx - r.left) / sx;
+  if (o.w != null && mx > o.w + 2) return gzGizle();   // mum grafiğinin sağdaki fiyat sütunu
+  let i = 0, b = Infinity; for (let j = 0; j < o.px.length; j++){ const d = Math.abs(o.px[j] - mx); if (d < b){ b = d; i = j; } }
+  const e = gzEl(), X = r.left + o.px[i] * sx, ust = r.top + (o.ust || 0) * sy, alt = r.top + (o.alt != null ? o.alt : vb.height) * sy;
+  e.hidden = false; GZ_P = {x: cx, y: cy};
+  const L = e.querySelector(".gzl"), D = e.querySelector(".gzd"), Hh = e.querySelector(".gzh"), F = e.querySelector(".gzf"), T = e.querySelector(".gzt");
+  Object.assign(L.style, {left: X + "px", top: ust + "px", height: Math.max(0, alt - ust) + "px"});
+  if (o.py && o.py[i] != null){ D.hidden = false; Object.assign(D.style, {left: X + "px", top: (r.top + o.py[i] * sy) + "px", background: o.renk || "var(--vurgu)"}); } else D.hidden = true;
+  const yv = (cy - r.top) / sy;
+  if (o.fiyat && yv >= 0 && yv <= (o.alt != null ? o.alt : vb.height)){   // yatay imleç + seviye fiyatı
+    Hh.hidden = F.hidden = false; Object.assign(Hh.style, {left: r.left + "px", width: (o.w * sx) + "px", top: cy + "px"});
+    F.textContent = o.fiyat(yv); Object.assign(F.style, {left: (r.left + o.w * sx + 2) + "px", top: (cy - 9) + "px"});
+  } else Hh.hidden = F.hidden = true;
+  T.textContent = o.lab[i] || ""; const tw = T.offsetWidth, th = T.offsetHeight;
+  const kucuk = r.height < 90, ty = kucuk ? Math.max(4, r.top - th - 6) : r.top + 4;
+  const tx = Math.min(Math.max(4, r.left, X - tw / 2), Math.min(innerWidth - 4, r.right) - tw);
+  Object.assign(T.style, {left: tx + "px", top: ty + "px"});
+}
+(()=>{
+  const bul = e => e.target && e.target.closest ? e.target.closest("svg[data-gz]") : null;
+  const hareket = e => { const s = bul(e); if (s){ clearTimeout(GZ_T); gzGoster(s, e.clientX, e.clientY); } else if (GZ_P && e.pointerType == "mouse") gzGizle(); };
+  document.addEventListener("pointermove", hareket, {passive: true});
+  document.addEventListener("pointerdown", hareket, {passive: true});
+  const birak = e => { if (e.pointerType != "mouse" && GZ_P){ clearTimeout(GZ_T); GZ_T = setTimeout(gzGizle, 1800); } };
+  document.addEventListener("pointerup", birak, {passive: true});
+  document.addEventListener("pointercancel", () => gzGizle(), {passive: true});
+  addEventListener("scroll", () => { if (GZ_P) gzGizle(); }, {passive: true, capture: true});
+  addEventListener("resize", () => { if (GZ_P) gzGizle(); }, {passive: true});
+  // grafik yeniden çizilince (canlı akış) aynı noktadaki değeri tazele
+  setInterval(() => { if (!GZ_P) return; const el = document.elementFromPoint(GZ_P.x, GZ_P.y), s = el && el.closest ? el.closest("svg[data-gz]") : null;
+    if (s) gzGoster(s, GZ_P.x, GZ_P.y); }, 1000);
+})();
+const gzTarih = t => { const d = new Date(t); return `${d.getDate()} ${AYAD[d.getMonth()].slice(0,3)}`; };
+const gzSaat = t => new Date(t).toLocaleTimeString("tr-TR", {hour: "2-digit", minute: "2-digit"});
+function cizgi(seri, W, H, renk, yatay, kimlik="c", xs=null, yatayAralikta=false, minAralik=0, ipucu=null){
   // seri: sayılar; xs: 0..1 yatay konumlar (yoksa eşit aralık); yatay: kesikli referans çizgisi (giriş fiyatı / başlangıç kitabı)
   // yatayAralikta: referans y ölçeğini genişletmez, yalnız aralıktaysa çizilir (günlük grafik: giriş uzaksa çizgi ezilmesin)
   if (!seri || seri.length < 2) return `<svg viewBox="0 0 ${W} ${H}"></svg>`;
@@ -2905,7 +2964,8 @@ function cizgi(seri, W, H, renk, yatay, kimlik="c", xs=null, yatayAralikta=false
   const x = i => (xs ? xs[i] : i/(seri.length-1)) * (W-6), y = v => H-3 - (v-lo)/(hi-lo) * (H-6);
   const yol = seri.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
   const sx = x(seri.length-1), sy = y(seri[seri.length-1]);
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+  const gz = ipucu ? gzKayit(kimlik, {px: seri.map((v,i)=>x(i)), py: seri.map(v=>y(v)), lab: ipucu, renk}) : "";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"${gz}>
     <defs><linearGradient id="gd-${kimlik}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${renk}" stop-opacity=".38"/><stop offset="1" stop-color="${renk}" stop-opacity="0"/></linearGradient></defs>
     <path d="${yol}L${sx.toFixed(1)},${H}L${x(0).toFixed(1)},${H}Z" fill="url(#gd-${kimlik})"/>
     ${yatay!=null?`<line x1="0" x2="${W}" y1="${y(yatay).toFixed(1)}" y2="${y(yatay).toFixed(1)}" stroke="${css("--soluk")}" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/>`:""}
@@ -2919,7 +2979,8 @@ function kivilcim(s, p, f, renk, W=160, H=64){   // madde 755: W/H = gösterildi
   if (f) nok.push([simdi, f]);
   if (nok.length < 2) return `<div class="grbekle">gün yeni başladı (03:00)…</div>`;
   // madde 743: en küçük dikey aralık fiyatın %1'i (gün başında 2-3 mumluk oynama duvar gibi görünmesin)
-  return cizgi(nok.map(n=>n[1]), W, H, renk, p.giris>0 ? p.giris : null, s, nok.map(n=>Math.min(1, (n[0]-M.bas)/GUN_MS)), true, 0.01 * (f || nok[nok.length-1][1]));
+  const lab = nok.map((n,i)=>`${i == nok.length-1 && f ? "şimdi" : gzSaat(n[0])} · ${piyFiyat(n[1])}`);   // madde 924
+  return cizgi(nok.map(n=>n[1]), W, H, renk, p.giris>0 ? p.giris : null, s + "-" + W, nok.map(n=>Math.min(1, (n[0]-M.bas)/GUN_MS)), true, 0.01 * (f || nok[nok.length-1][1]), lab);
 }
 // MADDE 788: kâr al'ın giriş referansı — CARRY_GIRIS_DILIM=1 ise botun kendi dilim girişi (açık parçaların ortalaması), yoksa Binance girişi
 function tpGiris(k, s, p){ const d = s && (k.tp_giris||{})[s]; return d && d > 0 ? d : p.giris; }
@@ -3034,7 +3095,7 @@ function bugunEgri(k){
   const nok = G.nok.map(n=>[n[0]*1000, n[1]]), fark = canliFark(k);
   if (fark || nok.length === 1) nok.push([simdi, nok[nok.length-1][1] + fark]);
   const son = nok[nok.length-1][1], kit = k.kitap_canli!=null ? k.kitap_canli + fark : null;
-  return {seri: nok.map(n=>n[1]), xs: nok.map(n=>Math.min(1,(n[0]-bas)/GUN_MS)), son, ilk: G.ilk*1000, bas,
+  return {seri: nok.map(n=>n[1]), xs: nok.map(n=>Math.min(1,(n[0]-bas)/GUN_MS)), ts: nok.map(n=>n[0]), son, ilk: G.ilk*1000, bas,
           oran: kit!=null && kit - son > 0 ? son / (kit - son) : null};
 }
 const EGRI_W = () => Math.max(200, Math.round((($("#egri")||{}).clientWidth) || (($("#icerik")||{}).clientWidth || innerWidth - 28) - 30));
@@ -3044,13 +3105,15 @@ function egriIc(k){
     if (!E || E.seri.length < 2) return `<div class="bl"><span>bugün 03:00'ten beri · kitap</span><span>—</span></div><div class="bekle" style="padding:20px 0">gün içi kitap kaydı bekleniyor (5 dakikada bir)</div>`;
     const bsl = E.ilk - E.bas > 20*60e3 ? new Date(E.ilk).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}) + " kaydından beri" : "03:00'ten beri";
     return `${E.ilk - E.bas > 20*60e3 ? `<div class="bl"><span>${bsl}</span></div>` : ""}
-      ${cizgi(E.seri, EGRI_W(), 70, css(E.son>=0?"--art":"--eks"), 0, "bugun", E.xs, true, Math.max(4, 0.004 * (k.kitap_canli || k.kitap || 1000)))}<div class="eksen"><span>03:00</span><span>09:00</span><span>15:00</span><span>21:00</span><span>03:00</span></div>`;
+      ${cizgi(E.seri, EGRI_W(), 70, css(E.son>=0?"--art":"--eks"), 0, "bugun", E.xs, true, Math.max(4, 0.004 * (k.kitap_canli || k.kitap || 1000)),
+        E.ts.map((t,i)=>`${i == E.ts.length-1 ? "şimdi" : gzSaat(t)} · bugün ${isaretli(E.seri[i])}`))}<div class="eksen"><span>03:00</span><span>09:00</span><span>15:00</span><span>21:00</span><span>03:00</span></div>`;
   }
   const SS = egriMod=="hafta" ? (k.seri||[]).slice(-8) : (k.seri||[]);   // madde 757: 1H = son 7 gün sonu + şimdi
-  const kit = SS.map(s=>s.kitap).filter(v=>v!=null); if (k.kitap_canli!=null && kit.length) kit.push(k.kitap_canli + canliFark(k));
+  const SK = SS.filter(s=>s.kitap!=null), kit = SK.map(s=>s.kitap), lab = SK.map(s=>`${s.tarih ? gzTarih(Date.parse(s.tarih + "T12:00:00")) + " gün sonu" : "—"} · ${para(s.kitap)}`);
+  if (k.kitap_canli!=null && kit.length){ kit.push(k.kitap_canli + canliFark(k)); lab.push(`şimdi · ${para(kit[kit.length-1])}`); }   // madde 924: gezinme etiketi
   if (kit.length < 2) return `<div class="bl"><span>kitap · başlangıçtan</span></div><div class="bekle" style="padding:20px 0">en az 2 gün gerekli</div>`;
   const d = kit[kit.length-1]-kit[0];
-  return `<div class="bl"><span>${egriMod=="hafta" ? "son 7 gün" : `başlangıçtan (${(k.seri||[]).length} gün)`}</span><b class="${sinif(d)}">${isaretli(d)}</b></div>${cizgi(kit, EGRI_W(), 70, css(d>=0?"--art":"--eks"), kit[0], "kitap")}`;
+  return `<div class="bl"><span>${egriMod=="hafta" ? "son 7 gün" : `başlangıçtan (${(k.seri||[]).length} gün)`}</span><b class="${sinif(d)}">${isaretli(d)}</b></div>${cizgi(kit, EGRI_W(), 70, css(d>=0?"--art":"--eks"), kit[0], "kitap", null, false, 0, lab)}`;
 }
 function egriSec(m){ egriMod = m; const k = VERI.kurulumlar[secili]; document.querySelectorAll(".mod button").forEach(b=>b.classList.toggle("on", b.dataset.m==m)); const e = $("#egri"); if (e) e.innerHTML = egriIc(k); }
 // madde 888: "canlı" göstergesi o an EKRANDAKİ verinin kaynağına bakar (eskiden Al-Sat'ta da botun akışına bakıyordu):
