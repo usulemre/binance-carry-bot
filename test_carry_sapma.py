@@ -157,6 +157,22 @@ r = cs.rapor(cs.degerlendir(pd.Series([-0.02] * 30), REF))
 kontrol("ciddi sapma raporu kaldıraç UYARISI içeriyor", "kaldıraç ARTIRMAYIN" in r)
 kontrol("rapor sebep listesi veriyor", "kayma" in r and "funding" in r)
 
+# MADDE 922: çoklu demo ölçeği — bakiye = özkaynak × 0,4; hesabın 50 $ zararı 2.000 $ kitabın −%2,5'i olmalı (ölçekli bakiyede −%1)
+import tempfile as _tf
+_y = os.path.join(_tf.mkdtemp(), "eq.csv")
+with open(_y, "w") as _f:
+    _f.write("1793996135,2000.0,1.0,0.0\n1794082535,1980.0,1.0,0.0\n1794168935,1990.0,1.0,0.0\n")
+_d = cs.bakiye_oku(_y)
+_g1, _g4 = cs.gunluk_getiri(_d), cs.gunluk_getiri(_d, 0.4)
+kontrol("ölçek 1,0: eski formül (−%1)", abs(_g1.iloc[0] + 0.01) < 1e-9, f"({_g1.iloc[0]})")
+kontrol("ölçek 0,4: zarar kitaba tam yazılır (−%2,5)", abs(_g4.iloc[0] + 0.025) < 1e-9, f"({_g4.iloc[0]})")
+kontrol("ölçek 0,4: ikinci gün gerçek kitaba göre (+25 / 1.950)", abs(_g4.iloc[1] - 25 / 1950) < 1e-9, f"({_g4.iloc[1]})")
+os.environ["CARRY_SERMAYE_OLCEK"] = "0.4007"
+kontrol("ölçek ortamdan okunur", abs(cs.sermaye_olcek_oku() - 0.4007) < 1e-12)
+os.environ["CARRY_SERMAYE_OLCEK"] = "abc"
+kontrol("bozuk ölçek 1,0", cs.sermaye_olcek_oku() == 1.0)
+del os.environ["CARRY_SERMAYE_OLCEK"]
+
 print("\n" + "=" * 50)
 print(f"GEÇEN: {gecen}   BAŞARISIZ: {basarisiz}")
 if basarisiz:

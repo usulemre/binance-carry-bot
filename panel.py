@@ -682,6 +682,47 @@ def gercek_gorunum(df: list[dict], o: dict, klasor: str) -> dict | None:
     return out
 
 
+_SAPMA_ONB: dict = {}
+
+
+def sapma_hesap(klasor: str, o: dict) -> dict | None:
+    """MADDE 922: "sonuç beklenen aralıkta mı?" — carry_sapma (madde 151) panelde. Günlük getiriler (demo kurulumda canlı funding'li
+    seri, madde 748) botun geriye dönük test dağılımıyla (aynı uzunlukta blok örnekleme) karşılaştırılır; demo serisi de ayrıca verilir.
+    Ağır kısım (bootstrap + güç) gün değişince bir kez hesaplanır. Hata olursa None (panel kartı göstermez)."""
+    try:
+        import carry_sapma as cs
+        import pandas as pd
+    except Exception:
+        return None
+    def _gun(seri):
+        return [float(x["gun"]) for x in (seri or []) if x.get("gun") is not None]
+    ger = _gun((o.get("gercek") or {}).get("seri")) or None
+    dem = _gun(o.get("seri"))
+    g = ger or dem
+    if not g:
+        return None
+    anahtar = (klasor, len(g), round(sum(g), 8), round(sum(dem), 8))
+    if _SAPMA_ONB.get(klasor, (None,))[0] == anahtar:
+        return _SAPMA_ONB[klasor][1]
+    try:
+        bas = next((x["kitap"] for x in (o.get("seri") or []) if x.get("kitap")), None)
+        yol, kitap, uyari = cs.referans_dosyasi(bas)
+        ref = cs.referans_oku(yol)
+        r = cs.degerlendir(pd.Series(g), ref)
+        out = {"durum": r.get("durum"), "gun": r.get("gun"), "kaynak": "canlı funding" if ger else "demo", "kitap": kitap, "uyari": uyari or None}
+        if r.get("durum") != "YETERSİZ":
+            out.update(gercek=round(r["gercek"], 6), yuzdelik=round(r["yuzdelik"], 1), guc=round(r["guc"], 0),
+                       bant={k: round(v, 6) for k, v in r["bant"].items()}, dusus=round(r["dusus"], 6))
+            if ger and len(dem) >= cs.MIN_GUN:
+                d = cs.degerlendir(pd.Series(dem), ref)
+                out["demo"] = {"gercek": round(d["gercek"], 6), "yuzdelik": round(d["yuzdelik"], 1), "durum": d["durum"]}
+            out["guc30"] = round(cs.guc(ref, 30, 1.0, n=120, tohum=30), 0) if out["gun"] < 30 else None
+    except Exception as e:
+        out = {"hata": str(e)[:160]}
+    _SAPMA_ONB[klasor] = (anahtar, out)
+    return out
+
+
 def baslangic_kesim(df: list[dict], olay: list[dict]) -> str | None:
     """MADDE 753: şu anki kurulumun başlangıcı (panel saatiyle 'YYYY-MM-DD HH:MM'). Defterin ilk satırından önceki SON
     'carry_bot başladı' olayı (yoksa ilk satırın zamanı). Bundan eski olay / işlem / funding (eski demo denemeleri,
@@ -881,6 +922,7 @@ def veri(klasorler: list[str], servis: bool = True) -> dict:
             o.update({"poz_kaynak": "günlük", "poz_zaman": o.get("son_tarih"), "gerceklesmemis": None})
         if o["mod"] == "demo":
             o["gercek"] = gercek_gorunum(df, o, kl)
+        o["sapma"] = sapma_hesap(kl, o)   # madde 922
         out.append(o)
     return {"kurulumlar": out, "paketler": paketler(), "uretim": _yerel().strftime("%Y-%m-%d %H:%M")}
 
@@ -1006,6 +1048,11 @@ nav.alt .nok{position:absolute;top:6px;right:calc(50% - 22px);width:8px;height:8
 .ddk.eks{background:color-mix(in srgb,var(--eks) 10%,var(--kart));border-color:color-mix(in srgb,var(--eks) 35%,transparent)}
 .ddb{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}.ddk.uyari b{color:var(--uyari)}.ddk.eks b{color:var(--eks)}
 .ddm{font-size:12.5px;margin-top:4px;line-height:1.45;opacity:.85}
+.sapk{padding:14px}.sapc{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid currentColor}.sapc.ok{color:var(--art)}.sapc.uy{color:var(--uyari)}.sapc.eks{color:var(--eks)}
+.saps{position:relative;height:14px;margin:6px 0 4px;border-radius:999px;background:var(--kart2)}.saps i{position:absolute;top:0;height:100%}
+.sapb{background:color-mix(in srgb,var(--vurgu) 22%,transparent);border-radius:999px}.sapo{width:2px;margin-left:-1px;background:var(--vurgu)}
+.sapn{width:14px;height:14px!important;margin-left:-7px;border-radius:50%;border:2px solid var(--kart);box-sizing:border-box}.sapn.ok{background:var(--art)}.sapn.uy{background:var(--uyari)}.sapn.eks{background:var(--eks)}
+.sapl{display:flex;justify-content:space-between;font-size:11px;color:var(--soluk);font-variant-numeric:tabular-nums}.sapm{margin-top:8px;font-size:14px}.sapm b{font-variant-numeric:tabular-nums}.sapm b.art{color:var(--art)}.sapm b.eks{color:var(--eks)}
 .dnerden{padding:14px}.dnk{font-size:12.5px;color:var(--soluk);font-weight:600}
 .dnb{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px}.dnb span{display:block;height:100%}
 .dng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px;column-gap:14px;margin-top:10px;font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -3254,9 +3301,28 @@ function ozetSayfa(k, svc, sv){   // madde 758: sade — kahraman alan kartsız,
   </div>
   <div id="dikkat">${dikkatHtml(k)}</div>
   ${k.dokum&&k.gerceklesmemis!=null?`<div class="kart dnerden"><div class="dnh"><span class="dnk">Başlangıçtan beri nereden geldi</span>${fgKucuk(k)}</div><div id="nerden">${nerdenHtml(k, k.gerceklesmemis, k.kar_usd)}</div></div>`:""}
+  ${sapmaHtml(k)}
   ${ozetPoz(k)}
   <div class="dikili"><div class="kart"><div class="k">Sıradaki dilim</div><div class="dkv" id="dilimd">${dilimMetin(k.dilim)}</div><div class="k">${ayar}</div></div>
     <div class="kart"><div class="k">Sıradaki funding</div><div class="dkv" id="fundd">${fundMetin(k)}</div><div class="k">canlı oranla</div></div></div>`;
+}
+// MADDE 922: "Sonuç beklenen aralıkta mı?" — sunucu carry_sapma ile hesaplar (canlı funding'li günlük getiri vs botun geriye dönük test
+// dağılımı, aynı uzunlukta). Şerit: %5-%95 bandı, ortanca çizgisi, gerçekleşen nokta. Güç düşükken bunu açıkça söyler.
+function sapmaHtml(k){
+  const S = k.sapma; if (!S || S.hata) return "";
+  if (S.durum == "YETERSİZ") return `<div class="kart sapk"><div class="dnk">Sonuç beklenen aralıkta mı?</div><div class="k" style="margin-top:6px">${S.gun} gün veri var, karşılaştırma 7. günde başlar.</div></div>`;
+  const B = S.bant, yz = v => (v < 0 ? "−" : "+") + "%" + Math.abs(v * 100).toFixed(1).replace(".", ",");
+  const lo = Math.min(B.p1, S.gercek) - 0.02, hi = Math.max(B.p95, S.gercek) + 0.02, x = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
+  const ton = S.durum == "CİDDİ SAPMA" ? "eks" : S.durum == "BEKLENENİN ALTINDA" ? "uy" : S.durum == "NORMAL" ? "ok" : "ok";
+  const ad = {"CİDDİ SAPMA": "Beklenenin çok altında", "BEKLENENİN ALTINDA": "Beklenenin altında", "NORMAL": "Beklenen aralıkta", "BEKLENENİN ÇOK ÜSTÜNDE": "Beklenenin çok üstünde"}[S.durum] || S.durum;
+  const kac = Math.max(1, Math.round(S.yuzdelik));
+  return `<div class="kart sapk"><div class="dnh"><span class="dnk">Sonuç beklenen aralıkta mı?</span><span class="sapc ${ton}">${ad}</span></div>
+    <div class="saps" role="img" aria-label="Gerçekleşen ${yz(S.gercek)}, beklenen aralık ${yz(B.p5)} ile ${yz(B.p95)}">
+      <i class="sapb" style="left:${x(B.p5)}%;width:${(x(B.p95) - x(B.p5)).toFixed(2)}%"></i><i class="sapo" style="left:${x(B.orta)}%"></i><i class="sapn ${ton}" style="left:${x(S.gercek)}%"></i></div>
+    <div class="sapl"><span>${yz(B.p5)}</span><span>ortanca ${yz(B.orta)}</span><span>${yz(B.p95)}</span></div>
+    <div class="sapm"><b class="${S.gercek >= 0 ? "art" : "eks"}">${yz(S.gercek)}</b> son ${S.gun} günde (${ea(S.kaynak)})${S.demo ? ` · demo hesapla ${yz(S.demo.gercek)}` : ""}</div>
+    <div class="k" style="margin-top:4px;line-height:1.45">Geriye dönük testte aynı uzunluktaki dönemlerin ${S.yuzdelik < 50 ? `yalnız %${kac}'i bundan kötü` : `%${Math.max(1, Math.round(100 - S.yuzdelik))}'i bundan iyi`}.
+      ${S.guc < 50 ? `Bu süre kısa: strateji tamamen bozulmuş olsa bile test bunu yalnız %${Math.round(S.guc)} olasılıkla yakalardı — tek başına karar verdirmez.` : ""}${S.dusus != null ? ` En büyük düşüş ${yz(S.dusus)}.` : ""}</div></div>`;
 }
 // madde 881: Özet'te pozisyon dengesi — long / short büyüklüğü tek çubukta, sayılar, net ve açık K/Z; dokununca Pozisyonlar
 function ozetPoz(k){

@@ -510,7 +510,7 @@ def bakiye_ozet(dosya: str = None) -> dict:
     d = cs.bakiye_oku(dosya)
     if d.empty or len(d) < 2:
         return {"gun": 0}
-    g = cs.gunluk_getiri(d)
+    g = cs.gunluk_getiri(d, cs.sermaye_olcek_oku(os.path.dirname(os.path.abspath(dosya)) if dosya else None))   # madde 922
     e = (1 + g).cumprod()
     dusus = float((e / e.cummax() - 1).min())
     yas = (time.time() - float(d["zaman"].iloc[-1])) / 3600.0

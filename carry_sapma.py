@@ -64,7 +64,26 @@ def bakiye_oku(dosya: str = None) -> pd.DataFrame:
     return d
 
 
-def gunluk_getiri(d: pd.DataFrame) -> pd.Series:
+def sermaye_olcek_oku(klasor: str = None) -> float:
+    """MADDE 922: CARRY_SERMAYE_OLCEK (ortam ya da klasördeki .env). Bulunamazsa / bozuksa 1,0."""
+    v = os.getenv("CARRY_SERMAYE_OLCEK")
+    if v is None:
+        try:
+            with open(os.path.join(klasor or R, ".env"), encoding="utf-8") as fh:
+                for s in fh:
+                    k, _, x = s.strip().partition("=")
+                    if k.strip() == "CARRY_SERMAYE_OLCEK":
+                        v = x.strip().strip("'\"")
+        except OSError:
+            v = None
+    try:
+        o = float(v) if v not in (None, "") else 1.0
+        return o if 0 < o <= 1.0 else 1.0
+    except ValueError:
+        return 1.0
+
+
+def gunluk_getiri(d: pd.DataFrame, sermaye_olcek: float = 1.0) -> pd.Series:
     """Bakiye kayıtlarından KALDIRAÇSIZ günlük getiri.
 
     Bot günde bir tur atar ama tur saati kayabilir; aynı güne düşen
@@ -76,7 +95,19 @@ def gunluk_getiri(d: pd.DataFrame) -> pd.Series:
     g = d.set_index("tarih").resample("1D").last().dropna(subset=["bakiye"])
     # MADDE 658: çekim / yatırma getiri DEĞİLDİR: (bakiye − o günkü net transfer) / dünkü bakiye − 1
     _tr = g["transfer"].diff().fillna(0.0) if "transfer" in g else 0.0
-    ham = (g.bakiye - _tr) / g.bakiye.shift(1) - 1
+    if sermaye_olcek < 1.0:
+        # MADDE 922: çoklu demoda (CARRY_SERMAYE_OLCEK < 1) bakiye = özkaynak × ölçek, ama pozisyonlar KİTABA göre açılır →
+        # hesabın kâr/zararının TAMAMI kitabındır (panel madde 731). Ölçekli bakiyenin değişimi kâr/zararı ölçek kadar
+        # küçük gösterir (0,4'te 2,5 kat): getiri = (Δbakiye / ölçek) / gerçek kitap.
+        b = g.bakiye.values; tr = _tr.values if hasattr(_tr, "values") else np.zeros(len(b))
+        kit, out = b[0], [np.nan]
+        for i in range(1, len(b)):
+            kz = (b[i] - b[i - 1] - tr[i]) / sermaye_olcek
+            out.append(kz / kit if kit > 0 else np.nan)
+            kit = kit + kz + tr[i]
+        ham = pd.Series(out, index=g.index)
+    else:
+        ham = (g.bakiye - _tr) / g.bakiye.shift(1) - 1
     olcek = g.olcek.shift(1).where(lambda x: x > 0, 1.0)
     return (ham / olcek).dropna()
 
@@ -280,7 +311,10 @@ def main():
         print("Bakiye geçmişi yok. Bot en az birkaç tur çalışmalı "
               "(carry_equity.csv her turda yazılır).")
         return
-    g = gunluk_getiri(d)
+    _so = sermaye_olcek_oku()
+    if _so < 1.0:
+        print("sermaye ölçeği %.4f: kâr/zararın tamamı kitaba yazılıyor (madde 922)" % _so)
+    g = gunluk_getiri(d, _so)
     _bak = a.bakiye
     if _bak is None and not d.empty:        # madde 330: ilk bakiye
         _bak = float(d.bakiye.iloc[0])
