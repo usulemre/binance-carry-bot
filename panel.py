@@ -2440,6 +2440,8 @@ function tvKart(bt, prm){
   }
   el.innerHTML = h; el.hidden = !h;
 }
+// MADDE 927: giriş noktalarının şu anki fiyata göre sonucu, işlem tutarı ($), imleç seviyesinde pozisyonun sonucu, giriş çizgisinde canlı K/Z
+const tvUsd = v => v >= 1e6 ? (v / 1e6).toFixed(2).replace(".", ",") + "M $" : v >= 1e4 ? Math.round(v / 1e3) + "K $" : v >= 1e3 ? (v / 1e3).toFixed(1).replace(".", ",") + "K $" : Math.round(v) + " $";
 function tvSimdi(){ const T = TV; if (!T || !T.veri || !T.veri.length) return null; return T.veri[T.veri.length-1].b.close; }
 function tvPoz(){   // {adet (+ long / − short), giris} ya da null
   const T = TV; if (!T) return null;
