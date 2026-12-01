@@ -1062,7 +1062,7 @@ svg[data-gz]{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-s
 .tvx{border:0;background:var(--kart2);color:var(--yazi);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
 .tvgw{position:relative;flex:1;min-height:0}.tvgr{position:absolute;inset:0}
 .tvleg{position:absolute;left:10px;top:6px;z-index:3;pointer-events:none;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:var(--soluk);font-variant-numeric:tabular-nums;max-width:calc(100% - 90px)}
-.tvleg b{color:var(--yazi);font-weight:600}.tvleg .art{color:var(--art);font-weight:600}.tvleg .eks{color:var(--eks);font-weight:600}.tvlz{color:var(--yazi);font-weight:700}
+.tvleg b{color:var(--yazi);font-weight:600}.tvleg .art{color:var(--art);font-weight:600}.tvleg .eks{color:var(--eks);font-weight:600}.tvlz{color:var(--yazi);font-weight:700}.tvli{font-weight:600}.tvli.art{color:var(--art)}.tvli.eks{color:var(--eks)}
 .tvbek{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soluk);font-size:13px;z-index:4;background:var(--kart)}.tvbek[hidden]{display:none}
 .tvalt{padding:4px 10px 6px;font-size:11px;text-align:center}
 .tvac{border:1px solid var(--cizgi);background:var(--kart2);color:var(--yazi);border-radius:9px;min-width:34px;min-height:32px;font-size:15px;cursor:pointer;margin-left:auto}
@@ -2407,8 +2407,14 @@ function tvLejant(b){
   const hac = x ? (x.v >= 1e9 ? (x.v/1e9).toFixed(2) + " Mr" : x.v >= 1e6 ? (x.v/1e6).toFixed(2) + " M" : x.v >= 1e3 ? (x.v/1e3).toFixed(1) + " B" : x.v.toFixed(0)) : "—";
   el.innerHTML = `<span class="tvlz">${T.ar == "1d" ? `${z.gun} ${z.yil}` : `${z.gun} ${z.sa}`}</span>
     <span>A <b>${piyFiyat(b.open)}</b></span><span>Y <b>${piyFiyat(b.high)}</b></span><span>D <b>${piyFiyat(b.low)}</b></span><span>K <b>${piyFiyat(b.close)}</b></span>
-    <span class="${ch >= 0 ? "art" : "eks"}">${ch >= 0 ? "+" : "−"}%${Math.abs(ch).toFixed(2).replace(".", ",")}</span><span>hacim <b>${hac} $</b></span>`;
+    <span class="${ch >= 0 ? "art" : "eks"}">${ch >= 0 ? "+" : "−"}%${Math.abs(ch).toFixed(2).replace(".", ",")}</span><span>hacim <b>${hac} $</b></span>${tvIslMetin(b.time)}`;
   if (!T.imlec){ const f = document.getElementById("tvfiy"); if (f) f.textContent = piyFiyat(b.close); }
+}
+function tvIslMetin(bt){   // madde 926: imlecin mumundaki işlemlerin (yön · adet @ fiyat); 4'ten fazlası özetlenir
+  const L = (TV && TV.islBar && TV.islBar[bt]) || []; if (!L.length) return "";
+  const sat = x => `<span class="tvli ${x.yon == "AL" ? "art" : "eks"}">${x.yon == "AL" ? "▲ alış" : "▼ satış"} ${elleAdet(Math.abs(x.adet))} @ <b>${piyFiyat(x.fiyat)}</b></span>`;
+  const al = L.filter(x=>x.yon == "AL").length;
+  return L.length <= 4 ? L.map(sat).join("") : `<span class="tvli">${L.length} işlem: ${al} alış · ${L.length - al} satış · ort. <b>${piyFiyat(L.reduce((a,x)=>a + x.fiyat * Math.abs(x.adet), 0) / L.reduce((a,x)=>a + Math.abs(x.adet), 0))}</b></span>`;
 }
 function tvCizgiler(){
   const T = TV, L = window.LightweightCharts; if (!T || !T.mum) return;
@@ -2429,11 +2435,19 @@ function tvCizgiler(){
   for (const a of ALM) if (a.s == T.s) ekle(a.f, "Alarm", mor, true);
 }
 function tvIsaretler(){
+  // madde 926: işlem, düştüğü mumun başlangıcına (mum listesinde ikili arama) — eskiden yerel saate göre yuvarlanıyordu, 4 sa / 1 gün
+  // mumları UTC'de başladığı için hiçbir mumla eşleşmiyor ve grafik işaretleri ÇİZMİYORDU. Mum başına işlemler lejantta listelenir.
   const T = TV; if (!T || !T.isaret || !T.veri || !T.veri.length) return;
-  const L = (T.kaynak == "isl" && ISL && ISL.s == T.s && ISL.poz && ISL.poz.islemler) || [], sn = TV_SN[T.ar], t0 = T.veri[0].t;
-  const M = L.filter(x=>x.t && x.fiyat > 0).map(x=>{ const t = Math.floor((Math.floor(x.t / 1000) + TV_OFS) / sn) * sn, al = x.yon == "AL";
-    return {time: t, position: al ? "belowBar" : "aboveBar", color: al ? css("--art") : css("--eks"), shape: al ? "arrowUp" : "arrowDown", text: ""}; })
-    .filter(m=>m.time >= t0).sort((a,b)=>a.time - b.time);
+  const L = (T.kaynak == "isl" && ISL && ISL.s == T.s && ISL.poz && ISL.poz.islemler) || [], V = T.veri, sn = TV_SN[T.ar];
+  const bul = t => { let a = 0, b = V.length - 1; if (t < V[0].t || t >= V[b].t + sn) return null;
+    while (a < b){ const m = (a + b + 1) >> 1; if (V[m].t <= t) a = m; else b = m - 1; } return V[a].t; };
+  T.islBar = {};
+  const M = [];
+  for (const x of L){ if (!x.t || !(x.fiyat > 0)) continue;
+    const bt = bul(Math.floor(x.t / 1000) + TV_OFS); if (bt == null) continue;
+    (T.islBar[bt] = T.islBar[bt] || []).push(x);
+    const al = x.yon == "AL"; M.push({time: bt, position: al ? "belowBar" : "aboveBar", color: al ? css("--art") : css("--eks"), shape: al ? "arrowUp" : "arrowDown", text: ""}); }
+  M.sort((a,b)=>a.time - b.time);
   try { T.isaret.setMarkers(M); } catch(_){}
 }
 function tvAr(a){
