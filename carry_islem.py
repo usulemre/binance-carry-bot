@@ -1732,6 +1732,35 @@ def uygulama(kapi_fabrika=None):
             raise Hata("JSON gövde gerekli")
         return d
 
+    # MADDE 929: telefona bildirim (Web Push) — panel salt okunur (madde 671), anahtar / abonelik dosyalarını bu servis yazar
+    def _bld(yol: str, d: dict | None = None) -> dict:
+        import web_push
+        if yol == "anahtar":
+            return {"anahtar": web_push.anahtar()["pub"], "abone": len(web_push.aboneler())}
+        if yol == "abone":
+            try:
+                r = web_push.abone_ekle((d or {}).get("sub") or {}, (d or {}).get("cihaz") or "")
+            except ValueError as e:
+                raise Hata(str(e))
+            web_push.gonder("Carry · bildirimler açık", "Bot stop'ları, sağlık kapısı, tur hataları, Al-Sat emirleri ve risk uyarıları bu cihaza gelecek.")
+            return r
+        if yol == "iptal":
+            return {"abone": web_push.abone_sil(str((d or {}).get("endpoint") or ""))}
+        if yol == "dene":
+            n = web_push.gonder("Carry · deneme", "Bildirimler çalışıyor ✓ (" + time.strftime("%H:%M", time.localtime()) + ")")
+            if not n:
+                raise Hata("hiçbir cihaza ulaşmadı", 502)
+            return {"ulasan": n}
+        raise Hata("bilinmeyen", 404)
+
+    @app.get("/bildirim/anahtar")
+    def r_bld_anahtar():
+        return calistir(lambda: _bld("anahtar"))
+
+    @app.post("/bildirim/<yol>")
+    def r_bld(yol):
+        return calistir(lambda: _bld(yol, govde()))
+
     @app.get("/durum")
     def r_durum():
         return calistir(lambda: kapi().durum())

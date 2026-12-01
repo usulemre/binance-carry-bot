@@ -730,6 +730,16 @@ k23._tavan_onb = {}
 kontrol("923: kademe okunamazsa emir engellenmez", "kaldirac_tavan" not in k23.onizle({"sembol": "AKEUSDT", "yon": "S", "usd": 20}))
 kontrol("923: -2027 Türkçe", "kaldıracını düşür" in ci.binance_turkce("APIError(code=-2027): Exceeded the maximum allowable position at current leverage."))
 
+# 24c. madde 929: bildirim uçları carry-islem'de (panel salt okunur, madde 671)
+import tempfile as _tf929
+os.environ["CARRY_PUSH_DIZIN"] = _tf929.mkdtemp()
+_a929 = ci.uygulama(lambda: yeni()[0]).test_client()
+_k929 = _a929.get("/bildirim/anahtar").get_json()
+kontrol("929: anahtar üretilir (87 karakter b64url)", _k929["ok"] and len(_k929["anahtar"]) == 87 and _k929["abone"] == 0, _k929)
+kontrol("929: bilinmeyen push servisi 400", _a929.post("/bildirim/abone", json={"sub": {"endpoint": "https://evil.example.com/x"}}).status_code == 400)
+kontrol("929: abone yokken deneme 502", _a929.post("/bildirim/dene", json={}).status_code == 502)
+kontrol("929: bilinmeyen yol 404", _a929.post("/bildirim/x", json={}).status_code == 404)
+
 if basarisiz:
     print(f"BASARISIZ: {len(basarisiz)}")
     for t in basarisiz:

@@ -4352,9 +4352,8 @@ def uygulama(klasorler: list[str]):
         return not (org and org.split("://", 1)[-1].rstrip("/") != request.host)
 
     @app.get("/api/bildirim/anahtar")
-    def bld_anahtar():
-        import web_push
-        return jsonify({"ok": True, "anahtar": web_push.anahtar()["pub"], "abone": len(web_push.aboneler())})
+    def bld_anahtar():   # anahtar dosyası carry-islem'de üretilir (panel salt okunur, madde 671)
+        return _islem_ilet("GET", "bildirim/anahtar")
 
     @app.get("/api/bildirim/son")
     def bld_son():
@@ -4367,23 +4366,11 @@ def uygulama(klasorler: list[str]):
 
     @app.post("/api/bildirim/<yol>")
     def bld_post(yol):
-        import web_push
         if yol not in ("abone", "iptal", "dene"):
             return jsonify({"ok": False, "hata": "bilinmeyen"}), 404
         if not _bld_post_ok():
             return jsonify({"ok": False, "hata": "geçersiz istek"}), 403
-        d = request.get_json(silent=True) or {}
-        try:
-            if yol == "abone":
-                r = web_push.abone_ekle(d.get("sub") or {}, d.get("cihaz") or "")
-                web_push.gonder("Carry · bildirimler açık", "Bot stop'ları, sağlık kapısı, tur hataları, Al-Sat emirleri ve risk uyarıları bu cihaza gelecek.")
-                return jsonify({"ok": True, **r})
-            if yol == "iptal":
-                return jsonify({"ok": True, "abone": web_push.abone_sil(str(d.get("endpoint") or ""))})
-            n = web_push.gonder("Carry · deneme", "Bildirimler çalışıyor ✓ (" + _yerel().strftime("%H:%M") + ")")
-            return jsonify({"ok": n > 0, "ulasan": n, **({} if n else {"hata": "hiçbir cihaza ulaşmadı"})})
-        except ValueError as e:
-            return jsonify({"ok": False, "hata": str(e)}), 400
+        return _islem_ilet("POST", f"bildirim/{yol}", request.get_data(cache=False)[:4096])
 
     @app.get("/paket/<ad>")
     def paket(ad):
