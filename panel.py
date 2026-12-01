@@ -1052,7 +1052,7 @@ svg[data-gz]{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-s
 #gzk{position:fixed;inset:0;pointer-events:none;z-index:60}#gzk i,#gzk div{position:fixed;display:block}#gzk [hidden]{display:none!important}
 .gzl{width:0;border-left:1px dashed var(--soluk);margin-left:-.5px}.gzh{height:0;border-top:1px dashed var(--soluk)}
 .gzd{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;box-shadow:0 0 0 2px var(--kart)}
-.gzt{max-width:min(92vw,360px);padding:5px 9px;border-radius:8px;background:var(--yazi);color:var(--bg);font-size:12px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;white-space:normal;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.gzt{max-width:min(92vw,360px);padding:5px 9px;border-radius:8px;background:var(--yazi);color:var(--bg);font-size:12px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .gzf{padding:1px 5px;border-radius:3px;background:var(--yazi);color:var(--bg);font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sapk{padding:14px}.sapc{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid currentColor}.sapc.ok{color:var(--art)}.sapc.uy{color:var(--uyari)}.sapc.eks{color:var(--eks)}
 .saps{position:relative;height:14px;margin:6px 0 4px;border-radius:999px;background:var(--kart2)}.saps i{position:absolute;top:0;height:100%}
@@ -2265,7 +2265,7 @@ function islGrafik(W, H){
   // imleç hizasında yatay çizgi ve o seviyenin fiyatı (sağ sütunda)
   const mz = t => I.aralik == "1d" ? gzTarih(t) : `${gzTarih(t)} ${gzSaat(t)}`;
   const gz = gzKayit("isl", {px: D.map(x=>X(x[0]) + (w / n) / 2), py: D.map(x=>Y(x[4])), w, alt: h, renk: "var(--yazi)",
-    lab: D.map(([t, o, hh, l, c])=>`${mz(t)} · A ${piyFiyat(o)} · Y ${piyFiyat(hh)} · D ${piyFiyat(l)} · K ${piyFiyat(c)} (${c >= o ? "+" : "−"}%${Math.abs((c / o - 1) * 100).toFixed(2).replace(".", ",")})`),
+    lab: D.map(([t, o, hh, l, c])=>`${mz(t)}   ${c >= o ? "+" : "−"}%${Math.abs((c / o - 1) * 100).toFixed(2).replace(".", ",")}\nA ${piyFiyat(o)}  Y ${piyFiyat(hh)}  D ${piyFiyat(l)}  K ${piyFiyat(c)}`),
     fiyat: vy => piyFiyat(lo + (h - vy) / h * (hi - lo))});
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${I.s} fiyat grafiği"${gz}>${g}</svg>`;
 }
