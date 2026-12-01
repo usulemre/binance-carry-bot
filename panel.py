@@ -1054,6 +1054,20 @@ svg[data-gz]{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-s
 .gzd{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;box-shadow:0 0 0 2px var(--kart)}
 .gzt{max-width:min(92vw,360px);padding:5px 9px;border-radius:8px;background:var(--yazi);color:var(--bg);font-size:12px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .gzf{padding:1px 5px;border-radius:3px;background:var(--yazi);color:var(--bg);font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tvek{position:fixed;inset:0;z-index:90;background:var(--kart);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.tvu{display:flex;align-items:center;gap:8px 10px;padding:8px 10px;border-bottom:1px solid var(--cizgi);flex-wrap:wrap}
+.tvad{display:flex;align-items:center;gap:6px;font-size:15px;margin-right:auto}.tvfiy{font-weight:700;font-variant-numeric:tabular-nums;margin-left:4px}
+.tvch{display:flex;background:var(--kart2);border-radius:9px;padding:2px}.tvch button{border:0;background:none;color:var(--soluk);font:inherit;font-size:12.5px;font-weight:600;padding:6px 9px;border-radius:7px;min-height:32px;cursor:pointer}
+.tvch button.on{background:var(--kart);color:var(--yazi);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tvx{border:0;background:var(--kart2);color:var(--yazi);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
+.tvgw{position:relative;flex:1;min-height:0}.tvgr{position:absolute;inset:0}
+.tvleg{position:absolute;left:10px;top:6px;z-index:3;pointer-events:none;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:var(--soluk);font-variant-numeric:tabular-nums;max-width:calc(100% - 90px)}
+.tvleg b{color:var(--yazi);font-weight:600}.tvleg .art{color:var(--art);font-weight:600}.tvleg .eks{color:var(--eks);font-weight:600}.tvlz{color:var(--yazi);font-weight:700}
+.tvbek{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soluk);font-size:13px;z-index:4;background:var(--kart)}.tvbek[hidden]{display:none}
+.tvalt{padding:4px 10px 6px;font-size:11px;text-align:center}
+.tvac{border:1px solid var(--cizgi);background:var(--kart2);color:var(--yazi);border-radius:9px;min-width:34px;min-height:32px;font-size:15px;cursor:pointer;margin-left:auto}
+.shg{position:relative}.shtv{position:absolute;right:6px;top:6px;font-size:12px;font-weight:600;padding:4px 9px;min-height:28px;opacity:.92}
+@media (max-width:520px){.tvalt{display:none}.tvch button{padding:6px 7px}}
 .sapk{padding:14px}.sapc{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid currentColor}.sapc.ok{color:var(--art)}.sapc.uy{color:var(--uyari)}.sapc.eks{color:var(--eks)}
 .saps{position:relative;height:14px;margin:6px 0 4px;border-radius:999px;background:var(--kart2)}.saps i{position:absolute;top:0;height:100%}
 .sapb{background:color-mix(in srgb,var(--vurgu) 22%,transparent);border-radius:999px}.sapo{width:2px;margin-left:-1px;background:var(--vurgu)}
@@ -2269,6 +2283,170 @@ function islGrafik(W, H){
     fiyat: vy => piyFiyat(lo + (h - vy) / h * (hi - lo))});
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${I.s} fiyat grafiği"${gz}>${g}</svg>`;
 }
+// MADDE 925: TAM EKRAN GRAFİK — TradingView'in açık kaynak Lightweight Charts motoru (Apache-2.0, cdnjs, SRI ile; ilk açılışta yüklenir).
+// Sürükle = kaydır, tekerlek / iki parmak = yakınlaştır, artı imleç + sol üstte OHLC / hacim; sola kaydırdıkça eski mumlar yüklenir;
+// son mum Binance kline akışıyla canlı. Çizgiler: giriş, likidasyon, TP / stop, iz süren, alarm, plan (Al-Sat) · giriş, kâr al hedefleri (bot).
+// Grafik UTC çizer; yerel saat (TR) görünsün diye zamanlar saat dilimi farkı kadar kaydırılır (TV_OFS).
+const TV_SRC = "https://cdnjs.cloudflare.com/ajax/libs/lightweight-charts/5.0.9/lightweight-charts.standalone.production.js";
+const TV_SRI = "sha512-YUzobIbTfDb7Hs/Y5ymYlEHhNkriI9n6CuPOZoub81g07p8KOVXM1oUb4dA6jii1z0JXvr3Jk2m8s9o4HJjX8A==";
+const TV_AR = [["1m","1 dk"],["5m","5 dk"],["15m","15 dk"],["1h","1 sa"],["4h","4 sa"],["1d","1 gün"]];
+const TV_SN = {"1m": 60, "5m": 300, "15m": 900, "1h": 3600, "4h": 14400, "1d": 86400};
+const TV_OFS = -new Date().getTimezoneOffset() * 60;
+let TV = null;
+function tvYukle(){
+  if (window.LightweightCharts) return Promise.resolve();
+  if (tvYukle.p) return tvYukle.p;
+  tvYukle.p = new Promise((ok, red) => { const sc = document.createElement("script"); sc.src = TV_SRC; sc.integrity = TV_SRI; sc.crossOrigin = "anonymous";
+    sc.referrerPolicy = "no-referrer"; sc.onload = ok; sc.onerror = () => { tvYukle.p = null; sc.remove(); red(new Error("grafik kütüphanesi yüklenemedi (bağlantıyı kontrol et)")); };
+    document.head.appendChild(sc); });
+  return tvYukle.p;
+}
+const tvZ = t => { const d = new Date(t * 1000), sa = `${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}`;
+  return {gun: `${d.getUTCDate()} ${AYAD[d.getUTCMonth()].slice(0,3)}`, sa, yil: d.getUTCFullYear(), ay: AYAD[d.getUTCMonth()].slice(0,3)}; };
+function tamEkran(s, kaynak){
+  tvKapat(); gzGizle();
+  let ar = "1h", gt = "mum"; try { ar = localStorage.getItem("carry_tv_ar") || "1h"; gt = localStorage.getItem("carry_tv_gt") || "mum"; } catch(_){}
+  if (!TV_SN[ar]) ar = "1h";
+  const el = document.createElement("div"); el.id = "tvek"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", s.replace(/USDT$/,"") + " tam ekran grafik");
+  el.innerHTML = `<div class="tvu"><span class="tvad">${coinIkon(s.replace(/USDT$/,""), "kucuk")}<b>${ea(s.replace(/USDT$/,""))}</b><span id="tvfiy" class="tvfiy"></span></span>
+      <div class="tvch" id="tvar">${TV_AR.map(([a,t])=>`<button data-a="${a}" class="${a==ar?"on":""}" onclick="tvAr('${a}')">${t}</button>`).join("")}</div>
+      <div class="tvch" id="tvgt"><button data-g="mum" class="${gt=="mum"?"on":""}" onclick="tvGt('mum')" aria-label="mum grafik">▮▯</button><button data-g="cizgi" class="${gt=="cizgi"?"on":""}" onclick="tvGt('cizgi')" aria-label="çizgi grafik">∿</button></div>
+      <button class="tvx" onclick="tvKapat()" aria-label="Tam ekranı kapat">✕</button></div>
+    <div class="tvgw"><div id="tvgr" class="tvgr"></div><div id="tvleg" class="tvleg"></div><div id="tvbek" class="tvbek">grafik yükleniyor…</div></div>
+    <div class="tvalt k">sürükle: kaydır · iki parmak / tekerlek: yakınlaştır · sola kaydırdıkça eski mumlar gelir</div>`;
+  document.body.appendChild(el);
+  TV = {s, kaynak, ar, gt, el, govde: document.body.style.overflow, fs: false};
+  document.body.style.overflow = "hidden";
+  try { if (el.requestFullscreen){ const pr = el.requestFullscreen({navigationUI: "hide"}); TV.fs = true; if (pr && pr.catch) pr.catch(()=>{ if (TV) TV.fs = false; }); } } catch(_){ TV.fs = false; }
+  try { const o = screen.orientation; if (o && o.lock) o.lock("landscape").catch(()=>{}); } catch(_){}
+  tvYukle().then(() => { if (TV && TV.el === el) tvKur(); }, e => { const b = document.getElementById("tvbek"); if (b) b.textContent = e.message; });
+}
+function tvKapat(){
+  if (!TV) return; const T = TV; TV = null;
+  if (T.ws){ T.ws.onclose = null; try { T.ws.close(); } catch(_){} }
+  try { T.ch && T.ch.remove(); } catch(_){}
+  T.el.remove(); document.body.style.overflow = T.govde;
+  try { if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); } catch(_){}
+  try { const o = screen.orientation; if (o && o.unlock) o.unlock(); } catch(_){}
+}
+document.addEventListener("fullscreenchange", () => { if (TV && TV.fs && !document.fullscreenElement) tvKapat(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && TV){ e.stopImmediatePropagation(); tvKapat(); } }, true);
+function tvKur(){
+  const L = window.LightweightCharts, kutu = document.getElementById("tvgr"); if (!L || !kutu) return;
+  const yazi = css("--soluk"), cz = css("--cizgi"), up = css("--art"), dn = css("--eks"), pf = {type: "custom", formatter: p => piyFiyat(p), minMove: 1e-9};
+  const ch = L.createChart(kutu, {autoSize: true,
+    layout: {background: {type: "solid", color: css("--kart")}, textColor: yazi, fontFamily: "Inter, system-ui, sans-serif", fontSize: 11},
+    grid: {vertLines: {color: cz}, horzLines: {color: cz}},
+    crosshair: {mode: L.CrosshairMode.Normal},
+    rightPriceScale: {borderColor: cz}, timeScale: {borderColor: cz, timeVisible: true, secondsVisible: false, rightOffset: 8,
+      tickMarkFormatter: (t, tip) => { const z = tvZ(t); return tip === 0 ? String(z.yil) : tip === 1 ? z.ay : tip === 2 ? z.gun : z.sa; }},
+    localization: {locale: "tr-TR", priceFormatter: p => piyFiyat(p), timeFormatter: t => { const z = tvZ(t); return TV && TV.ar == "1d" ? `${z.gun} ${z.yil}` : `${z.gun} ${z.sa}`; }},
+    handleScroll: {mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false},
+    handleScale: {mouseWheel: true, pinch: true, axisPressedMouseMove: true}});
+  TV.ch = ch;
+  TV.mum = ch.addSeries(L.CandlestickSeries, {upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceFormat: pf, visible: TV.gt != "cizgi"});
+  TV.cz = ch.addSeries(L.AreaSeries, {lineColor: css("--vurgu"), topColor: "rgba(122,167,255,.28)", bottomColor: "rgba(122,167,255,0)", lineWidth: 2, priceFormat: pf, visible: TV.gt == "cizgi"});
+  TV.hac = ch.addSeries(L.HistogramSeries, {priceFormat: {type: "volume"}, priceScaleId: "hac", lastValueVisible: false, priceLineVisible: false});
+  ch.priceScale("hac").applyOptions({scaleMargins: {top: 0.84, bottom: 0}});
+  ch.priceScale("right").applyOptions({scaleMargins: {top: 0.08, bottom: 0.2}});
+  TV.isaret = L.createSeriesMarkers(TV.mum, []);
+  ch.subscribeCrosshairMove(prm => tvLejant(prm && prm.time != null ? prm.seriesData.get(TV.mum) : null));
+  ch.timeScale().subscribeVisibleLogicalRangeChange(r => { if (r && r.from < 40 && TV && !TV.yuk && !TV.bitti) tvEski(); });
+  tvVeri(true);
+}
+function tvMum(x){ const t = Math.floor(x[0] / 1000) + TV_OFS; return {t, b: {time: t, open: +x[1], high: +x[2], low: +x[3], close: +x[4]}, v: +x[7]}; }
+function tvHacR(b){ return b.close >= b.open ? "rgba(61,214,140,.35)" : "rgba(242,103,95,.35)"; }
+function tvSeriKoy(){
+  const T = TV, B = T.veri.map(x=>x.b);
+  T.mum.setData(B); T.cz.setData(B.map(b=>({time: b.time, value: b.close})));
+  T.hac.setData(T.veri.map(x=>({time: x.t, value: x.v, color: tvHacR(x.b)})));
+}
+async function tvVeri(ilk){
+  const T = TV; if (!T) return; const ar = T.ar, s = T.s; T.yuk = true; T.bitti = false;
+  try {
+    const d = await (await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${s}&interval=${ar}&limit=1000`, {cache: "no-store"})).json();
+    if (!TV || TV !== T || T.ar !== ar) return;
+    if (!Array.isArray(d) || !d.length) throw new Error("mum verisi gelmedi");
+    T.veri = d.map(tvMum); tvSeriKoy(); T.ch.timeScale().setVisibleLogicalRange({from: Math.max(0, T.veri.length - 140), to: T.veri.length + 6});
+    const b = document.getElementById("tvbek"); if (b) b.hidden = true;
+    tvCizgiler(); tvIsaretler(); tvLejant(null); tvAkis();
+  } catch(e){ const b = document.getElementById("tvbek"); if (b){ b.hidden = false; b.textContent = "grafik yüklenemedi: " + (e.message || e); } }
+  finally { if (TV === T) T.yuk = false; }
+}
+async function tvEski(){
+  const T = TV; if (!T || !T.veri || !T.veri.length) return; const ar = T.ar; T.yuk = true;
+  try {
+    const son = (T.veri[0].t - TV_OFS) * 1000 - 1;
+    const d = await (await fetch(`https://fapi.binance.com/fapi/v1/klines?symbol=${T.s}&interval=${ar}&endTime=${son}&limit=1000`, {cache: "no-store"})).json();
+    if (!TV || TV !== T || T.ar !== ar) return;
+    if (!Array.isArray(d) || !d.length){ T.bitti = true; return; }
+    const ek = d.map(tvMum).filter(x=>x.t < T.veri[0].t); if (!ek.length){ T.bitti = true; return; }
+    const r = T.ch.timeScale().getVisibleLogicalRange();
+    T.veri = ek.concat(T.veri); tvSeriKoy(); tvIsaretler();
+    if (r) T.ch.timeScale().setVisibleLogicalRange({from: r.from + ek.length, to: r.to + ek.length});
+    if (d.length < 1000) T.bitti = true;
+  } catch(_){} finally { if (TV === T) setTimeout(()=>{ if (TV === T) T.yuk = false; }, 300); }
+}
+function tvAkis(){
+  const T = TV; if (!T || VERI_GOMULU || !window.WebSocket) return;
+  if (T.ws){ T.ws.onclose = null; try { T.ws.close(); } catch(_){} }
+  const ar = T.ar, ws = new WebSocket(`wss://fstream.binance.com/market/stream?streams=${T.s.toLowerCase()}@kline_${ar}`); T.ws = ws;
+  ws.onmessage = e => { try { const k = JSON.parse(e.data).data.k; if (!TV || TV !== T || T.ar !== ar || !k) return;
+    const x = tvMum([k.t, k.o, k.h, k.l, k.c, 0, 0, k.q]), son = T.veri[T.veri.length-1];
+    if (son && x.t < son.t) return; if (son && x.t === son.t) T.veri[T.veri.length-1] = x; else T.veri.push(x);
+    T.mum.update(x.b); T.cz.update({time: x.t, value: x.b.close}); T.hac.update({time: x.t, value: x.v, color: tvHacR(x.b)});
+    const f = document.getElementById("tvfiy"); if (f) f.textContent = piyFiyat(x.b.close);
+    if (!T.imlec) tvLejant(null); } catch(_){} };
+  ws.onclose = () => { if (TV === T && T.ws === ws) setTimeout(()=>{ if (TV === T && T.ws === ws) tvAkis(); }, 4000); };
+}
+function tvLejant(b){
+  const T = TV, el = document.getElementById("tvleg"); if (!T || !el || !T.veri) return;
+  T.imlec = !!b; if (!b) b = T.veri[T.veri.length-1] && T.veri[T.veri.length-1].b; if (!b) { el.textContent = ""; return; }
+  const x = T.veri.find(v=>v.t === b.time), z = tvZ(b.time), ch = (b.close / b.open - 1) * 100;
+  const hac = x ? (x.v >= 1e9 ? (x.v/1e9).toFixed(2) + " Mr" : x.v >= 1e6 ? (x.v/1e6).toFixed(2) + " M" : x.v >= 1e3 ? (x.v/1e3).toFixed(1) + " B" : x.v.toFixed(0)) : "—";
+  el.innerHTML = `<span class="tvlz">${T.ar == "1d" ? `${z.gun} ${z.yil}` : `${z.gun} ${z.sa}`}</span>
+    <span>A <b>${piyFiyat(b.open)}</b></span><span>Y <b>${piyFiyat(b.high)}</b></span><span>D <b>${piyFiyat(b.low)}</b></span><span>K <b>${piyFiyat(b.close)}</b></span>
+    <span class="${ch >= 0 ? "art" : "eks"}">${ch >= 0 ? "+" : "−"}%${Math.abs(ch).toFixed(2).replace(".", ",")}</span><span>hacim <b>${hac} $</b></span>`;
+  if (!T.imlec){ const f = document.getElementById("tvfiy"); if (f) f.textContent = piyFiyat(b.close); }
+}
+function tvCizgiler(){
+  const T = TV, L = window.LightweightCharts; if (!T || !T.mum) return;
+  for (const c of T.cizgiler || []) try { T.mum.removePriceLine(c); } catch(_){}
+  T.cizgiler = [];
+  const ekle = (v, ad, renk, kesik) => { v = +v; if (v > 0) T.cizgiler.push(T.mum.createPriceLine({price: v, color: renk, lineWidth: 1, lineStyle: kesik ? L.LineStyle.Dashed : L.LineStyle.Solid, axisLabelVisible: true, title: ad})); };
+  const vr = css("--vurgu"), ar_ = css("--art"), ek = css("--eks"), uy = css("--uyari"), mor = css("--mor");
+  if (T.kaynak == "isl" && ISL && ISL.s == T.s){
+    const P = ISL.poz && ISL.poz.pozisyon, TT = (ISL.poz && ISL.poz.tpsl) || [];
+    if (P && P.adet){ ekle(P.giris, "Giriş", vr); if (P.likidasyon > 0) ekle(P.likidasyon, "Likidasyon", uy, true); }
+    for (const t of TT) if (t.tur == "IZ"){ if (t.aktif) ekle(t.aktif, "İz başlar", mor, true); } else ekle(t.fiyat, t.tur == "TP" ? "TP" : "Stop", t.tur == "TP" ? ar_ : ek, true);
+  } else if (T.kaynak == "bot"){
+    const k = VERI && VERI.kurulumlar[secili], p = k && (k.pozisyonlar || {})[T.s];
+    if (p && p.giris > 0){ ekle(p.giris, "Giriş", vr);
+      const tg = tpGiris(k, T.s, p), H = (k.hedef || {})[p.miktar > 0 ? "L" : "S"] || [], yon = p.miktar > 0 ? 1 : -1;
+      if (!elleMi(k, T.s) && tg > 0) H.forEach((h, i) => ekle(tg * (1 + yon * h), i ? `${i + 1}. hedef` : "hedef", ar_, true)); }
+  }
+  for (const a of ALM) if (a.s == T.s) ekle(a.f, "Alarm", mor, true);
+}
+function tvIsaretler(){
+  const T = TV; if (!T || !T.isaret || !T.veri || !T.veri.length) return;
+  const L = (T.kaynak == "isl" && ISL && ISL.s == T.s && ISL.poz && ISL.poz.islemler) || [], sn = TV_SN[T.ar], t0 = T.veri[0].t;
+  const M = L.filter(x=>x.t && x.fiyat > 0).map(x=>{ const t = Math.floor((Math.floor(x.t / 1000) + TV_OFS) / sn) * sn, al = x.yon == "AL";
+    return {time: t, position: al ? "belowBar" : "aboveBar", color: al ? css("--art") : css("--eks"), shape: al ? "arrowUp" : "arrowDown", text: ""}; })
+    .filter(m=>m.time >= t0).sort((a,b)=>a.time - b.time);
+  try { T.isaret.setMarkers(M); } catch(_){}
+}
+function tvAr(a){
+  if (!TV || !TV_SN[a] || TV.ar == a) return; TV.ar = a; try { localStorage.setItem("carry_tv_ar", a); } catch(_){}
+  document.querySelectorAll("#tvar button").forEach(b=>b.classList.toggle("on", b.dataset.a == a));
+  const b = document.getElementById("tvbek"); if (b){ b.hidden = false; b.textContent = "grafik yükleniyor…"; }
+  if (TV.ws){ TV.ws.onclose = null; try { TV.ws.close(); } catch(_){} TV.ws = null; }
+  if (TV.ch) tvVeri(false);
+}
+function tvGt(g){
+  if (!TV) return; TV.gt = g; try { localStorage.setItem("carry_tv_gt", g); } catch(_){}
+  document.querySelectorAll("#tvgt button").forEach(b=>b.classList.toggle("on", b.dataset.g == g));
+  if (TV.mum){ TV.mum.applyOptions({visible: g != "cizgi"}); TV.cz.applyOptions({visible: g == "cizgi"}); }
+}
 // MADDE 853: pencere açılınca fiyat HEMEN (REST) ve pencere açıkken o coinin kendi canlı akışı — Piyasa sekmesi açık olmasa da
 let ISL_WS = null;
 function islFiyatBoya(){ if (!ISL) return; const o = PIY[ISL.s] || {}, fe = $("#islfiy"), ye = $("#islyz");
@@ -2811,7 +2989,7 @@ function islCiz(){
       <button class="shx" onclick="islKapat()" aria-label="Kapat">✕</button></div>`;
   // grafik
   h += `<div class="igk"><div class="igb"><div class="ichip ar">${Object.entries(ISL_AR).map(([a,[t]])=>`<button class="${I.aralik==a?"on":""}" onclick="islAralik('${a}')">${t}</button>`).join("")}</div>
-      <div class="ichip gt"><button class="${I.gtur!="cizgi"?"on":""}" onclick="islGTur('mum')" aria-label="mum grafik" title="mum">▮▯</button><button class="${I.gtur=="cizgi"?"on":""}" onclick="islGTur('cizgi')" aria-label="çizgi grafik" title="çizgi">∿</button></div></div>
+      <div class="ichip gt"><button class="${I.gtur!="cizgi"?"on":""}" onclick="islGTur('mum')" aria-label="mum grafik" title="mum">▮▯</button><button class="${I.gtur=="cizgi"?"on":""}" onclick="islGTur('cizgi')" aria-label="çizgi grafik" title="çizgi">∿</button></div><button class="tvac" onclick="tamEkran(ISL.s,'isl')" aria-label="Tam ekran grafik" title="Tam ekran">⛶</button></div>
       <div id="islgraf" class="igr"></div>${(PR && PR.islemler && PR.islemler.length) ? `<div class="igl3"><span><b class="igal">▲</b> alışların</span><span><b class="igsat">▼</b> satışların</span><span>son 7 gün</span></div>` : ""}</div>`;
   // madde 869: dönem tablosu en altta katlı (pozisyon / emir formu grafiğin hemen altında)
   // madde 839: kimin coini? (bot / sen) — işlemden önce net
@@ -3516,7 +3694,7 @@ function sheetIc(s, p, k){
   return `<div class="shu"><div><div style="display:flex;align-items:center;gap:8px">${coinIkon(s.replace(/USDT$/,""), "ihik")}<span class="gb">${s.replace(/USDT$/,"")}</span><span class="dst ${uzun?"l":"s"}">${uzun?"LONG":"SHORT"}</span></div>
       <div class="shf">${fiyatYaz(f)}</div><div style="font-weight:600;font-size:13.5px"><span class="k" style="font-weight:500">pozisyon</span> <span class="nw ${sinif(g)}">${g>=0?"▲":"▼"} ${ky==null?"":(ky>=0?"+":"−")+Math.abs(ky).toFixed(1).replace(".",",")+"%"} · ${isaretli(g)}</span>${bg!=null?` <span class="nw"><span class="k" style="font-weight:500">· coin bugün</span> <span class="${sinif(bg)}">${yz(bg)}</span></span>`:""}</div></div>
       <button class="shx" onclick="sheetKapat()" aria-label="Kapat">✕</button></div>
-    <div class="shg">${kivilcim(s, p, f, renk, W, 110)}</div>
+    <div class="shg">${kivilcim(s, p, f, renk, W, 110)}<button class="tvac shtv" onclick="tamEkran('${s}','bot')" aria-label="Tam ekran grafik">⛶ Tam ekran</button></div>
     <div class="idonk shdk"><button class="idonb" onclick="shDon()" aria-expanded="${SH_DON}"><span>${SH_DON?"▾":"▸"} Fiyat değişimi</span><span class="k" id="dnk-${s}">${SH_DON ? "" : donemKisa(s, f)}</span></button>${SH_DON ? donemHtml(s, f) : ""}</div>
     <div class="shkg">${kutu("Giriş", fiyatYaz(p.giris))}${kutu("Büyüklük", para(usd))}${kutu("Funding", F ? `%${(F.r*100).toFixed(4).replace(".",",")}<br><span class="${sinif(fr)}" style="font-size:12.5px">${fr>=0?"alıyor":"ödüyor"}${fr!=null ? ` · ${isaretli(fr)}` : ""}</span>` : "—")}${elle ? kutu("Yöneten", "✋ sen") : kutu(h1 ? "Kademe · kâr al" : "Kâr al hedefi", h0 ? `${fiyatYaz(h0)} <span class="k">${uzun?"+":"−"}%${Math.round(H[0]*100)}</span>${h1 ? `<br>${fiyatYaz(h1)} <span class="k">${uzun?"+":"−"}%${Math.round(H[1]*100)}</span>` : ""}` : "—")}</div>
     ${stop}${neden}${elle ? elleKutu(s, p, f) : cikisIc(s, usd, k)}`;
