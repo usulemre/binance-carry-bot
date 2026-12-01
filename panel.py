@@ -1851,6 +1851,8 @@ function ellePayHtml(s, p, f){   // madde 846: sade özet — ne aldın, kaçtan
 }
 // MADDE 856: Al-Sat pozisyonları CANLI — kendi işaret fiyatı akışı (saniyede bir); K/Z = adet × (işaret − giriş) (Binance açık K/Z tanımı)
 let AS_WS = null, AS_WSK = "", AS_F = {}, AS_ZAMAN = 0, AS_FR = {};
+// madde 921: funding oranı / ödeme aralığı ilk kez gelince bir kez yeniden çiz (funding yükü rozeti çizimden sonra gelen veriye bağlı)
+function asFrYeni(){ clearTimeout(asFrYeni.t); asFrYeni.t = setTimeout(()=>{ if (ALAN == "alsat") ciz(); }, 800); }
 function asAkisBagla(){
   const S = (ALAN == "alsat" || (RU.acik && (ISL_DURUM||{}).ayri)) && !VERI_GOMULU && window.WebSocket ? ((ELLE_OZ && ELLE_OZ.pozisyonlar) || []).map(x=>x.sembol).sort() : [];   // madde 906: risk uyarısı açıksa her sayfada
   const k = S.join(",");
@@ -1858,7 +1860,7 @@ function asAkisBagla(){
   if (k === AS_WSK && AS_WS && AS_WS.readyState <= 1) return;
   if (AS_WS){ AS_WS.onclose = null; AS_WS.close(); }
   AS_WSK = k; const ws = new WebSocket("wss://fstream.binance.com/market/stream?streams=" + S.map(s=>s.toLowerCase()+"@markPrice@1s").join("/")); AS_WS = ws;
-  ws.onmessage = e => { try { const d = JSON.parse(e.data).data; if (d && d.s && +d.p > 0){ AS_F[d.s] = +d.p; AS_ZAMAN = Date.now(); if (d.r != null && d.r !== "" && d.T) AS_FR[d.s] = {r: +d.r, T: +d.T}; } } catch(_){} };
+  ws.onmessage = e => { try { const d = JSON.parse(e.data).data; if (d && d.s && +d.p > 0){ AS_F[d.s] = +d.p; AS_ZAMAN = Date.now(); if (d.r != null && d.r !== "" && d.T){ if (!AS_FR[d.s]) asFrYeni(); AS_FR[d.s] = {r: +d.r, T: +d.T}; } } } catch(_){} };
   ws.onclose = () => { if (AS_WS === ws){ AS_WS = null; AS_WSK = ""; setTimeout(asAkisBagla, 4000); } };
 }
 const asKz = x => { const f = AS_F[x.sembol]; return f > 0 && x.adet && x.giris > 0 ? x.adet * (f - x.giris) : x.kz; };
@@ -1937,7 +1939,7 @@ function asFunding(P){
 let FON_ARA = null;
 async function fonAraYukle(){ if (fonAraYukle.y || VERI_GOMULU) return; fonAraYukle.y = true;
   try { const d = await (await fetch("https://fapi.binance.com/fapi/v1/fundingInfo", {cache:"no-store"})).json();
-    const m = {}; if (Array.isArray(d)) for (const x of d) if (x.symbol && +x.fundingIntervalHours > 0) m[x.symbol] = +x.fundingIntervalHours; FON_ARA = m; }
+    const m = {}; if (Array.isArray(d)) for (const x of d) if (x.symbol && +x.fundingIntervalHours > 0) m[x.symbol] = +x.fundingIntervalHours; FON_ARA = m; asFrYeni(); }
   catch(_){ setTimeout(()=>{ fonAraYukle.y = false; }, 60e3); } }
 // MADDE 898: Al-Sat RİSK / SENARYO — "piyasa %X yükselirse / düşerse ne olur", hesabın kaç %'lik ortak harekette likide olacağı,
 // coin coin likidasyon uzaklığı ve o coin tek başına %X ters giderse kayıp. Bakım teminatı (MM) borsanın verdiği likidasyon fiyatlarından
