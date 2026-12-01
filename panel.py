@@ -1062,7 +1062,10 @@ svg[data-gz]{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-s
 .tvx{border:0;background:var(--kart2);color:var(--yazi);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
 .tvgw{position:relative;flex:1;min-height:0}.tvgr{position:absolute;inset:0}
 .tvleg{position:absolute;left:10px;top:6px;z-index:3;pointer-events:none;display:flex;flex-wrap:wrap;gap:2px 10px;padding:4px 6px;border-radius:8px;background:color-mix(in srgb,var(--kart) 82%,transparent);font-size:12px;color:var(--soluk);font-variant-numeric:tabular-nums;max-width:calc(100% - 90px)}
-.tvleg b{color:var(--yazi);font-weight:600}.tvleg .art{color:var(--art);font-weight:600}.tvleg .eks{color:var(--eks);font-weight:600}.tvlz{color:var(--yazi);font-weight:700}.tvli{font-weight:600;flex-basis:100%}.tvsv{color:var(--yazi)}.tvli.art{color:var(--art)}.tvli.eks{color:var(--eks)}
+.tvleg b{color:var(--yazi);font-weight:600}.tvleg .art{color:var(--art);font-weight:600}.tvleg .eks{color:var(--eks);font-weight:600}.tvlz{color:var(--yazi);font-weight:700}
+.tvkart{position:absolute;left:8px;bottom:34px;z-index:3;pointer-events:none;max-width:min(440px,calc(100% - 80px));padding:8px 11px;border-radius:12px;background:color-mix(in srgb,var(--kart2) 94%,transparent);border:1px solid var(--cizgi);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.tvkart[hidden]{display:none}.tvks{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--yazi)}.tvks+.tvks{margin-top:5px;padding-top:5px;border-top:1px solid var(--cizgi)}
+.tvky{font-weight:700}.tvkr{margin-left:auto;white-space:nowrap}.tvks .art{color:var(--art)}.tvks .eks{color:var(--eks)}.tvks b{font-weight:700}.tvli{font-weight:600;flex-basis:100%}.tvsv{color:var(--yazi)}.tvli.art{color:var(--art)}.tvli.eks{color:var(--eks)}
 .tvbek{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soluk);font-size:13px;z-index:4;background:var(--kart)}.tvbek[hidden]{display:none}
 .tvalt{padding:4px 10px 6px;font-size:11px;text-align:center}
 .tvac{border:1px solid var(--cizgi);background:var(--kart2);color:var(--yazi);border-radius:9px;min-width:34px;min-height:32px;font-size:15px;cursor:pointer;margin-left:auto}
@@ -2312,7 +2315,7 @@ function tamEkran(s, kaynak){
       <div class="tvch" id="tvar">${TV_AR.map(([a,t])=>`<button data-a="${a}" class="${a==ar?"on":""}" onclick="tvAr('${a}')">${t}</button>`).join("")}</div>
       <div class="tvch" id="tvgt"><button data-g="mum" class="${gt=="mum"?"on":""}" onclick="tvGt('mum')" aria-label="mum grafik">▮▯</button><button data-g="cizgi" class="${gt=="cizgi"?"on":""}" onclick="tvGt('cizgi')" aria-label="çizgi grafik">∿</button></div>
       <button class="tvx" onclick="tvKapat()" aria-label="Tam ekranı kapat">✕</button></div>
-    <div class="tvgw"><div id="tvgr" class="tvgr"></div><div id="tvleg" class="tvleg"></div><div id="tvbek" class="tvbek">grafik yükleniyor…</div></div>
+    <div class="tvgw"><div id="tvgr" class="tvgr"></div><div id="tvleg" class="tvleg"></div><div id="tvkart" class="tvkart" hidden></div><div id="tvbek" class="tvbek">grafik yükleniyor…</div></div>
     <div class="tvalt k">sürükle: kaydır · iki parmak / tekerlek: yakınlaştır · sola kaydırdıkça eski mumlar gelir</div>`;
   document.body.appendChild(el);
   TV = {s, kaynak, ar, gt, el, govde: document.body.style.overflow, fs: false};
@@ -2403,17 +2406,40 @@ function tvAkis(){
   ws.onclose = () => { if (TV === T && T.ws === ws) setTimeout(()=>{ if (TV === T && T.ws === ws) tvAkis(); }, 4000); };
 }
 function tvLejant(b, prm){
+  // madde 928: SADE — üstte tek satır (zaman · kapanış · değişim; geniş ekranda A/Y/D), altta büyük yazılı tek kart:
+  // dokunmazken pozisyon özeti; oklu muma dokununca o mumdaki işlemler ($ · fiyat · şimdi K/Z); boş yerde "bu fiyatta pozisyonun".
   const T = TV, el = document.getElementById("tvleg"); if (!T || !el || !T.veri) return;
   T.imlec = !!b; if (!b) b = T.veri[T.veri.length-1] && T.veri[T.veri.length-1].b; if (!b) { el.textContent = ""; return; }
-  const x = T.veri.find(v=>v.t === b.time), z = tvZ(b.time), ch = (b.close / b.open - 1) * 100;
-  const hac = x ? (x.v >= 1e9 ? (x.v/1e9).toFixed(2) + " Mr" : x.v >= 1e6 ? (x.v/1e6).toFixed(2) + " M" : x.v >= 1e3 ? (x.v/1e3).toFixed(1) + " B" : x.v.toFixed(0)) : "—";
-  el.innerHTML = `<span class="tvlz">${T.ar == "1d" ? `${z.gun} ${z.yil}` : `${z.gun} ${z.sa}`}</span>
-    <span>A <b>${piyFiyat(b.open)}</b></span><span>Y <b>${piyFiyat(b.high)}</b></span><span>D <b>${piyFiyat(b.low)}</b></span><span>K <b>${piyFiyat(b.close)}</b></span>
-    <span class="${ch >= 0 ? "art" : "eks"}">${ch >= 0 ? "+" : "−"}%${Math.abs(ch).toFixed(2).replace(".", ",")}</span><span>hacim <b>${hac} $</b></span>${T.imlec ? tvSeviye(prm) : ""}${tvIslMetin(b.time)}`;
+  const z = tvZ(b.time), ch = (b.close / b.open - 1) * 100, genis = innerWidth >= 700;
+  el.innerHTML = `<span class="tvlz">${T.ar == "1d" ? `${z.gun} ${z.yil}` : `${z.gun} ${z.sa}`}</span>${genis ? `<span>A <b>${piyFiyat(b.open)}</b></span><span>Y <b>${piyFiyat(b.high)}</b></span><span>D <b>${piyFiyat(b.low)}</b></span>` : ""}<span>${genis ? "K " : ""}<b>${piyFiyat(b.close)}</b></span><span class="${ch >= 0 ? "art" : "eks"}">${ch >= 0 ? "+" : "−"}%${Math.abs(ch).toFixed(2).replace(".", ",")}</span>`;
   if (!T.imlec){ const f = document.getElementById("tvfiy"); if (f) f.textContent = piyFiyat(b.close); }
+  tvKart(T.imlec ? b.time : null, prm);
 }
-// MADDE 927: giriş noktalarının şu anki fiyata göre sonucu, işlem tutarı ($), imleç seviyesinde pozisyonun sonucu, giriş çizgisinde canlı K/Z
-const tvUsd = v => v >= 1e6 ? (v / 1e6).toFixed(2).replace(".", ",") + "M $" : v >= 1e4 ? Math.round(v / 1e3) + "K $" : v >= 1e3 ? (v / 1e3).toFixed(1).replace(".", ",") + "K $" : Math.round(v) + " $";
+function tvKart(bt, prm){
+  const T = TV, el = document.getElementById("tvkart"); if (!T || !el) return;
+  const f = tvSimdi(), P = tvPoz(), kz = v => `<b class="${v >= 0 ? "art" : "eks"}">${isaretli(v)}</b>`, yz = o => `${o >= 0 ? "+" : "−"}%${Math.abs(o * 100).toFixed(1).replace(".", ",")}`;
+  let h = "";
+  const L = bt != null ? ((T.islBar || {})[bt] || []) : [];
+  if (L.length){
+    const sat = x => { const r = tvIslSonuc(x, f), usd = Math.abs(x.adet) * x.fiyat, al = x.yon == "AL";
+      return `<div class="tvks"><span class="tvky ${al ? "art" : "eks"}">${al ? "▲ Alış" : "▼ Satış"}</span><span><b>${tvUsd(usd)}</b> · ${piyFiyat(x.fiyat)}</span>
+        <span class="tvkr">${r ? (r.kapanis ? `kapanış ${kz(r.v)}` : `şimdi ${kz(r.v)} <span class="${r.o >= 0 ? "art" : "eks"}">${yz(r.o)}</span>`) : ""}</span></div>`; };
+    if (L.length <= 3) h = L.map(sat).join("");
+    else for (const yon of ["AL", "SAT"]){ const A = L.filter(x=>x.yon == yon); if (!A.length) continue;
+      const q = A.reduce((a,x)=>a + Math.abs(x.adet), 0), usd = A.reduce((a,x)=>a + Math.abs(x.adet) * x.fiyat, 0);
+      const ac = A.filter(x=>!(Math.abs(x.kz || 0) >= 0.005)), kp = A.filter(x=>Math.abs(x.kz || 0) >= 0.005);
+      const acK = ac.reduce((a,x)=>{ const r = tvIslSonuc(x, f); return a + (r ? r.v : 0); }, 0), kpK = kp.reduce((a,x)=>a + x.kz, 0);
+      h += `<div class="tvks"><span class="tvky ${yon == "AL" ? "art" : "eks"}">${yon == "AL" ? "▲" : "▼"} ${A.length} ${yon == "AL" ? "alış" : "satış"}</span><span><b>${tvUsd(usd)}</b> · ort. ${piyFiyat(usd / q)}</span>
+        <span class="tvkr">${ac.length ? `şimdi ${kz(acK)}` : ""}${kp.length ? `${ac.length ? " · " : ""}kapanış ${kz(kpK)}` : ""}</span></div>`; }
+  } else if (bt != null && P && prm && prm.point){
+    const sr = T.gt == "cizgi" ? T.cz : T.mum, y = sr.coordinateToPrice(prm.point.y);
+    if (y > 0) h = `<div class="tvks"><span>Fiyat <b>${piyFiyat(y)}</b> olursa pozisyonun</span><span class="tvkr">${kz((y - P.giris) * P.adet)}</span></div>`;
+  } else if (P && f > 0){
+    const v = (f - P.giris) * P.adet;
+    h = `<div class="tvks"><span class="tvky ${P.adet > 0 ? "art" : "eks"}">${P.adet > 0 ? "Long" : "Short"}</span><span>${tvUsd(Math.abs(P.adet) * f)} · giriş ${piyFiyat(P.giris)}</span><span class="tvkr">${kz(v)}</span></div>`;
+  }
+  el.innerHTML = h; el.hidden = !h;
+}
 function tvSimdi(){ const T = TV; if (!T || !T.veri || !T.veri.length) return null; return T.veri[T.veri.length-1].b.close; }
 function tvPoz(){   // {adet (+ long / − short), giris} ya da null
   const T = TV; if (!T) return null;
@@ -2423,25 +2449,6 @@ function tvPoz(){   // {adet (+ long / − short), giris} ya da null
 function tvIslSonuc(x, f){   // açılış dolumu: şu anki fiyata göre açık K/Z; kapanış dolumu (gerçekleşen K/Z ≠ 0): gerçekleşen
   if (Math.abs(x.kz || 0) >= 0.005) return {kapanis: true, v: x.kz};
   if (!(f > 0)) return null; const q = Math.abs(x.adet); return {kapanis: false, v: (x.yon == "AL" ? f - x.fiyat : x.fiyat - f) * q, o: (x.yon == "AL" ? f / x.fiyat - 1 : 1 - f / x.fiyat)};
-}
-function tvIslMetin(bt){   // imlecin mumundaki işlemler: yön · adet · $ tutar @ fiyat → şimdi K/Z (açılış) / gerçekleşen (kapanış); 3'ten fazlası özet
-  const L = (TV && TV.islBar && TV.islBar[bt]) || []; if (!L.length) return "";
-  const f = tvSimdi(), kz = v => `<b class="${v >= 0 ? "art" : "eks"}">${isaretli(v)}</b>`;
-  const sat = x => { const r = tvIslSonuc(x, f), usd = Math.abs(x.adet) * x.fiyat;
-    return `<span class="tvli"><span class="${x.yon == "AL" ? "art" : "eks"}">${x.yon == "AL" ? "▲ alış" : "▼ satış"}</span> <b>${tvUsd(usd)}</b> (${elleAdet(Math.abs(x.adet))} adet) @ <b>${piyFiyat(x.fiyat)}</b>${r ? (r.kapanis ? ` · kapanış ${kz(r.v)}` : ` → şimdi ${kz(r.v)} <span class="${r.o >= 0 ? "art" : "eks"}">${r.o >= 0 ? "+" : "−"}%${Math.abs(r.o * 100).toFixed(1).replace(".", ",")}</span>`) : ""}</span>`; };
-  if (L.length <= 3) return L.map(sat).join("");
-  const ozet = yon => { const A = L.filter(x=>x.yon == yon); if (!A.length) return "";
-    const q = A.reduce((a,x)=>a + Math.abs(x.adet), 0), usd = A.reduce((a,x)=>a + Math.abs(x.adet) * x.fiyat, 0);
-    const ac = A.filter(x=>!(Math.abs(x.kz || 0) >= 0.005)), kp = A.filter(x=>Math.abs(x.kz || 0) >= 0.005);
-    const acK = ac.reduce((a,x)=>{ const r = tvIslSonuc(x, f); return a + (r ? r.v : 0); }, 0), kpK = kp.reduce((a,x)=>a + x.kz, 0);
-    return `<span class="tvli"><span class="${yon == "AL" ? "art" : "eks"}">${A.length} ${yon == "AL" ? "alış" : "satış"}</span> <b>${tvUsd(usd)}</b> · ort. <b>${piyFiyat(usd / q)}</b>${ac.length ? ` → şimdi ${kz(acK)}` : ""}${kp.length ? ` · kapanış ${kz(kpK)}` : ""}</span>`; };
-  return ozet("AL") + ozet("SAT");
-}
-function tvSeviye(prm){   // imlecin fiyat seviyesinde pozisyonun sonucu
-  const T = TV, P = tvPoz(); if (!T || !P || !prm || !prm.point || !T.mum) return "";
-  const sr = T.gt == "cizgi" ? T.cz : T.mum, y = sr.coordinateToPrice(prm.point.y); if (!(y > 0)) return "";
-  const v = (y - P.giris) * P.adet, f = tvSimdi(), fark = f > 0 ? (y - f) * P.adet : null;
-  return `<span class="tvli tvsv">imleç ${piyFiyat(y)} seviyesinde pozisyon <b class="${v >= 0 ? "art" : "eks"}">${isaretli(v)}</b>${fark != null ? ` <span class="k">(şimdiye göre ${isaretli(fark)})</span>` : ""}</span>`;
 }
 function tvGirisEtiket(){   // giriş çizgisinin etiketi canlı K/Z ile
   const T = TV, P = tvPoz(), f = tvSimdi(); if (!T || !T.giris || !P || !(f > 0)) return;
@@ -2483,7 +2490,7 @@ function tvIsaretler(){
     (T.islBar[bt] = T.islBar[bt] || []).push(x);
     const k = bt + (x.yon == "AL" ? "A" : "S"); G[k] = G[k] || {time: bt, al: x.yon == "AL", n: 0, usd: 0}; G[k].n++; G[k].usd += Math.abs(x.adet) * x.fiyat; }
   const M = Object.values(G).map(g=>({time: g.time, position: g.al ? "belowBar" : "aboveBar", color: g.al ? css("--art") : css("--eks"),
-    shape: g.al ? "arrowUp" : "arrowDown", text: tvUsd(g.usd).replace(" ", "")})).sort((a,b)=>a.time - b.time);   // madde 927: okun yanında $ tutar
+    shape: g.al ? "arrowUp" : "arrowDown", text: ""})).sort((a,b)=>a.time - b.time);   // madde 928: yazısız (tutar alttaki kartta) — yazılar mumlara biniyordu
   try { T.isaret.setMarkers(M); T.isaretCz.setMarkers(M); } catch(_){}
 }
 function tvAr(a){
