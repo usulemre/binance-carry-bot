@@ -2346,9 +2346,10 @@ function tvKur(){
   TV.ch = ch;
   TV.mum = ch.addSeries(L.CandlestickSeries, {upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceFormat: pf, visible: TV.gt != "cizgi"});
   TV.cz = ch.addSeries(L.AreaSeries, {lineColor: css("--vurgu"), topColor: "rgba(122,167,255,.28)", bottomColor: "rgba(122,167,255,0)", lineWidth: 2, priceFormat: pf, visible: TV.gt == "cizgi"});
-  TV.hac = ch.addSeries(L.HistogramSeries, {priceFormat: {type: "volume"}, priceScaleId: "hac", lastValueVisible: false, priceLineVisible: false});
-  ch.priceScale("hac").applyOptions({scaleMargins: {top: 0.84, bottom: 0}});
-  ch.priceScale("right").applyOptions({scaleMargins: {top: 0.08, bottom: 0.2}});
+  // hacim AYRI alt bölmede (aynı bölmede fiyat ekseni hacim alanına negatif fiyat yazıyordu)
+  TV.hac = ch.addSeries(L.HistogramSeries, {priceFormat: {type: "volume"}, lastValueVisible: false, priceLineVisible: false}, 1);
+  ch.priceScale("right").applyOptions({scaleMargins: {top: 0.08, bottom: 0.06}});
+  try { const P = ch.panes(); if (P[1]) P[1].setHeight(Math.max(60, Math.round(kutu.clientHeight * 0.16))); } catch(_){}
   TV.isaret = L.createSeriesMarkers(TV.mum, []);
   ch.subscribeCrosshairMove(prm => tvLejant(prm && prm.time != null ? prm.seriesData.get(TV.mum) : null));
   ch.timeScale().subscribeVisibleLogicalRangeChange(r => { if (r && r.from < 40 && TV && !TV.yuk && !TV.bitti) tvEski(); });
