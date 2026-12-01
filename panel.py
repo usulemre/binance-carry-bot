@@ -2413,7 +2413,7 @@ function tvLejant(b, prm){
   if (!T.imlec){ const f = document.getElementById("tvfiy"); if (f) f.textContent = piyFiyat(b.close); }
 }
 // MADDE 927: giriş noktalarının şu anki fiyata göre sonucu, işlem tutarı ($), imleç seviyesinde pozisyonun sonucu, giriş çizgisinde canlı K/Z
-const tvUsd = v => v >= 1e6 ? (v / 1e6).toFixed(2).replace(".", ",") + " M $" : v >= 1e4 ? Math.round(v / 1e3) + " B $" : v >= 1e3 ? (v / 1e3).toFixed(1).replace(".", ",") + " B $" : Math.round(v) + " $";
+const tvUsd = v => v >= 1e6 ? (v / 1e6).toFixed(2).replace(".", ",") + "M $" : v >= 1e4 ? Math.round(v / 1e3) + "K $" : v >= 1e3 ? (v / 1e3).toFixed(1).replace(".", ",") + "K $" : Math.round(v) + " $";
 function tvSimdi(){ const T = TV; if (!T || !T.veri || !T.veri.length) return null; return T.veri[T.veri.length-1].b.close; }
 function tvPoz(){   // {adet (+ long / − short), giris} ya da null
   const T = TV; if (!T) return null;
@@ -2441,7 +2441,7 @@ function tvSeviye(prm){   // imlecin fiyat seviyesinde pozisyonun sonucu
   const T = TV, P = tvPoz(); if (!T || !P || !prm || !prm.point || !T.mum) return "";
   const sr = T.gt == "cizgi" ? T.cz : T.mum, y = sr.coordinateToPrice(prm.point.y); if (!(y > 0)) return "";
   const v = (y - P.giris) * P.adet, f = tvSimdi(), fark = f > 0 ? (y - f) * P.adet : null;
-  return `<span class="tvli tvsv">imleç ${piyFiyat(y)}'da pozisyon <b class="${v >= 0 ? "art" : "eks"}">${isaretli(v)}</b>${fark != null ? ` <span class="k">(şimdiye göre ${isaretli(fark)})</span>` : ""}</span>`;
+  return `<span class="tvli tvsv">imleç ${piyFiyat(y)} seviyesinde pozisyon <b class="${v >= 0 ? "art" : "eks"}">${isaretli(v)}</b>${fark != null ? ` <span class="k">(şimdiye göre ${isaretli(fark)})</span>` : ""}</span>`;
 }
 function tvGirisEtiket(){   // giriş çizgisinin etiketi canlı K/Z ile
   const T = TV, P = tvPoz(), f = tvSimdi(); if (!T || !T.giris || !P || !(f > 0)) return;
