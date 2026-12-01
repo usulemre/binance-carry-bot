@@ -2333,14 +2333,15 @@ document.addEventListener("fullscreenchange", () => { if (TV && TV.fs && !docume
 addEventListener("keydown", e => { if (e.key === "Escape" && TV){ e.stopImmediatePropagation(); tvKapat(); } }, true);
 function tvKur(){
   const L = window.LightweightCharts, kutu = document.getElementById("tvgr"); if (!L || !kutu) return;
-  const yazi = css("--soluk"), cz = css("--cizgi"), up = css("--art"), dn = css("--eks"), pf = {type: "custom", formatter: p => piyFiyat(p), minMove: 1e-9};
+  const tf = p => Math.abs(p) < 1e-12 ? "0" : piyFiyat(p);   // sıfır çevresindeki kayan nokta gürültüsü (−0,0000…69)
+  const yazi = css("--soluk"), cz = css("--cizgi"), up = css("--art"), dn = css("--eks"), pf = {type: "custom", formatter: tf, minMove: 1e-9};
   const ch = L.createChart(kutu, {autoSize: true,
     layout: {background: {type: "solid", color: css("--kart")}, textColor: yazi, fontFamily: "Inter, system-ui, sans-serif", fontSize: 11},
     grid: {vertLines: {color: cz}, horzLines: {color: cz}},
     crosshair: {mode: L.CrosshairMode.Normal},
     rightPriceScale: {borderColor: cz}, timeScale: {borderColor: cz, timeVisible: true, secondsVisible: false, rightOffset: 8,
       tickMarkFormatter: (t, tip) => { const z = tvZ(t); return tip === 0 ? String(z.yil) : tip === 1 ? z.ay : tip === 2 ? z.gun : z.sa; }},
-    localization: {locale: "tr-TR", priceFormatter: p => piyFiyat(p), timeFormatter: t => { const z = tvZ(t); return TV && TV.ar == "1d" ? `${z.gun} ${z.yil}` : `${z.gun} ${z.sa}`; }},
+    localization: {locale: "tr-TR", priceFormatter: tf, timeFormatter: t => { const z = tvZ(t); return TV && TV.ar == "1d" ? `${z.gun} ${z.yil}` : `${z.gun} ${z.sa}`; }},
     handleScroll: {mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false},
     handleScale: {mouseWheel: true, pinch: true, axisPressedMouseMove: true}});
   TV.ch = ch;
@@ -2444,12 +2445,13 @@ function tvIsaretler(){
   const bul = t => { let a = 0, b = V.length - 1; if (t < V[0].t || t >= V[b].t + sn) return null;
     while (a < b){ const m = (a + b + 1) >> 1; if (V[m].t <= t) a = m; else b = m - 1; } return V[a].t; };
   T.islBar = {};
-  const M = [];
+  const G = {};   // mum + yön başına TEK ok, yanında işlem sayısı (aynı mumda 15 alış alt alta yığılmasın)
   for (const x of L){ if (!x.t || !(x.fiyat > 0)) continue;
     const bt = bul(Math.floor(x.t / 1000) + TV_OFS); if (bt == null) continue;
     (T.islBar[bt] = T.islBar[bt] || []).push(x);
-    const al = x.yon == "AL"; M.push({time: bt, position: al ? "belowBar" : "aboveBar", color: al ? css("--art") : css("--eks"), shape: al ? "arrowUp" : "arrowDown", text: ""}); }
-  M.sort((a,b)=>a.time - b.time);
+    const k = bt + (x.yon == "AL" ? "A" : "S"); G[k] = G[k] || {time: bt, al: x.yon == "AL", n: 0}; G[k].n++; }
+  const M = Object.values(G).map(g=>({time: g.time, position: g.al ? "belowBar" : "aboveBar", color: g.al ? css("--art") : css("--eks"),
+    shape: g.al ? "arrowUp" : "arrowDown", text: g.n > 1 ? String(g.n) : ""})).sort((a,b)=>a.time - b.time);
   try { T.isaret.setMarkers(M); T.isaretCz.setMarkers(M); } catch(_){}
 }
 function tvAr(a){
