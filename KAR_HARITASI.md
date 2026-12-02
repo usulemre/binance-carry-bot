@@ -9685,3 +9685,18 @@ Veri: `/tmp/m783q` (P3T2 iki hiza, GK 2020-07 → 2026-11-30), T4 eşit risk ref
 10 bp × |Δk| × long brüt payı 0,5 maliyet (801 yöntemi). Yaklaşım: çıkarılan long'un TP / rezerv etkileşimi yok sayılır.
 **Ölçüt (859 ile aynı):** (1) 2020-07 → 2026-11 eşit risk ≥ taban − 8 VE Sharpe ≤ 2024 ve 2025+ tabandan en çok 0,1 düşük VE maks düşüş (×1,15) tabandan derin değil;
 (2) Eki-Kas 2026 kaybı tabandan en az 5 puan küçük. İkisi de → ileri izleme adayı (bot DEĞİŞMEZ, kullanıcı onayı); aksi RED.
+**SONUÇ 861 (`arastirma_m861_long_doz.py`; m783q iki hiza, T4 referansı `/tmp/m861` iki hiza rc 0, 2020-07 → 2026-11-30): A1 ÖLÇÜTÜ GEÇTİ ama ZAMANLAMA BECERİSİ KANITLANMADI → İLERİ İZLEME KOLU; A2 RED. Bot / strateji DEĞİŞMEDİ.**
+KAPI: aylık long NET öz-ilinti +0,188 ✓ · sonraki 30 g long NET ort. önceki 30 g negatifken +6,88, pozitifken +7,51 ✓ (fark çok küçük; kötü dönemden sonra da long ortalamada ARTI).
+| kol | yıllık | Sh | dd ×1,15 | Sh ≤2024 / 2025+ | eşit risk (doz) | 2023 / 2025 / 2026 | Eki-Kas 2026 |
+|---|---|---|---|---|---|---|---|
+| taban P3T2 | 229,4 | 3,95 | −20,8 | 4,03 / 3,84 | 388,2 (1,35) | 402 / 342 / 298 | −14,3 |
+| **A1 k 0,5** (L30 < 0 iken long yarım) | 205,8 | 3,92 | **−16,0** | 4,02 / 3,77 | **417,2 (1,50)** | 345 / 231 / 323 | **−1,7** |
+| A2 k 0 (L30 < 0 iken long yok) | 180,3 | 3,36 | −25,8 | 3,38 / 3,34 | 208,9 (1,10) | 292 / 144 / 345 | +12,2 |
+A1: ölçüt 1 ✓ (eşit risk +29,0 · Sh −0,01 / −0,07 · dd +4,8) · ölçüt 2 ✓ (+12,6). A2: ölçüt 1 ✗ (Sh −0,65 / −0,50, dd derin).
+DOĞRULAMA: (a) hiza corr(P, L+S) kayma −1 / 0 / +1 = 0,016 / 1,000 / 0,017 → ileriye bakma YOK. (b) Pencere duyarlılığı (yalnız doğrulama, kural 30 g / 0 kalır):
+w 10 / 20 / 30 / 45 / 60 / 90 → Sh 3,71 / 3,80 / 3,92 / 3,87 / 3,88 / 3,93 · dd −26,0 / −18,2 / −16,0 / −17,6 / −17,2 / −19,0 · Eki-Kas +1,4 / +0,8 / −1,7 / +0,3 / −2,6 / −3,1;
+eşik ±1-2 puan: dd −16,1 … −21,0 → bıçak sırtı değil. (c) Geçiş yılda ~26 (166 / 6,3 yıl), maliyet 10 bp × |Δk| × 0,5 dahil.
+(d) **RASTGELE KONTROL** (long yarım, aynı oran %35, rastgele 30 g bloklar, 200 deneme): dd ort −18,3 (en iyi %5 −14,7) · Sh ort 3,80 (en iyi %5 4,03).
+A1 rastgeleden iyi ama %5 anlamlılık sınırının içinde değil → kazancın önemli kısmı "daha az long tutmak"tan (risk azaltma), zamanlama becerisi istatistikte kanıtlanmadı.
+Eki-Kas'taki büyük iyileşme kuralı doğuran dönemin ta kendisi (seçim etkisi). Okuma: A1 = Sharpe aynı, düşüş daha sığ bir RİSK ayarı; getiri kaynağı değil.
+İleri izleme: 1 Ara itibarıyla L30 < 0 → A1 düşük dozda. Ocak değerlendirmesine (860 listesi) eklenir: A1 vs taban Aralık ayı, A1 sinyal geçişleri. Canlıya alma ancak ileri veri + kullanıcı onayı.
