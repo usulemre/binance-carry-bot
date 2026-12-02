@@ -68,7 +68,7 @@ def analiz():
     print("\nİZLEME KOLLARI (×1,15; Ekim · Kasım · 16-30 Kas · Eki-Kas)")
     kol = {"taban P3T2": P}
     if all(os.path.exists(f"{OUT}/M357_EK_T6KS_2000_{h}.pkl") for h in (0, 1)): kol["T6KS ×1,15"] = seri(OUT, "T6KS")
-    for ad, q in (("S10", "%10"), ("S20", "%20")):
+    for ad, q in (("S05", "%10"), ("S10", "%20")):
         if all(os.path.exists(f"{OUT}/M357_EK_{ad}_2000_{h}.pkl") for h in (0, 1)): kol[f"802 vetosu {q}"] = seri(OUT, ad)
     for ad, s in kol.items():
         print(f"  {ad:20s} Eki {b(s['2026-10']):+6.2f} · Kas {b(s['2026-11']):+6.2f} · 16-30 Kas {b(s['2026-11-16':'2026-11-30']):+6.2f} · Eki-Kas {b(s['2026-10':'2026-11']):+6.2f}"
