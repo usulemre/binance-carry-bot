@@ -527,7 +527,19 @@ def sonraki_dilim(klasor: str, e: dict | None = None) -> dict | None:
         dolu = sum(1 for v in (d.get("dilimler") or {}).values() if v)
     except (OSError, ValueError, TypeError, AttributeError):
         return None
-    return {"son": int(son), "zaman": int(son + aralik), "saat": _yerel(son + aralik).strftime("%H:%M"),
+    # bot turları son tur BAŞLANGICINDAN ızgarayla açar (carry_bot madde 770, carry_tur_zaman.json). Dilim dosyası turun SONUNDA
+    # yazılır; tur yarıda kesilirse (ör. otomatik güvenlik güncellemesi botu yeniden başlatırsa) dosya eski kalır ve panel yanlışlıkla
+    # "gecikti" derdi. Başlangıç dosyası varsa botun kendi hesabı esas.
+    baz = son
+    if str(e.get("CARRY_TUR_IZGARA", "1")) not in ("0", "false", "False"):
+        ty = e.get("CARRY_TUR_ZAMAN") or "carry_tur_zaman.json"
+        ty = ty if os.path.isabs(ty) else os.path.join(klasor, ty)
+        try:
+            with open(ty, encoding="utf-8") as f:
+                baz = float(json.load(f)["bas"])
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    return {"son": int(son), "zaman": int(baz + aralik), "saat": _yerel(baz + aralik).strftime("%H:%M"),
             "dolu": min(dolu, n), "n": n, "aralik_sa": round(aralik / 3600.0, 2)}
 
 
