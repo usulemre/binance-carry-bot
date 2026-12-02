@@ -24,8 +24,8 @@ def main():
             d = pd.read_csv(p, parse_dates=["date"]); sq[s] = d.set_index("date").spot_qv
     PQ = pd.DataFrame(pq); SQ = pd.DataFrame(sq).reindex(index=PQ.index, columns=PQ.columns)
     pay = (SQ.rolling(7, min_periods=5).sum() / (SQ.rolling(7, min_periods=5).sum() + PQ.rolling(7, min_periods=5).sum()))
-    pay = pay.shift(1).reindex(gun); pay.index = C.index                       # t−1'e kadar
-    print(f"spot hacim: {len(sq)} sembol · vadeli: {len(pq)} · pay medyanı (evren, 2024) {pay.where(uy)['2024'].stack().median():.3f}")
+    pay = pay.shift(1).reindex(index=gun, columns=C.columns); pay.index = C.index                       # t−1'e kadar
+    print(f"spot hacim: {len(sq)} sembol · vadeli: {len(pq)} · pay medyanı (evren, 2024) {pay.where(uy).loc['2024'].stack().median():.3f}")
     fwd = C.shift(-5) / C - 1 - Fd.rolling(5).sum().shift(-5)                  # long'un net 5 g (fiyat + alınan funding)
     fwd = fwd.clip(-0.9, 3)
     aday = uy & pay.notna() & sk.notna()
