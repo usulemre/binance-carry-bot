@@ -9670,3 +9670,6 @@ B: 813 / 821 ile aynı desen (eşit risk −28) ve YENİ bilgi aleyhte: momentum
 Long bacak kıyası (×1,15 toplamsal puan): carry long Eki-24 Kas −36,4 · momentum long −11,2; 2025 +75 / +4 · 2026 +47 / +91.
 Okuma: bu dönemde zararın kaynağı long tarafı (−36 puan) ve bunu düzelten her kural (566 / 773 / 801 / 859 A) uzun dönemde kitabı bozuyor. Aynı veriyle ölçülebilen
 kural / harman / ML aileleri tükendi (814 notu teyit). Karar 2 Aralık (797) değerlendirmesinde: long NET 3. eksi ay (819) ölçütü dahil.
+**860 EK (kullanıcı panel takvimi, Kasım −11,01 % — bakiye hesabı −11,00 ile aynı):** gün gün demo vs backtest (×1,15, 7-11 Kas rampa ayarlı):
+günlük korelasyon 12-30 Kas 0,61, aynı işaret 12 / 19 gün (8 sa işlem ritmi vs gün kapanışı; tek günlük farklar ertesi gün kısmen dönüyor: 15-16 Kas +4,8, 17-21 Kas −7,4, 26 Kas +3,6 / 24-25 Kas −4,6).
+Toplamsal fark: 12-20 Kas −3,4 (AKE penceresi, 829) · **21-30 Kas −0,2 (838 düzeltmesinden sonra demo = backtest)**. 860 okuması teyit: çalışma hatası yok, tek kanal AKE.
