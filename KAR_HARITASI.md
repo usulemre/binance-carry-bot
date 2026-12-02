@@ -9720,3 +9720,15 @@ Tam dönemde iyi görünmesi yalnız Eki-Kas 2026'dan (T4: dd −33,0 → −19,
 861 A1 statüsü: "ileri izleme kolu" → **"izlenmez; yalnız risk ayarı olarak da üstün değil"**. Ders: bir dönemin kaybını önleyen her kural (566 / 773 / 801 / 822 / 859 / 861)
 o dönem dışarıda bırakılınca ya nötr ya zararlı. Aynı veriyle yeni kural arayışı bu noktada veri madenciliğine dönüşüyor (814 notu üçüncü kez teyit).
 Yeni bilgi kaynağı gerekir: (a) ileri veri (Aralık-Ocak), (b) likidasyon verisi (723 toplayıcı; yeterli geçmiş birikince), (c) borsa dışı veri (token kilit açılımları vb., shell erişimi yok).
+
+## Madde 863 ÖN KAYIT (2026-12-03, spot hacmi İNDİRİLMEDEN, sonuçlar görülmeden; kullanıcı: "başka yöntemler dene") — SPOT / VADELİ HACİM PAYI (long adaylarında)
+Yeni bilgi: spot işlem hacmi (projede hiç kullanılmadı; 386 spotun VARLIĞINI, 705 spot YAŞINI denedi, ikisi RED — bu eksen farklı: SÜREKLİ hacim payı).
+Mekanizma (yön SABİT): negatif funding'li coinde düşüş SPOT öncülüğündeyse (yüksek spot payı; ör. kilit açılımı / içeriden satış) gerçek arz baskısı → long kaybeder;
+VADELİ öncülüğündeyse (düşük spot payı; kaldıraçlı short) sıkışmaya açık → long kazanır. Hipotez: düşük spot payı > yüksek spot payı.
+Veri: data.binance.vision spot 1d aylık kline (data_spot_varlik.json, 475 spotlu sembol, ~21,7 bin dosya; 1000 önekli perp önek atılarak eşlenir, fiyat ölçeği
+hacmi etkilemez çünkü quote hacim kullanılır) + Eki / Kas 2026; vadeli quote hacim `data_taker_uzun` (4 sa → gün).
+Spot payı s = spot quote hacim 7 g / (spot 7 g + vadeli 7 g), t−1'e kadar (nedensel).
+**ÖN KAPI (motor KOŞULMADAN, panel teşhisi):** her gün, evrende (uy) ve spotu olan coinlerden funding sinyali (sk) en düşük %10 = long adayları; adayları o günün medyan
+spot payına göre ikiye böl; sonuç = t → t+5 fiyat getirisi + alınan funding (−Σ funding). Fark D = ort(düşük pay) − ort(yüksek pay), örtüşmeyen 5 g örnekler.
+Dönem: 2020-07 → **2026-09-30** (doğuran dönem HARİÇ); 2026-10/11 ayrı raporlanır. KAPI GEÇER: D > 0 VE t > 2 VE yıllık D (2021-2026) en az 4 / 6 yılda > 0.
+Ters yönde güçlü sonuç GEÇMEZ (yön sabit). Geçerse ayrı ön kayıtla motor kolu (yüksek spot payı yarısına long vetosu; doğuran dönem hariç + rastgele kontrol, 862 standardı).
