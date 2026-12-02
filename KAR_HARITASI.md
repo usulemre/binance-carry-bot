@@ -9732,3 +9732,13 @@ Spot payı s = spot quote hacim 7 g / (spot 7 g + vadeli 7 g), t−1'e kadar (ne
 spot payına göre ikiye böl; sonuç = t → t+5 fiyat getirisi + alınan funding (−Σ funding). Fark D = ort(düşük pay) − ort(yüksek pay), örtüşmeyen 5 g örnekler.
 Dönem: 2020-07 → **2026-09-30** (doğuran dönem HARİÇ); 2026-10/11 ayrı raporlanır. KAPI GEÇER: D > 0 VE t > 2 VE yıllık D (2021-2026) en az 4 / 6 yılda > 0.
 Ters yönde güçlü sonuç GEÇMEZ (yön sabit). Geçerse ayrı ön kayıtla motor kolu (yüksek spot payı yarısına long vetosu; doğuran dönem hariç + rastgele kontrol, 862 standardı).
+**SONUÇ 864 (`arastirma_m864_spot_veto.py`; m783 ENV, iki hiza × 2 kol rc 0, `/tmp/m864`; veto evreni ort. 36 spotlu coin / gün): İKİ KOL DA RED — strateji DEĞİŞMEDİ.**
+Doğuran dönem HARİÇ (2020-07 → 2026-09), ×1,15; T4 referansı (≤ 2026-09) dd −15,3 · en kötü gün −13,32 · p1 −24,8:
+| kol | yıllık | Sh | dd | Sh ≤2024 / 2025+ | eşit risk (doz) | 2021 / 2025 | Eki-Kas 2026 |
+|---|---|---|---|---|---|---|---|
+| taban P3T2 | 247,4 | 4,14 | −15,2 | 4,03 / 4,42 | 315,2 (1,15) | 637 / 342 | −14,3 |
+| V25 (yüksek spot payı yarısı long olamaz) | 218,7 | 3,87 | −20,1 | 3,74 / 4,18 | 169,5 (0,85) | 485 / 247 | −12,1 |
+| V10 (en yüksek %20) | 232,1 | 4,01 | −16,6 | 3,86 / 4,38 | 251,7 (1,05) | 510 / 326 | −14,3 |
+V25: eşit risk −145,7 · Sh −0,29 / −0,24 · dd −4,9 → RED. V10: −63,5 · −0,17 / −0,04 · −1,3 → RED.
+Okuma: 863'teki panel farkı (ortalama +1,2 %, medyan ≈ 0) birkaç büyük sıçramadan geliyordu; motorda veto, adayı bir sonraki (daha kötü) coinle değiştiriyor ve
+çeşitliliği daraltıyor → kitap kötüleşiyor. Spot ekseni üçüncü kez RED (386 varlık, 705 yaş, 864 hacim payı). Spot hacim verisi `data_spot_hacim` (gitignore) ileride kullanılabilir.
