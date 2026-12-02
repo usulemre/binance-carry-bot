@@ -9700,3 +9700,11 @@ eşik ±1-2 puan: dd −16,1 … −21,0 → bıçak sırtı değil. (c) Geçiş
 A1 rastgeleden iyi ama %5 anlamlılık sınırının içinde değil → kazancın önemli kısmı "daha az long tutmak"tan (risk azaltma), zamanlama becerisi istatistikte kanıtlanmadı.
 Eki-Kas'taki büyük iyileşme kuralı doğuran dönemin ta kendisi (seçim etkisi). Okuma: A1 = Sharpe aynı, düşüş daha sığ bir RİSK ayarı; getiri kaynağı değil.
 İleri izleme: 1 Ara itibarıyla L30 < 0 → A1 düşük dozda. Ocak değerlendirmesine (860 listesi) eklenir: A1 vs taban Aralık ayı, A1 sinyal geçişleri. Canlıya alma ancak ileri veri + kullanıcı onayı.
+
+## Madde 862 ÖN KAYIT (2026-12-03, sonuçlar görülmeden; kullanıcı: "devam et") — 861 A1'İN SINANMASI: doğuran dönem HARİÇ + başka kitaplarda TEKRAR
+861 A1 kuralı DONDURULMUŞ (w 30, eşik 0, k 0,5, 10 bp × |Δk| × 0,5); hiçbir parametre değişmez. İki zayıflık: rastgele kontrolde anlamsız, kuralı Eki-Kas 2026 doğurdu.
+Kitaplar: P3T2 (`/tmp/m783q`), T4 ve T6KS (yeni koşu, GUNLUK_KATKI, GK_BAS 2020-01-01, iki hiza, `/tmp/m862`; her kitap KENDİ long bacağıyla). Dönem: **2020-07 → 2026-09-30**
+(doğuran dönem HARİÇ); ek rapor tam dönem. Rastgele kontrol: 861 ile aynı (long yarım, aynı düşük-doz oranı, rastgele 30 g bloklar, 200 deneme, tohum 1).
+Bir kitapta "TEKRAR" = dönem içinde A1 dd (×1,15) tabandan sığ VE Sharpe tabandan en çok 0,1 düşük VE A1 dd rastgele kontrolün medyanından iyi.
+**Karar:** 3 kitabın en az 2'sinde TEKRAR → A1 "zamanlama sinyali" olarak ileri izlemede güçlenir (yine bot değişmez, Ocak değerlendirmesi + kullanıcı onayı);
+aksi → A1 "yalnız risk ayarı" diye etiketlenir, zamanlama iddiası düşer.
