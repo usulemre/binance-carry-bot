@@ -9673,3 +9673,15 @@ kural / harman / ML aileleri tükendi (814 notu teyit). Karar 2 Aralık (797) de
 **860 EK (kullanıcı panel takvimi, Kasım −11,01 % — bakiye hesabı −11,00 ile aynı):** gün gün demo vs backtest (×1,15, 7-11 Kas rampa ayarlı):
 günlük korelasyon 12-30 Kas 0,61, aynı işaret 12 / 19 gün (8 sa işlem ritmi vs gün kapanışı; tek günlük farklar ertesi gün kısmen dönüyor: 15-16 Kas +4,8, 17-21 Kas −7,4, 26 Kas +3,6 / 24-25 Kas −4,6).
 Toplamsal fark: 12-20 Kas −3,4 (AKE penceresi, 829) · **21-30 Kas −0,2 (838 düzeltmesinden sonra demo = backtest)**. 860 okuması teyit: çalışma hatası yok, tek kanal AKE.
+
+## Madde 861 ÖN KAYIT (2026-12-02, sonuçlar görülmeden; kullanıcı: "başka araştırmalar yap, yaklaşımlar dene") — LONG TARAFININ KENDİ GİDİŞATINA GÖRE DOZU
+Gerekçe: kayıp long tarafında ve art arda geldi (819: 26-10 −8,7, 26-11 −29,2). Soru: long tarafının kötü dönemleri KALICI mı?
+Örtüşme (dürüstlük): 801 ML bu bilgiyi ("kitabın kendi long katkısı son 10 / 30 g") başka 15 özellikle birlikte kullandı → RED; 822 strateji düzeyinde performans
+kovalamak → KESİN RED. Burada tek, şeffaf, bacak düzeyi kural. Önsel beklenti: büyük ihtimalle RED.
+Veri: `/tmp/m783q` (P3T2 iki hiza, GK 2020-07 → 2026-11-30), T4 eşit risk referansı `/tmp/m859` (859 ile aynı yöntem).
+**KAPI (önce, kollardan bağımsız):** aylık long NET (fiyat + funding, ×1,15 puan) gecikme-1 öz-ilinti > 0,10 VE günlük 30 g toplam long NET'in işaretinin 30 g sonraki
+30 g long NET'i ayırması (negatif sonrası ortalama < pozitif sonrası ortalama). İkisinden biri tutmazsa kollar KOŞULMAZ → RED.
+**Kollar:** L30 = son 30 g long NET toplamı (t−1'e kadar, nedensel). r = P − (1 − k)·L, k = 1 eğer L30 ≥ 0; değilse **A1: k 0,5 · A2: k 0**. Doz değişiminde
+10 bp × |Δk| × long brüt payı 0,5 maliyet (801 yöntemi). Yaklaşım: çıkarılan long'un TP / rezerv etkileşimi yok sayılır.
+**Ölçüt (859 ile aynı):** (1) 2020-07 → 2026-11 eşit risk ≥ taban − 8 VE Sharpe ≤ 2024 ve 2025+ tabandan en çok 0,1 düşük VE maks düşüş (×1,15) tabandan derin değil;
+(2) Eki-Kas 2026 kaybı tabandan en az 5 puan küçük. İkisi de → ileri izleme adayı (bot DEĞİŞMEZ, kullanıcı onayı); aksi RED.
