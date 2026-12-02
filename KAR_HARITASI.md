@@ -9699,7 +9699,7 @@ eşik ±1-2 puan: dd −16,1 … −21,0 → bıçak sırtı değil. (c) Geçiş
 (d) **RASTGELE KONTROL** (long yarım, aynı oran %35, rastgele 30 g bloklar, 200 deneme): dd ort −18,3 (en iyi %5 −14,7) · Sh ort 3,80 (en iyi %5 4,03).
 A1 rastgeleden iyi ama %5 anlamlılık sınırının içinde değil → kazancın önemli kısmı "daha az long tutmak"tan (risk azaltma), zamanlama becerisi istatistikte kanıtlanmadı.
 Eki-Kas'taki büyük iyileşme kuralı doğuran dönemin ta kendisi (seçim etkisi). Okuma: A1 = Sharpe aynı, düşüş daha sığ bir RİSK ayarı; getiri kaynağı değil.
-İleri izleme: 1 Ara itibarıyla L30 < 0 → A1 düşük dozda. Ocak değerlendirmesine (860 listesi) eklenir: A1 vs taban Aralık ayı, A1 sinyal geçişleri. Canlıya alma ancak ileri veri + kullanıcı onayı.
+İleri izleme (862 ile DÜŞTÜ): 1 Ara itibarıyla L30 < 0 → A1 düşük dozda. Ocak değerlendirmesine (860 listesi) eklenmişti: A1 vs taban Aralık ayı, A1 sinyal geçişleri. Canlıya alma ancak ileri veri + kullanıcı onayı.
 
 ## Madde 862 ÖN KAYIT (2026-12-03, sonuçlar görülmeden; kullanıcı: "devam et") — 861 A1'İN SINANMASI: doğuran dönem HARİÇ + başka kitaplarda TEKRAR
 861 A1 kuralı DONDURULMUŞ (w 30, eşik 0, k 0,5, 10 bp × |Δk| × 0,5); hiçbir parametre değişmez. İki zayıflık: rastgele kontrolde anlamsız, kuralı Eki-Kas 2026 doğurdu.
@@ -9708,3 +9708,15 @@ Kitaplar: P3T2 (`/tmp/m783q`), T4 ve T6KS (yeni koşu, GUNLUK_KATKI, GK_BAS 2020
 Bir kitapta "TEKRAR" = dönem içinde A1 dd (×1,15) tabandan sığ VE Sharpe tabandan en çok 0,1 düşük VE A1 dd rastgele kontrolün medyanından iyi.
 **Karar:** 3 kitabın en az 2'sinde TEKRAR → A1 "zamanlama sinyali" olarak ileri izlemede güçlenir (yine bot değişmez, Ocak değerlendirmesi + kullanıcı onayı);
 aksi → A1 "yalnız risk ayarı" diye etiketlenir, zamanlama iddiası düşer.
+**SONUÇ 862 (`arastirma_m862_a1_tekrar.py`; T4 / T6KS GK koşuları `/tmp/m862` iki hiza rc 0, hiza corr 1,000 üç kitapta): 0 / 3 TEKRAR → A1 ZAMANLAMA İDDİASI DÜŞTÜ.**
+Doğuran dönem HARİÇ (2020-07 → 2026-09), dondurulmuş A1 (×1,15):
+| kitap | taban Sh / dd | A1 Sh / dd | rastgele dd medyan (en iyi %5) | A1 yüzdelik | |
+|---|---|---|---|---|---|
+| P3T2 | 4,14 / −15,2 | 4,02 / **−16,0** | −15,2 (−14,3) | 34 | ✗ |
+| T4 | 3,84 / −17,5 | 3,77 / **−19,7** | −17,5 (−16,2) | 34 | ✗ |
+| T6KS | 4,24 / −18,8 | 4,06 / **−19,8** | −19,2 (−17,6) | 34 | ✗ |
+Ekim 2026 öncesi 6 yılda A1 üç kitapta da düşüşü DERİNLEŞTİRİYOR, Sharpe'ı düşürüyor ve rastgele long yarılamanın medyanından KÖTÜ (yüzdelik 34).
+Tam dönemde iyi görünmesi yalnız Eki-Kas 2026'dan (T4: dd −33,0 → −19,7, Eki-Kas −25,1 → −9,5; T6KS Eki-Kas −12,5 → +0,3) = kuralı doğuran dönem → SEÇİM ETKİSİ.
+861 A1 statüsü: "ileri izleme kolu" → **"izlenmez; yalnız risk ayarı olarak da üstün değil"**. Ders: bir dönemin kaybını önleyen her kural (566 / 773 / 801 / 822 / 859 / 861)
+o dönem dışarıda bırakılınca ya nötr ya zararlı. Aynı veriyle yeni kural arayışı bu noktada veri madenciliğine dönüşüyor (814 notu üçüncü kez teyit).
+Yeni bilgi kaynağı gerekir: (a) ileri veri (Aralık-Ocak), (b) likidasyon verisi (723 toplayıcı; yeterli geçmiş birikince), (c) borsa dışı veri (token kilit açılımları vb., shell erişimi yok).
