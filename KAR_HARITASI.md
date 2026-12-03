@@ -9766,3 +9766,10 @@ Sayım (getiri görülmeden): baskı ≥ %1 evrende 4.695 coin-gün (2022 383 ·
 (A) mekanizma, evren: baskı ≥ %1 coinlerin fazla getirisi = getiri − aynı gün takvimli ve baskısız evren coinlerinin ortalaması; ort < 0 VE t < −2 VE 2022-2026'nın en az 4 / 5 yılında < 0.
 (B) bot, long adayları (sk en düşük %10): baskı ≥ %1 adayların fazla getirisi (aynı gün diğer adaylara göre) ort < 0 (örnek az → yalnız işaret).
 İkisi de → ayrı ön kayıtla motor kolu (baskı ≥ %1 olan coin 7 g long adayı olamaz; ~%2,6 aday etkilenir → 864'teki çeşitlilik kaybı küçük). Aksi RED.
+**SONUÇ 866 (`arastirma_m866_kilit.py`; 358 emissions dosyası, 194 perp): KAPI GEÇMEDİ → RED. Strateji DEĞİŞMEDİ.**
+(A) evren, baskı ≥ %1, 2020-07 → 2026-09: n 660 · fazla getiri (7 g) **ort +0,55 % · medyan −2,04 %** · t 0,72 · yıllık 2021 −1,85 · 2022 +0,71 · 2023 +2,14 · 2024 −1,09 ·
+2025 +0,35 · 2026 +2,34 → 1 / 5 yıl < 0 ✗. Rapor: baskı ≥ %2 ort +0,87 / medyan −2,08 (t 0,86) · ≥ %5 ort −1,05 / medyan −2,94 (t −0,79). Eki-Kas 2026 n 19, ort +4,14 / medyan −2,58.
+(B) long adayları (sk en düşük %10), baskı ≥ %1: n 107 · ort −2,20 % · medyan −4,06 % · t −0,90 (işaret ✓, anlamsız); en sık APE 8, COMP 7, GMT / SEI / MOVE 6.
+Okuma: açılım TİPİK coini düşürüyor (medyan −2 %, tutarlı) ama ortalama sıfır — açılım öncesi / sırasında bazı coinler sert yükseliyor (pozitif çarpıklık; 863'ün tersi:
+orada ortalama artı, medyan sıfır). Kâr / zarar ortalamayı görür → filtre olarak kazandırmaz. Long adaylarında etki daha güçlü görünüyor (−2,2 / −4,1) ama 107 örnekle
+anlamsız ve (A) ön koşulu tutmadı. Bu takvim botun Kasım kaybettirenlerini (AKE, BLESS, MMT) zaten kapsamıyor. Veri `/tmp/llama` (yeniden indirilebilir: `indir`).
