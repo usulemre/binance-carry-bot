@@ -9742,3 +9742,16 @@ Doğuran dönem HARİÇ (2020-07 → 2026-09), ×1,15; T4 referansı (≤ 2026-0
 V25: eşit risk −145,7 · Sh −0,29 / −0,24 · dd −4,9 → RED. V10: −63,5 · −0,17 / −0,04 · −1,3 → RED.
 Okuma: 863'teki panel farkı (ortalama +1,2 %, medyan ≈ 0) birkaç büyük sıçramadan geliyordu; motorda veto, adayı bir sonraki (daha kötü) coinle değiştiriyor ve
 çeşitliliği daraltıyor → kitap kötüleşiyor. Spot ekseni üçüncü kez RED (386 varlık, 705 yaş, 864 hacim payı). Spot hacim verisi `data_spot_hacim` (gitignore) ileride kullanılabilir.
+
+## Madde 865 — BU DÜŞÜŞ OLAĞAN MI? (2026-12-03; `arastirma_m865_olagan_mi.py`; kural yok, karar desteği; strateji DEĞİŞMEDİ)
+P3T2 ×1,15, yalnız Ekim 2026 ÖNCESİ getiriler (2020-07-19 → 2026-09-30, 2.265 gün; günlük ort +0,408 %, std 1,88 %):
+(1) Tarihte: en derin düşüş −15,2 %; en kötü 61 g −12,2 % → Eki-Kas −14,3 ve zirveden −20,8 tarihte EŞİ YOK. 61 g getiri < 0 olan gün oranı 4,6 %.
+(2) Blok bootstrap (20 g blok, 10.000 × 1 yıl): yılın en derin düşüşü medyan −13,1 · %10 kötü −17,4 · %5 kötü −19,3 · %1 kötü −23,0 →
+**P(1 yılda ≤ −20,84) = %2,6 (~38 yılda bir) · P(1 yılda bir 61 g ≤ −14,27) = %5,5.** Okuma: "strateji değişmedi" varsayımı altında NADİR ama imkânsız değil (p ≈ 0,03-0,05).
+Uyarı: backtest bu tarihe ayarlandı (örneklem içi) → gerçek kuyruk daha kalın → olay %2,6'dan daha az şaşırtıcı.
+(3) Toparlanma (bootstrap, ilk yılda −20 %'ye değen 149 yol): eski zirveye dönüş **medyan 53 g · %75 76 g · %90 118 g**; 3 yılda dönmeyen 0.
+(4) Gerçek tarih: düşüş ≤ −12 % olan 38-39 günden sonra 30 / 60 / 90 g getiri medyan +5,4 / +9,7 / +14,8 %, hiç eksi yok (≈ 5 bölüm; örtüşen günler, abartılmamalı).
+(5) Şimdi: zirve 9 Eki · dip 26 Kas (−20,8) · 30 Kas zirveden −19,4 · dipten +1,8 %.
+**İLERİ KONTROL NOKTALARI (önceden yazıldı; backtest P3T2 ×1,15, 26 Kas dibinden):** "olağan" varsayımı altında
+· 25 Ocak 2027 (60 g): dipten getiri medyanı ~+10 %; dipten ≤ 0 ise olağan dışı işaret ·
+· 24 Mart 2027 (118 g, %90): 9 Eki zirvesine DÖNMEMİŞSE → "rejim değişti" için GÜÇLÜ kanıt (810 planı durum 2 ile birlikte değerlendirilir).
