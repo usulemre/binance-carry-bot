@@ -9755,3 +9755,14 @@ Uyarı: backtest bu tarihe ayarlandı (örneklem içi) → gerçek kuyruk daha k
 **İLERİ KONTROL NOKTALARI (önceden yazıldı; backtest P3T2 ×1,15, 26 Kas dibinden):** "olağan" varsayımı altında
 · 25 Ocak 2027 (60 g): dipten getiri medyanı ~+10 %; dipten ≤ 0 ise olağan dışı işaret ·
 · 24 Mart 2027 (118 g, %90): 9 Eki zirvesine DÖNMEMİŞSE → "rejim değişti" için GÜÇLÜ kanıt (810 planı durum 2 ile birlikte değerlendirilir).
+
+## Madde 866 ÖN KAYIT (2026-12-03, getiriler görülmeden; kullanıcı: "başka şeyler ara") — TOKEN KİLİT AÇILIMI TAKVİMİ (gerçek veri)
+Yeni veri: DefiLlama emissions VERİ DEPOSU (defillama-datasets.llama.fi/emissions/<protokol>, ücretsiz; 809'da API 402 olduğundan yalnız CoinGecko arz VEKİLİ kullanılmıştı).
+376 protokol, 358 indirildi; CoinGecko kimliği → sembol → Binance perp: **194 perp eşleşti** (190'ında olay). AKE / BLESS / MMT veride YOK. Kapsam: evren coin-günlerinin %40,5'i.
+Baskı(t) = (t, t+7] günlerindeki CLIFF açılımları (metadata.events, unlockType cliff) / t'deki açılmış arz (documentedData kategorilerinin toplamı). Lineer akış dahil değil.
+Takvimler önceden ilan edilir → ileriye bakma değil; risk: DefiLlama'nın sonradan düzeltmesi, sembol eşleme hatası (aynı ticker başka coin) — raporlanır.
+Sayım (getiri görülmeden): baskı ≥ %1 evrende 4.695 coin-gün (2022 383 · 2023 724 · 2024 1.259 · 2025 1.369 · 2026 735); long adaylarında (7 g örnek) 108 / 4.082.
+**KAPI (yön SABİT: açılım long'a ZARAR), dönem 2020-07 → 2026-09 (Eki-Kas 2026 ayrı rapor), örtüşmeyen 7 g örnekler, sonuç = t → t+7 net long getirisi (fiyat + alınan funding):**
+(A) mekanizma, evren: baskı ≥ %1 coinlerin fazla getirisi = getiri − aynı gün takvimli ve baskısız evren coinlerinin ortalaması; ort < 0 VE t < −2 VE 2022-2026'nın en az 4 / 5 yılında < 0.
+(B) bot, long adayları (sk en düşük %10): baskı ≥ %1 adayların fazla getirisi (aynı gün diğer adaylara göre) ort < 0 (örnek az → yalnız işaret).
+İkisi de → ayrı ön kayıtla motor kolu (baskı ≥ %1 olan coin 7 g long adayı olamaz; ~%2,6 aday etkilenir → 864'teki çeşitlilik kaybı küçük). Aksi RED.
