@@ -9670,6 +9670,29 @@ B: 813 / 821 ile aynı desen (eşit risk −28) ve YENİ bilgi aleyhte: momentum
 Long bacak kıyası (×1,15 toplamsal puan): carry long Eki-24 Kas −36,4 · momentum long −11,2; 2025 +75 / +4 · 2026 +47 / +91.
 Okuma: bu dönemde zararın kaynağı long tarafı (−36 puan) ve bunu düzelten her kural (566 / 773 / 801 / 859 A) uzun dönemde kitabı bozuyor. Aynı veriyle ölçülebilen
 kural / harman / ML aileleri tükendi (814 notu teyit). Karar 2 Aralık (797) değerlendirmesinde: long NET 3. eksi ay (819) ölçütü dahil.
+
+## Madde 860 — ARALIK BAŞI DEĞERLENDİRMESİ (797 ön kaydı uygulandı, 2026-12-02; zamanlanmış görev; `arastirma_m860_aralik.py`; karar vermez, strateji / canlı DEĞİŞMEDİ)
+[GERİ YÜKLENDİ 2026-12-03: ilk yazım `git pull && cat` zincirinde pull hatası yüzünden dosyaya girmemişti (commit 4c9d1f3 yalnız betiği içeriyor); metin aynı sayılarla.]
+Veri: arşiv + Ekim + 1-30 Kasım (VERI_EK=uzun, BAS_YIL=2020, TradFi 150 elendi), m783 koşusu `/tmp/m783q` iki hiza rc 0 (1 Ara fiyat / funding dosyaları henüz yayınlanmamıştı).
+Demo Kasım (panel, UTC gün, 7-30 Kas): 1 Ara başı bakiye 1.779,96 $ / 2.000 $ = **−11,00 %**. Backtest P3T2 ×1,15: Kasım 1-30 −9,76 · 7-30 tam kitap −9,90 ·
+**7-30 rampa ayarlı −8,73** (0,1 / 0,3 / 0,5 / 0,7 / 0,9 / 1) · Ekim −4,99 · Eki-Kas −14,27.
+**(1) TUTARLILIK: fark −2,27 puan demo aleyhine (> 2 → otopsi).** Coin coin: AKE fazla kaybı (829: kapatılamayan stop, −2022; 838'de düzeltildi) ≈ −4,4 · BTW backtest'te
+−1,92, demoda yok ≈ +1,9 · kalan ≈ +0,2. Kanal tek ve bilinen; AKE hariç demo backtestle tutarlı → çalışma hatası YOK.
+**(2) 16-30 Kas backtest −3,62 → KÖTÜ KUYRUK** (< −2,4, %10'luk altı): art arda iki eksi ay (Eki −5,0, Kas −9,8) — 6+ yılda 2. kez.
+**(3) Zirve 9 Eki, dip 26 Kas (−20,84), şimdi zirveden −19,42; zirveden sonra artı ay YOK → gerçek para ERTELENİR, demo Aralık boyunca sürer.**
+819 izlemesi (long NET / short NET, puan): 26-07 −10,9 / +13,0 · 08 +10,2 / +1,4 · 09 +9,3 / −0,2 · 10 −8,7 / +5,0 · **11 −29,2 / +20,6** (long'un en kötü ayı, short güçlü).
+Ara 2026 long NET de eksi olursa 3. eksi ay → 810 karar planında "durum 2" için güçlü işaret.
+İZLEME KOLLARI (×1,15; Eki · Kas · 16-30 Kas · Eki-Kas; 2026 korelasyon P3T2 ile):
+| kol | Eki | Kas | 16-30 Kas | Eki-Kas | korelasyon |
+|---|---|---|---|---|---|
+| taban P3T2 | −4,99 | −9,76 | −3,62 | −14,27 | — |
+| T6KS ×1,15 (814) | −4,08 | −8,82 | −4,05 | −12,54 | 0,982 |
+| 802 vetosu %10 (S05) | −4,71 | **−3,24** | **−1,02** | **−7,80** | 0,992 |
+| 802 vetosu %20 (S10) | −4,60 | −6,24 | −3,11 | −10,55 | 0,981 |
+802 kapısı bu veriyle de geçti (long adayı AUC 2022-26: 0,657 / 0,690 / 0,693 / 0,726 / 0,675).
+Okuma: 802 %10 vetosu 16 Kas ön kaydından SONRA (gerçek ileri veri, 15 gün) tabandan +2,6 puan iyi; Eki-Kas farkı +6,5. Ama 6 yıllık ölçütte RED (eşit risk −31) → aday DEĞİL,
+izleme kolu olarak sürer. T6KS: farkı küçük (+1,7 Eki-Kas), 16-30 Kas tabandan kötü. Sonraki kontrol: Ocak başı (Aralık kapanınca) aynı tablo + long NET Aralık + 802 %10 ileri verisi.
+
 **860 EK (kullanıcı panel takvimi, Kasım −11,01 % — bakiye hesabı −11,00 ile aynı):** gün gün demo vs backtest (×1,15, 7-11 Kas rampa ayarlı):
 günlük korelasyon 12-30 Kas 0,61, aynı işaret 12 / 19 gün (8 sa işlem ritmi vs gün kapanışı; tek günlük farklar ertesi gün kısmen dönüyor: 15-16 Kas +4,8, 17-21 Kas −7,4, 26 Kas +3,6 / 24-25 Kas −4,6).
 Toplamsal fark: 12-20 Kas −3,4 (AKE penceresi, 829) · **21-30 Kas −0,2 (838 düzeltmesinden sonra demo = backtest)**. 860 okuması teyit: çalışma hatası yok, tek kanal AKE.
@@ -9732,6 +9755,20 @@ Spot payı s = spot quote hacim 7 g / (spot 7 g + vadeli 7 g), t−1'e kadar (ne
 spot payına göre ikiye böl; sonuç = t → t+5 fiyat getirisi + alınan funding (−Σ funding). Fark D = ort(düşük pay) − ort(yüksek pay), örtüşmeyen 5 g örnekler.
 Dönem: 2020-07 → **2026-09-30** (doğuran dönem HARİÇ); 2026-10/11 ayrı raporlanır. KAPI GEÇER: D > 0 VE t > 2 VE yıllık D (2021-2026) en az 4 / 6 yılda > 0.
 Ters yönde güçlü sonuç GEÇMEZ (yön sabit). Geçerse ayrı ön kayıtla motor kolu (yüksek spot payı yarısına long vetosu; doğuran dönem hariç + rastgele kontrol, 862 standardı).
+**SONUÇ 863 ÖN KAPI (`arastirma_m863_spot_payi.py`; 475 spotlu sembol `data_spot_hacim`): GEÇTİ — ama ZAYIF.** [GERİ YÜKLENDİ 2026-12-03: commit 663c912'de pull hatası yüzünden dosyaya girmemişti.]
+2020-07 → 2026-09, 423 örtüşmeyen 5 g örnek, aday / gün 11,2, aday spot payı medyanı 0,160 (evren 2024 medyanı 0,208): düşük pay +1,20 % · yüksek pay +0,03 % ·
+**D +1,17 % (5 g), t 2,14** · yıllık D 2021 +0,02 · 2022 +1,80 · 2023 +0,75 · 2024 −0,24 · 2025 +0,37 · 2026 (≤ Eyl) +5,21 → 5 / 6 yıl > 0. **2026-10/11 TERS: D −2,89 %** (7 örnek).
+Doğrulama (kural değişmez): başlangıç kayması 0-4 → t 2,14 / 2,21 / 2,07 / 1,19 / 1,80 (5'in 2'sinde < 2) · **MEDYAN D ≈ 0** (+0,02 … +0,29, t < 0,7) → etki birkaç büyük
+sıçramadan · alt / üst üçte bir D +1,55, t 2,37 · pay ile yaş korelasyonu −0,14, hacim değişimi −0,11.
+
+## Madde 864 ÖN KAYIT (2026-12-03, 863 kapısı geçtiği için; motor sonuçları görülmeden) — SPOT PAYI LONG VETOSU (motor)
+[GERİ YÜKLENDİ 2026-12-03 — DÜRÜSTLÜK NOTU: bu metin motor koşulmadan ÖNCE yazıldı ve commit 663c912'nin mesajında "864 ön kayıt" diye anıldı, ama `git pull && cat`
+zincirindeki pull hatası yüzünden dosyaya GİRMEDİ; sonuç (aşağıda SONUÇ 864) bu metnin dosyada olmadığı hâlde koşuldu. Kollar ve ölçüt betikte (`arastirma_m864_spot_veto.py`,
+commit 3126311, sonuçtan önce) birebir aynı. Sonuç RED olduğu için seçim etkisi kararı değiştirmez.]
+Veto dosyası: V = 0,5 × kesitsel sıra(1 − spot payı), spotu olan evren coinleri arasında; spot payı t−1'e kadar 7 g (863 tanımı); spotsuz coin vetolanmaz. Motor 802 / 383 mekanizması
+(MOM_Q: V ≤ Q olan coin long adayı olamaz; V ≤ 0,5 olduğundan short tarafı etkilenmez). Kollar: **V25: Q 0,25** · **V10: Q 0,10**. Taban P3T2 (`/tmp/m783q`), ayar m783 ENV,
+iki hiza, `/tmp/m864`. Eşit risk referansı T4 `/tmp/m861`.
+**Ölçüt (704 §4, doğuran dönem HARİÇ 2020-07 → 2026-09):** eşit risk ≥ taban + 8 VE Sharpe ≤ 2024 ve 2025+ tabandan düşük değil VE maks düşüş (×1,15) tabandan en çok 1 puan derin.
 **SONUÇ 864 (`arastirma_m864_spot_veto.py`; m783 ENV, iki hiza × 2 kol rc 0, `/tmp/m864`; veto evreni ort. 36 spotlu coin / gün): İKİ KOL DA RED — strateji DEĞİŞMEDİ.**
 Doğuran dönem HARİÇ (2020-07 → 2026-09), ×1,15; T4 referansı (≤ 2026-09) dd −15,3 · en kötü gün −13,32 · p1 −24,8:
 | kol | yıllık | Sh | dd | Sh ≤2024 / 2025+ | eşit risk (doz) | 2021 / 2025 | Eki-Kas 2026 |
@@ -9773,3 +9810,8 @@ Sayım (getiri görülmeden): baskı ≥ %1 evrende 4.695 coin-gün (2022 383 ·
 Okuma: açılım TİPİK coini düşürüyor (medyan −2 %, tutarlı) ama ortalama sıfır — açılım öncesi / sırasında bazı coinler sert yükseliyor (pozitif çarpıklık; 863'ün tersi:
 orada ortalama artı, medyan sıfır). Kâr / zarar ortalamayı görür → filtre olarak kazandırmaz. Long adaylarında etki daha güçlü görünüyor (−2,2 / −4,1) ama 107 örnekle
 anlamsız ve (A) ön koşulu tutmadı. Bu takvim botun Kasım kaybettirenlerini (AKE, BLESS, MMT) zaten kapsamıyor. Veri `/tmp/llama` (yeniden indirilebilir: `indir`).
+
+**NOT (2026-12-03, kayıt bütünlüğü):** (a) 860, 863 sonucu ve 864 ön kaydı `git pull --rebase && cat >> KAR` zincirinde pull "unstaged changes" hatası verdiği için dosyaya
+girmemişti; commit'ler atıldığı için yazılmış göründü. Üçü yukarıda geri yüklendi (864 için dürüstlük notu). Bundan sonra KAR'a yazım pull'dan BAĞIMSIZ yapılır ve
+commit öncesi `grep` ile doğrulanır. (b) NUMARA ÇAKIŞMASI: Al-Sat / panel oturumu 860-930 aralığını commit mesajlarında kendi işleri için kullanıyor (ör. "Madde 860: Al-Sat
+bakiye özeti", "Madde 864 / 866: piyasa tasarımı"); bunlar KAR'da yok. KAR_HARITASI'ndaki 859-866 strateji araştırmasıdır; Al-Sat commit'leriyle karıştırılmamalı.
