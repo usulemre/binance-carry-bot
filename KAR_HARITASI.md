@@ -9815,3 +9815,9 @@ anlamsız ve (A) ön koşulu tutmadı. Bu takvim botun Kasım kaybettirenlerini 
 girmemişti; commit'ler atıldığı için yazılmış göründü. Üçü yukarıda geri yüklendi (864 için dürüstlük notu). Bundan sonra KAR'a yazım pull'dan BAĞIMSIZ yapılır ve
 commit öncesi `grep` ile doğrulanır. (b) NUMARA ÇAKIŞMASI: Al-Sat / panel oturumu 860-930 aralığını commit mesajlarında kendi işleri için kullanıyor (ör. "Madde 860: Al-Sat
 bakiye özeti", "Madde 864 / 866: piyasa tasarımı"); bunlar KAR'da yok. KAR_HARITASI'ndaki 859-866 strateji araştırmasıdır; Al-Sat commit'leriyle karıştırılmamalı.
+**TEST DURUMU (2026-12-03, HEAD üzerinde tam koşu, 68 dosya):** 60 geçti — carry botu, elle / al-sat izleyici, işlem kapısı, kapanış (−2022), entegrasyon (≈ 50 dk, 0 hata),
+preflight, parite, delist, bildirim / web push dahil. Başarısız 8: (a) eski trend botunun 6 testi (test_accounting, test_compound_mode, test_core_modules, test_doc_accuracy,
+test_parameter_effect, test_flags_effective) bu ortamda olmayan `historical_data/` 4 sa CSV'lerine bağlı — kod hatası değil, carry ile ilgisiz; (b) test_panel_islem ve
+test_panel_piyasa: Piyasa sekmesi yeniden tasarlandı (varsayılan dönem "Bugün (03:00'dan beri)", sekmeler Yükselenler / Düşenler / En çok işlem / Funding / İzlediklerim,
+düğmeler 1h / 1a) → testler eski yapıyı (`.pyb` bölümleri, "1 hafta", 24 s varsayılanı) arıyor; panel doğru çalışıyor, TESTLER ESKİ. Al-Sat oturumu ekranı aktif değiştirdiği için
+bu oturumda yeniden yazılmadı → Al-Sat oturumu güncellemeli. (Ortam notu: panel testleri `waitress` paketi ister.)
