@@ -9857,3 +9857,14 @@ olumsuzsa → strateji gerçek parada DURDURULUR, demo gözlem olarak sürebilir
 Bacak korelasyonu −0,62 → kitabın Sharpe'ı (3,9) iki bacağın birbirini dengelemesinden; tek bacak Sharpe ≈ 1,8-1,9, düşüş −30 / −42. Yalnız short: alt ayısında güçlü
 (2022, 2025-26), alt boğasında zayıf (2020 +11, 2023 −2); en kötü günleri ani alt sıçramaları (2023-07-13 −7,0, 2024-08-08 −6,1, 2025-04-09 −5,9). Bu ölçüm mevcut
 rejimden ilham aldığı için (short şimdi çalışıyor) backtest kanıtı SAYILMAZ; ayrı strateji olarak yalnız önceden yazılmış ileri veriyle (ayrı demo hesap) değerlendirilebilir.
+
+## Madde 870 ÖN KAYIT — İLERİ KÂĞIT İZLEME: yalnız SHORT ve BTC/ETH TREND (2026-12-08 ~00:35 UTC, ileri veri YOKKEN; kullanıcı: "başka şeyler dene")
+Neden ileri: iki aday da mevcut rejimden / önceki ölçümlerden seçildi → geçmiş backtest'leri kanıt sayılmaz (859-869 dersi). Tek temiz kanıt kayıttan SONRAKİ veri. Hesap açmadan,
+her backtest güncellemesinde `arastirma_m870_ileri_izleme.py` ile hesaplanır. Bot DEĞİŞMEZ.
+İzler (günlük, %): (R) carry P3T2 ×1,15 (referans) · (S) yalnız SHORT bacak ×1,15 (869; fiyat + funding, komisyon / rezerv dağıtılmamış) × **0,988** ·
+(T) BTC/ETH TREND, 686 tanımı birebir (işaret(60 g getiri), 30 g oynaklıkla yıllık %20, eşit ağırlık, 5 bp × |Δpoz|, t−1 kapanışı; funding YOK) × **1,800**.
+Katsayılar = 2020-07-19 → 2026-09-30 günlük oynaklığı carry ile eşitleyen SABİT değerler (değişmez). Parite: T geçmiş Sharpe 0,99 = 686 ✓.
+Geçmiş bağlam (kanıt değil): korelasyon carry-S 0,23 · carry-T −0,06 · S-T −0,10; Sh R 4,14 · S 1,70 · T 0,99.
+**İleri pencere: 2026-12-08 UTC gününden itibaren.** Kontroller: 2027-01-25 (ara rapor, karar yok) ve **2027-03-24 (karar)**, 865 kontrol noktalarıyla aynı.
+**Karar ölçütü (2027-03-24, ileri pencere):** bir iz "AYRI DEMO ADAYI" olur ancak ileri toplam getirisi > 0 VE > R'nin ileri getirisi VE ileri maks düşüşü R'ninkinden derin değilse.
+Aksi → düşer. Güç notu: ~3,5 ay kısa; bu bir ELEK, kanıt değil — aday olan ayrı demo hesapta (kullanıcı açar) en az 3 ay daha izlenir, gerçek para ancak sonra.
