@@ -9821,3 +9821,14 @@ test_parameter_effect, test_flags_effective) bu ortamda olmayan `historical_data
 test_panel_piyasa: Piyasa sekmesi yeniden tasarlandı (varsayılan dönem "Bugün (03:00'dan beri)", sekmeler Yükselenler / Düşenler / En çok işlem / Funding / İzlediklerim,
 düğmeler 1h / 1a) → testler eski yapıyı (`.pyb` bölümleri, "1 hafta", 24 s varsayılanı) arıyor; panel doğru çalışıyor, TESTLER ESKİ. Al-Sat oturumu ekranı aktif değiştirdiği için
 bu oturumda yeniden yazılmadı → Al-Sat oturumu güncellemeli. (Ortam notu: panel testleri `waitress` paketi ister.)
+
+## Madde 867 — ARALIK İLK HAFTA: demo vs backtest + YENİ DÜŞÜŞ REKORU (2026-12-08; veri 6 Ara sonuna kadar, `/tmp/m783r` iki hiza rc 0; strateji DEĞİŞMEDİ)
+Gün gün (×1,15, %; demo = panel takvimi): 1 Ara bt −1,08 / demo +1,84 · 2 Ara −0,63 / −0,6 · 3 Ara +1,93 / +1,2 · **4 Ara −7,06 / −3,95** · 5 Ara +4,40 / +0,4 · 6 Ara +0,25 / −0,4.
+**1-6 Ara: backtest −2,54 · demo ≈ −1,60.** 4 Ara backtest farkının 2,71 puanı BTW short'undan (backtest'te var, demoda yok; 860 ile aynı kanal); BTW hariç ≈ −4,35 ≈ demo −3,95.
+4-5 Ara iki gün: bt −2,97 · demo −3,57. **7 Kas → 6 Ara: backtest −12,37 · demo ≈ −12,5** (panel −11,72 içinde 7 Ara canlı +0,9 var) → demo = backtest.
+Kasım (30 Kas tam gün): −9,94. 4 Ara backtest'in 2020'den beri 3. en kötü günü (−7,06; 2024-10-15 −8,52, 2021-11-10 −7,45): long −8,76 (WLFI −2,45, VANA −1,15, EVAA −0,77,
+APE −0,59, MEME −0,50), short +1,56 (BTW −2,71 hariç güçlü). Aralık 1-6 long NET −7,1 / short NET +5,1 → long 3. eksi aya gidiyor (819 / 810 durum 2 izlemesi).
+**YENİ DÜŞÜŞ REKORU: zirve 9 Eki → 4 Ara −25,12 % (önceki dip 26 Kas −20,84); 6 Ara zirveden −21,63, dipten +4,7.** 865 bootstrap'ında 1 yıllık en derin düşüşün %1 kötü yüzdeliği
+−23,0 idi → bu düşüş "strateji değişmedi" varsayımı altında %1'den NADİR (p < 0,01). Okuma: rejim değişikliği kanıtı GÜÇLENDİ; 865'teki uyarı (örneklem içi ayar → kuyruk
+daha kalın) geçerli. 865 kontrol noktaları dipten yeniden sayılmaz, önceden yazıldığı gibi kalır: 25 Oca 2027 (26 Kas dibinden 60 g) ve 24 Mar 2027 (9 Eki zirvesine dönüş).
+Ocak başı değerlendirmesi (860 listesi) bu rekoru ve Aralık long NET'ini kapsar.
