@@ -9846,3 +9846,14 @@ olağan. 865'teki "p < 0,01" kendi backtest'ine göre; faktör sınıfına göre
 düşüş freni zaten denendi (685, 6312, CARRY_VOL_HEDEF kapalı) → backtest'te RED, ama gerçek parada AMAÇ hayatta kalmak: gerçek para boyutu −%35 düşüşe göre seçilmeli.
 (3) Aynı veride yeni kural aranmaz (859-866 hepsi RED). Ocak başı değerlendirmesinde 810 Durum 2 uygulanır: Aralık long NET de eksi ve 865 / 867 kontrol noktaları
 olumsuzsa → strateji gerçek parada DURDURULUR, demo gözlem olarak sürebilir; alternatif olarak masada: yalnız izlemek.
+
+## Madde 869 — ÖLÇÜM: bacaklar AYRI kitap olarak (2026-12-08; kullanıcı: "başka neler denenebilir"; ön kayıtsız, karar vermez)
+`/tmp/m783r` GK (iki hiza), 2020-07 → 2026-12-06, ×1,15; bacak = o tarafın günlük fiyat + funding katkısı (her bacak ≈ 0,5 brüt; komisyon / rezerv dağıtılmadı):
+| | Sh (≤2024 / 2025+) | dd | 2020 · 21 · 22 · 23 · 24 · 25 · 26 | Eki → 6 Ara 2026 |
+|---|---|---|---|---|
+| tam kitap P3T2 | 3,91 (4,03 / 3,75) | −25,1 | 112 · 637 · 75 · 402 · 144 · 342 · 287 | −16,6 |
+| yalnız SHORT bacak | 1,80 (1,28 / 3,05) | −30,0 | 11 · 66 · 131 · −2 · 44 · 129 · 204 | **+34,9** |
+| yalnız LONG bacak | 1,89 (2,14 / 1,31) | −41,5 | 86 · 316 · −30 · 412 · 67 · 91 · 34 | −37,6 |
+Bacak korelasyonu −0,62 → kitabın Sharpe'ı (3,9) iki bacağın birbirini dengelemesinden; tek bacak Sharpe ≈ 1,8-1,9, düşüş −30 / −42. Yalnız short: alt ayısında güçlü
+(2022, 2025-26), alt boğasında zayıf (2020 +11, 2023 −2); en kötü günleri ani alt sıçramaları (2023-07-13 −7,0, 2024-08-08 −6,1, 2025-04-09 −5,9). Bu ölçüm mevcut
+rejimden ilham aldığı için (short şimdi çalışıyor) backtest kanıtı SAYILMAZ; ayrı strateji olarak yalnız önceden yazılmış ileri veriyle (ayrı demo hesap) değerlendirilebilir.
