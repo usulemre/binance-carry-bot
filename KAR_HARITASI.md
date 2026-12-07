@@ -9832,3 +9832,17 @@ APE −0,59, MEME −0,50), short +1,56 (BTW −2,71 hariç güçlü). Aralık 1
 −23,0 idi → bu düşüş "strateji değişmedi" varsayımı altında %1'den NADİR (p < 0,01). Okuma: rejim değişikliği kanıtı GÜÇLENDİ; 865'teki uyarı (örneklem içi ayar → kuyruk
 daha kalın) geçerli. 865 kontrol noktaları dipten yeniden sayılmaz, önceden yazıldığı gibi kalır: 25 Oca 2027 (26 Kas dibinden 60 g) ve 24 Mar 2027 (9 Eki zirvesine dönüş).
 Ocak başı değerlendirmesi (860 listesi) bu rekoru ve Aralık long NET'ini kapsar.
+
+## Madde 868 — DIŞ ARAŞTIRMA: rejim + akademik beklenti (2026-12-08; kullanıcı: "araştırma yap, neler yapabiliriz iyileştirmek için"; karar vermez, strateji DEĞİŞMEDİ)
+PİYASA (edgeX haberi, 30 Kas 2026): altcoin piyasa değeri 6 Eki'den beri −%27,8 (−329 milyar $); ilk 50 altcoinin HİÇBİRİ Q4'te artıda değil; medyan altcoin 2 ayda ≈ −%40;
+BTC ≈ −%27, ETH ≈ −%37; altcoinlerin %37,6'sı tüm zamanların dibine yakın. Gerekçeler: düşük dolaşımlı yeni listelemeler + süren kilit açılımları (seyrelme), sermayenin az
+sayıda coine yoğunlaşması, perakendenin etkisini kaybetmesi; sermaye ETF / RWA / Hyperliquid / tahmin piyasalarına kaydı (FXStreet, Eyl 2026).
+Bağ: botun long adayları = kalabalığın short'ladığı alt coinler → yapısal alt ayısında kalabalık HAKLI (798 / 815 / 817 ile tutarlı); short tarafı çalışıyor (819, 867).
+AKADEMİK (bryanvine "Alpha Research Paper 2", 30 Binance perp, 2023-2026): kesitsel funding faktörü (düşük funding long / yüksek funding short) mütevazı ama örnek dışı artı;
+maks düşüş −%35; yıllık net Sharpe 2023 −0,57 · 2024 0,45 · 2025 1,17; aşırı uydurma olasılığı (PBO) 0,81 → örnek dışı Sharpe beklentisi ≈ 0,4; öneri: KÜÇÜK boyut + oynaklık
+hedefi. Delta-nötr spot-vadeli funding 2026'da eksiye döndü (816 ile aynı).
+OKUMA: (1) Backtest Sharpe ≈ 4, 860+ madde boyunca aynı veride seçildi → çoklu test şişmesi; gerçekçi örnek dışı beklenti çok daha düşük, −%25-35 düşüş bu faktör sınıfı için
+olağan. 865'teki "p < 0,01" kendi backtest'ine göre; faktör sınıfına göre olağan → "strateji bozuldu" değil, "backtest iyimserdi" de olabilir. (2) Önerilen oynaklık hedefi /
+düşüş freni zaten denendi (685, 6312, CARRY_VOL_HEDEF kapalı) → backtest'te RED, ama gerçek parada AMAÇ hayatta kalmak: gerçek para boyutu −%35 düşüşe göre seçilmeli.
+(3) Aynı veride yeni kural aranmaz (859-866 hepsi RED). Ocak başı değerlendirmesinde 810 Durum 2 uygulanır: Aralık long NET de eksi ve 865 / 867 kontrol noktaları
+olumsuzsa → strateji gerçek parada DURDURULUR, demo gözlem olarak sürebilir; alternatif olarak masada: yalnız izlemek.
