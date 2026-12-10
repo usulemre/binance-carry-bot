@@ -9905,3 +9905,7 @@ Hiza: ODE 00 / 08 / 16 etiketli mumda (ödeme anı); fiyat C[t] = t'de açılan 
 Her ödeme anında evren (uy) içinde sinyalin en yüksek %10'u (Ü) ve en düşük %10'u (A). Fark D_önce = ort(Ü önce) − ort(A önce) (hipotez < 0), D_sonra (hipotez > 0).
 Dönem 2020-07 → 2026-09 (Eki-Ara 2026 ayrı). **KAPI (ekonomik):** |ort D| ≥ 30 bp (4 sa uzun-kısa gidiş-dönüş maliyeti ≈ 30 bp) VE hipotez yönünde VE t > 3 VE 2021-2026'nın
 en az 5 / 6 yılında aynı işaret. Önce ve sonra ayrı değerlendirilir; geçen pencere ayrı ön kayıtla strateji olarak test edilir. Aksi RED.
+**SONUÇ 873 (`arastirma_m873_funding_saati.py`; 2020-07 → 2026-09, 4.546 ödeme anı): RED — etki maliyetin çok altında.**
+D_önce (ödemeye giden 4 sa, üst %10 − alt %10 funding): ort +2,6 bp · medyan +3,3 · t 0,65 · yıllar 2021 −18,8 · 2022 −0,3 · 2023 −6,5 · 2024 +3,7 · 2025 +8,3 · 2026 +68,7 (yön tutarsız);
+D_sonra: ort +7,0 bp · t 1,85 · 4 / 6 yıl. Eki-Ara 2026: önce +19,8 / sonra −27,4 bp. Saat: 00 −8,0 · 08 −6,0 · 16 +21,7 bp. 30 bp maliyet eşiğinin 4-10 katı altında;
+yön yıldan yıla değişiyor → işlenebilir funding saati etkisi YOK (4 sa çözünürlükte). Ayar DEĞİŞMEDİ.
