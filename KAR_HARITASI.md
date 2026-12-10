@@ -9868,3 +9868,10 @@ Geçmiş bağlam (kanıt değil): korelasyon carry-S 0,23 · carry-T −0,06 · 
 **İleri pencere: 2026-12-08 UTC gününden itibaren.** Kontroller: 2027-01-25 (ara rapor, karar yok) ve **2027-03-24 (karar)**, 865 kontrol noktalarıyla aynı.
 **Karar ölçütü (2027-03-24, ileri pencere):** bir iz "AYRI DEMO ADAYI" olur ancak ileri toplam getirisi > 0 VE > R'nin ileri getirisi VE ileri maks düşüşü R'ninkinden derin değilse.
 Aksi → düşer. Güç notu: ~3,5 ay kısa; bu bir ELEK, kanıt değil — aday olan ayrı demo hesapta (kullanıcı açar) en az 3 ay daha izlenir, gerçek para ancak sonra.
+
+## Madde 871 — ARALIK 1-9: demo vs backtest + 870 ileri izleme ilk rapor (2026-12-10; `/tmp/m783s` iki hiza rc 0, veri 9 Ara sonuna kadar; strateji DEĞİŞMEDİ)
+Backtest ×1,15 (yeni günler): 6 Ara −0,04 (önceki +0,25; tam gün) · 7 Ara +0,47 · 8 Ara −0,31 · 9 Ara −2,36. Demo (panel takvimi): 7 Ara +0,5 · 8 Ara −1,3 · 9 Ara −3,2 · 10 Ara (canlı) +3,2.
+**1-9 Ara: backtest −4,96 · demo ≈ −5,6** · **7 Kas → 9 Ara: backtest −14,54 · demo ≈ −16,2** (panel −13,60 içinde 10 Ara canlı +3,17 çıkarıldı). Fark ≈ −1,7: 7-9 Ara
+BTW backtest'te +1,57 (demoda yok; 860 / 867 ile aynı kanal) → BTW hariç fark ≈ −0,1 → demo = backtest. Aralık long NET −9,0 / short NET +4,6 (819: 3. eksi aya gidiyor).
+Düşüş: en derin −25,12 (4 Ara), 9 Ara zirveden −23,57.
+870 İLERİ (8-9 Ara, 2 gün; karar yok): carry −2,66 · yalnız SHORT −1,51 · TREND −2,66.
