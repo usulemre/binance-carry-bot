@@ -9897,3 +9897,11 @@ Yıllık (A): 2021 +0,33 · 2022 −0,34 · 2023 +1,65 · 2024 −1,34 · 2025 �
 (her biri −%25) ve TP kazançları (+%10) bunu karşılamıyor → beklenti yine eksi. Kazanma oranı %68'e çıkarken ortalama değişmiyor: 203'teki "kazanma oranı ≠ beklenti" dersi.
 Okuma (kullanıcının elle Al-Sat'ı için): yöntem Eki-Ara 2026'da (alt ayısı) ortalama artı (E0 +0,94, B +1,09), 2024-2026 ≤ Eyl ve 6 yılın çoğunda eksi → kenar DÖNEMSEL.
 Stopsuz, eklemeli hâli (E0) tek işlemde −%450'ye kadar gidebilir (kaldıraçsız fiyat). Boyut sınırı ve "yanıldım" seviyesi şart; sistematik bot stratejisi olarak RED.
+
+## Madde 873 ÖN KAYIT (2026-12-11, sonuçlar görülmeden; kullanıcı: "bul, yöntem farklı yollar dene") — FUNDING SAATİ ETKİSİ (projede hiç ölçülmedi)
+Hipotez: yüksek pozitif funding'li coinde long'lar ödemeden kaçmak için ödeme ÖNCESİ kapatır → ödeme öncesi 4 sa fiyat düşer, sonrası toparlanır; negatif funding'de tersi.
+Hiza: ODE 00 / 08 / 16 etiketli mumda (ödeme anı); fiyat C[t] = t'de açılan 4 sa mumun kapanışı → ödeme anı T fiyatı = C[T−4 sa].
+ÖNCE = C[T−8]→C[T−4] (ödemeye giden 4 sa), SONRA = C[T−4]→C[T] (ödemeden sonraki 4 sa). Sinyal (nedensel): BİR ÖNCEKİ ödemenin oranı (T−8 sa etiketli ODE; 8 sa'lik coinlerde).
+Her ödeme anında evren (uy) içinde sinyalin en yüksek %10'u (Ü) ve en düşük %10'u (A). Fark D_önce = ort(Ü önce) − ort(A önce) (hipotez < 0), D_sonra (hipotez > 0).
+Dönem 2020-07 → 2026-09 (Eki-Ara 2026 ayrı). **KAPI (ekonomik):** |ort D| ≥ 30 bp (4 sa uzun-kısa gidiş-dönüş maliyeti ≈ 30 bp) VE hipotez yönünde VE t > 3 VE 2021-2026'nın
+en az 5 / 6 yılında aynı işaret. Önce ve sonra ayrı değerlendirilir; geçen pencere ayrı ön kayıtla strateji olarak test edilir. Aksi RED.
