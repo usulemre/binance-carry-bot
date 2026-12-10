@@ -9887,3 +9887,13 @@ Portföy (rapor): işlem başı özsermayenin %5'i, aynı anda en çok 10 (fazla
 Dönem 2020-07 → **2026-09-30** (kullanıcının canlı başarısının olduğu Eki-Ara 2026 HARİÇ, ayrı rapor).
 **GEÇER:** işlem ortalaması > 0 ve günlük kümelenmiş t > 2 VE 2021-2026'nın en az 4 / 6 yılında ortalama > 0 VE en kötü %1 işlem ≥ −%40 VE portföy maks düşüşü > −%30.
 Geçen kol → 870 gibi ileri kâğıt izleme + kullanıcıya elle kural önerisi; aksi RED (ve kullanıcıya: elle yöntemin kenarı dönemsel olabilir).
+**SONUÇ 872 (`arastirma_m872_pompa_short.py`; 2020-07 → 2026-09): İKİ KOL DA RED.** E0 parite: 203 ile tutarlı (kazanma %61, medyan +3,23, ort −0,69).
+| kol | n | kazanma | ort | medyan | t | en kötü %1 | portföy Sh / dd | Eki-Ara 2026 ort (ayrı) |
+|---|---|---|---|---|---|---|---|---|
+| E0 6 bar stopsuz | 2.891 | %61 | −0,69 | +3,23 | −0,85 | −78,4 | −0,59 / −76,6 | +0,94 (n 212, en kötü −138,7) |
+| A TP 10 / stop 25 / 3 g | 3.479 | **%68** | −0,71 | +9,49 | −1,36 | −28,5 | −0,98 / −83,0 | −0,57 (n 283) |
+| B TP 20 / stop 40 / 7 g | 2.952 | %64 | −0,32 | +14,05 | −0,74 | −47,2 | −0,41 / −71,4 | +1,09 (n 247) |
+Yıllık (A): 2021 +0,33 · 2022 −0,34 · 2023 +1,65 · 2024 −1,34 · 2025 −1,13 · 2026 −1,27. Stop kuyruğu kesiyor (en kötü %1 −78 → −28) ama stop 877 kez tetikleniyor
+(her biri −%25) ve TP kazançları (+%10) bunu karşılamıyor → beklenti yine eksi. Kazanma oranı %68'e çıkarken ortalama değişmiyor: 203'teki "kazanma oranı ≠ beklenti" dersi.
+Okuma (kullanıcının elle Al-Sat'ı için): yöntem Eki-Ara 2026'da (alt ayısı) ortalama artı (E0 +0,94, B +1,09), 2024-2026 ≤ Eyl ve 6 yılın çoğunda eksi → kenar DÖNEMSEL.
+Stopsuz, eklemeli hâli (E0) tek işlemde −%450'ye kadar gidebilir (kaldıraçsız fiyat). Boyut sınırı ve "yanıldım" seviyesi şart; sistematik bot stratejisi olarak RED.
