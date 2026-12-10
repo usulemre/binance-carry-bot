@@ -9875,3 +9875,15 @@ Backtest ×1,15 (yeni günler): 6 Ara −0,04 (önceki +0,25; tam gün) · 7 Ara
 BTW backtest'te +1,57 (demoda yok; 860 / 867 ile aynı kanal) → BTW hariç fark ≈ −0,1 → demo = backtest. Aralık long NET −9,0 / short NET +4,6 (819: 3. eksi aya gidiyor).
 Düşüş: en derin −25,12 (4 Ara), 9 Ara zirveden −23,57.
 870 İLERİ (8-9 Ara, 2 gün; karar yok): carry −2,66 · yalnız SHORT −1,51 · TREND −2,66.
+
+## Madde 872 ÖN KAYIT (2026-12-11, sonuçlar görülmeden; kullanıcı: "daha iyi trader yöntemleri dene bul") — POMPA SONRASI SHORT, STOP + KÂR AL ile
+Kaynak: kullanıcının Al-Sat elle yöntemi (pompalanmış coine küçük short, hızlı kâr al; 30 g 55 kapanış %96 kârlı) + 195 / 197 / 203: sabit 1 g tutuşlu, stopsuz pompa short'u
+2.739 olayda kazanma %58, medyan +%3,55 ama ORTALAMA −%0,12 (kayıp kuyruğu %1 −%110). Yeni soru: stop + kâr al kuyruğu kesip beklentiyi artıya çevirir mi? (pump3.py'de stop / TP YOK.)
+Veri: zemin C / H / L / ODE (4 sa), evren uy (bot evreni), 2020-01 → 2026-12-09.
+Sinyal: bar t kapanışında 6 bar (24 sa) getirisi ≥ **+%30**, coin evrende; giriş t+1 KAPANIŞI (bir bar gecikme, sızıntı yok); aynı coinde açık işlem varken yeni sinyal alınmaz.
+Çıkış t+2'den itibaren H / L ile: aynı barda hem stop hem TP → STOP sayılır (muhafazakâr). Maliyet: 20 bp gidiş-dönüş (10 bp ücret + 10 bp kayma); funding: tutulan barların ODE'si short'a.
+Kollar: **A: TP −%10, stop +%25, en çok 18 bar (3 g)** · **B: TP −%20, stop +%40, en çok 42 bar (7 g)** · referans E0: 6 bar tut, stopsuz (203 eşleniği).
+Portföy (rapor): işlem başı özsermayenin %5'i, aynı anda en çok 10 (fazlası en büyük pompa önce); kâr / zarar çıkış gününe yazılır.
+Dönem 2020-07 → **2026-09-30** (kullanıcının canlı başarısının olduğu Eki-Ara 2026 HARİÇ, ayrı rapor).
+**GEÇER:** işlem ortalaması > 0 ve günlük kümelenmiş t > 2 VE 2021-2026'nın en az 4 / 6 yılında ortalama > 0 VE en kötü %1 işlem ≥ −%40 VE portföy maks düşüşü > −%30.
+Geçen kol → 870 gibi ileri kâğıt izleme + kullanıcıya elle kural önerisi; aksi RED (ve kullanıcıya: elle yöntemin kenarı dönemsel olabilir).
