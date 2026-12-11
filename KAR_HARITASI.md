@@ -9909,3 +9909,9 @@ en az 5 / 6 yılında aynı işaret. Önce ve sonra ayrı değerlendirilir; geç
 D_önce (ödemeye giden 4 sa, üst %10 − alt %10 funding): ort +2,6 bp · medyan +3,3 · t 0,65 · yıllar 2021 −18,8 · 2022 −0,3 · 2023 −6,5 · 2024 +3,7 · 2025 +8,3 · 2026 +68,7 (yön tutarsız);
 D_sonra: ort +7,0 bp · t 1,85 · 4 / 6 yıl. Eki-Ara 2026: önce +19,8 / sonra −27,4 bp. Saat: 00 −8,0 · 08 −6,0 · 16 +21,7 bp. 30 bp maliyet eşiğinin 4-10 katı altında;
 yön yıldan yıla değişiyor → işlenebilir funding saati etkisi YOK (4 sa çözünürlükte). Ayar DEĞİŞMEDİ.
+
+## Madde 874 ÖN KAYIT (2026-12-11, sonuçlar görülmeden; kullanıcı: "basit işlemler dene") — DERS KİTABI KURALLARI, AYARSIZ (kıyas ölçümü)
+Parametreler literatürden SABİT, hiç ayar yok: (1) al-tut · (2) 200 g ortalama üstü → long, altı → nakit · (3) 50 / 200 g altın kesişim (50 > 200 → long, aksi nakit) ·
+(4) RSI(14) < 30 al, > 70 sat (yalnız long). BTC ve ETH, günlük kapanış, sinyal t kapanışı → pozisyon t+1, 10 bp / işlem, nakitte getiri 0, kaldıraç yok.
+Dönem 2020-07-19 → 2026-12-09 (carry ile aynı); ayrıca Eki → 9 Ara 2026. Kıyas: carry P3T2 ×1,15 (m783s).
+Bu bir KIYAS ölçümüdür: hiçbir kural doğrudan bota alınmaz; bir kural carry'yi eşit riskte geçse bile ancak 870 gibi önceden yazılmış ileri izlemeyle değerlendirilir.
