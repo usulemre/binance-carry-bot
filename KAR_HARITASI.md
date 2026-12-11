@@ -10061,3 +10061,8 @@ Ek teşhis (883 devamı, /tmp/m883b.py): 1/3/7 g'ün herhangi birinde ≥%60 yü
 AKE: pompa ÖNCESİ long'lar 12-15 Eyl ve 10-13 Kas'ta ileri 7 g +%199..+%300; pompa SONRASI (geçmiş +%250..+%373) 14-21 Kas −%55..−%85. Ortalama pozitif olduğu için "short" değil, yalnız "long açma" test edilir.
 Kollar (UCELE_TARAF=long, g33 mevcut anahtar, kod değişikliği yok): P60 = UCELE 0,60 · UCGERI 6 (24 sa ≥ %60) · P100 = UCELE 1,00 · UCGERI 42 (7 g ≥ %100). Parite koşusu (ayarsız) taban ile 0 fark vermeli.
 Ölçüt (704 §4, 2022-01 → 2026-09, motive edici Eki-Ara 2026 hariç): eşit risk ≥ taban + 8 VE Sh 22-24 ve 25+ düşmez VE dd en çok 1 puan kötü. Geçen kol → ileri izleme (botta değişiklik kullanıcı onayıyla). Eki-Ara 2026 ayrı raporlanır, hükme girmez.
+**SONUÇ 884 (`arastirma_m884_pompa_eleme.py`, /tmp/m884): İKİ KOL DA RED.** Parite ✓ (fark 0).
+Taban P3T2 (2022-01 → 2026-09): Sh 3,68 (3,19 / 4,42) · dd −15,2 · eşit risk 161,2 · yıllar 22:75 23:402 24:144 25:342 26:277 · Eki→9 Ara −18,7.
+P60 (24 sa ≥ %60 long yok): Sh 3,68 · eşit risk 156,0 (−5,2) · dd −15,5 · 25:303 26:290 · Eki→9 Ara −15,5 (+3,2) → RED.
+P100 (7 g ≥ %100 long yok): Sh 3,61 (3,39 / 3,96) · eşit risk 139,6 (−21,6) · 23:435 24:167 ama 25:258 26:166 · Eki→9 Ara −14,5 (+4,2) → RED.
+Okuma: kullanıcının gözlemi Eki-Ara'da doğru (3-4 puan kurtarırdı), ama 2025-26'nın pompa devam eden coinlerindeki kazancı (ALPACA, FLOKI, AKE Eyl/Kas öncesi) daha fazla götürüyor. UCELE kapalı kalır. Ocak başı kontrolünde P100'ün Ara sonucu ayrıca izlenecek.
