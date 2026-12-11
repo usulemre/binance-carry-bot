@@ -9941,3 +9941,11 @@ Ek rapor: yıllık AUC (long adayı), yıllık ML %10'a göre fark, ileri pencer
 **876 SAPMA (sonuç görülmeden, 2026-12-11):** günlük eğitim gerçek veride > 15 sn / eğitim (2 süreç, 2 CPU) → 1.804 gün × 2 kol ≈ 15 sa; oturumda bitirilemez, süreçler durduruldu
 (hiçbir tahmin dosyası yazılmadı). Değişiklik: **HAFTALIK yeniden eğitim** — her 7 günde bir, eğitim kesimi (hafta başı − 6 g), o haftanın 7 günü bu modelle tahmin edilir. Gerekçe: bir gün
 eğitim setinin < %0,1'i → günlük ile haftalık model pratikte aynı; yıllıktan 52 kat sık. Diğer her şey (kollar D1 / D2, ağırlık, motor, ölçüt) aynı. OMP_NUM_THREADS=1 / süreç.
+**SONUÇ 876 (haftalık yeniden eğitim, 258 eğitim / kol; ortam iki kez yeniden başladı, D2 ara kayıtla tamamlandı; motor 4 koşu rc 0, `/tmp/m876`): İKİ KOL DA RED. Bot DEĞİŞMEDİ.**
+Long adayı AUC (yıllık 802 → D1 haftalık / D2 haftalık+ağırlık): 2022 0,657 → 0,655 / 0,655 · 2023 0,690 → **0,732** / 0,728 · 2024 0,693 → **0,726** / 0,715 · 2025 0,726 → **0,757** / 0,748 ·
+2026 0,676 → 0,707 / **0,728** → sık eğitim TAHMİNİ her yıl iyileştiriyor.
+Para (2022-01 → 2026-09, ×1,15): taban Sh 3,68 · dd −15,2 · eşit risk 161,2 | yıllık ML %10 3,58 · −15,7 · 142,8 (−18,4) | **D1 3,60 · −15,7 · 157,7 (−3,5)** | D2 3,57 · −16,2 · 143,1 (−18,1).
+Eki → 9 Ara: taban −18,7 · yıllık ML −12,8 · D1 −18,6 · D2 −19,0. İleri 16 Kas → 9 Ara: taban −8,58 · yıllık ML −6,39 · D1 −9,32 · D2 −8,81.
+Okuma: daha iyi tahmin ≠ daha çok para. Vetonun parası "kötü coini elemek"ten değil "yerine gelen coin"den belirleniyor (805 / 806 dersi); AUC +0,03-0,05 bu dengeyi değiştirmiyor.
+Sık eğitim, yıllık modelin bu rejimdeki avantajını da (−12,8) yok etti → o avantaj büyük ihtimalle tesadüf / yıllık modelin eski veriye takılı kalmasının yan etkisiydi.
+802 %10 izleme kolu değişmeden sürer (önceden kayıtlı); ML vetosu ailesi (389 / 390 / 800 / 801 / 802 / 804 / 806 / 876) motorda para getirmiyor.
