@@ -9938,3 +9938,6 @@ Kollar: **D1 günlük** · **D2 günlük + yakın geçmiş ağırlığı** (örn
 iki hiza, `/tmp/m876`. Kıyas: taban P3T2 (`/tmp/m783s`) ve yıllık ML %10 (`/tmp/m860b` S05).
 **Ölçüt (704 §4, 2022-01 → 2026-09, Eki-Ara 2026 hariç):** eşit risk ≥ taban + 8 VE Sharpe 2022-24 ve 2025+ tabandan düşük değil VE maks düşüş tabandan en çok 1 puan derin.
 Ek rapor: yıllık AUC (long adayı), yıllık ML %10'a göre fark, ileri pencere 16 Kas → 9 Ara. Geçen kol → izleme (bot değişmez, kullanıcı onayı). Önsel: yıllık ML RED'di; büyük fark beklenmez.
+**876 SAPMA (sonuç görülmeden, 2026-12-11):** günlük eğitim gerçek veride > 15 sn / eğitim (2 süreç, 2 CPU) → 1.804 gün × 2 kol ≈ 15 sa; oturumda bitirilemez, süreçler durduruldu
+(hiçbir tahmin dosyası yazılmadı). Değişiklik: **HAFTALIK yeniden eğitim** — her 7 günde bir, eğitim kesimi (hafta başı − 6 g), o haftanın 7 günü bu modelle tahmin edilir. Gerekçe: bir gün
+eğitim setinin < %0,1'i → günlük ile haftalık model pratikte aynı; yıllıktan 52 kat sık. Diğer her şey (kollar D1 / D2, ağırlık, motor, ölçüt) aynı. OMP_NUM_THREADS=1 / süreç.
