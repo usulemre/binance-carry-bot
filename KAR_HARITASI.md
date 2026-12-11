@@ -9982,3 +9982,11 @@ Hiçbiri geçmezse → ML ailesi kesin kapanır. Geçen olursa → yalnız o (ta
 Okuma: botun GERÇEKTEN tuttuğu pozisyonların ileri 5 / 20 g net getirisi, 802'nin 24 özelliğiyle (funding, momentum, oynaklık, OI, yaş, mum yolu...) ayırt edilemiyor (IC ≈ 0, yön yıldan
 yıla değişiyor). Bot seçimini zaten bu bilgilerle yaptığı için, seçilen kümenin içinde kalan farklar gürültü. 800-877'nin para getirmemesinin kök nedeni bu: öğrenilecek sinyal yok.
 Yeni ML denemesi ancak YENİ bilgi kaynağıyla (likidasyon, borsa dışı veri) anlamlı.
+
+## Madde 879 ÖN KAYIT (2026-12-11, veri indirilmeden, sonuçlar görülmeden; kullanıcı: "model yön tahmin etse, saatlik") — SAATLİK YÖN TAHMİNİ (zaman serisi ML, projede yok)
+Semboller (sabit, en likit): BTC, ETH, SOL, XRP, DOGE (USDT perp). Veri: data.binance.vision UM 1 sa kline, 2020-01 → 2026-11 (aylık dosyalar).
+Özellikler (nedensel, t saat kapanışına kadar): getiri 1 / 2 / 4 / 8 / 24 / 72 sa · 24 sa oynaklık · hacim z (24 sa / 7 g) · alıcı (taker buy) payı 1 sa ve 24 sa · saat (sin / cos) · haftanın günü ·
+BTC 1 sa ve 24 sa getirisi. Hedef: t → t+1 sa getirisinin işareti. Model: HistGB sınıflandırıcı (300 / 0,05 / 31 / 500 / l2 1, tohum 879), 5 sembol birlikte, yıllık yürüyen (Y için eğitim ≤ Y−1).
+İşlem: her saat p > 0,52 → long, p < 0,48 → short, aksi düz; sembol başı eşit ağırlık; maliyet 5 bp / taraf her pozisyon değişiminde (alıcı ücreti), funding yok sayılır.
+Dönem 2022-01 → 2026-09 (Eki-Kas 2026 ayrı). **GEÇER:** örnek dışı isabet ≥ %51,5 VE maliyet sonrası yıllık getiri 2022-2026'nın en az 4 / 5 yılında > 0 VE maliyet sonrası Sharpe > 1.
+Geçen → ileri kâğıt izleme (870 gibi); aksi RED.
