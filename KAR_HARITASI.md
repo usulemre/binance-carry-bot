@@ -9963,3 +9963,12 @@ Parite: MOM_AGIR değişikliği sonrası ayarsız koşu taban `/tmp/m783s` E ser
 Okuma: yerine kimse girmeden (W0) bile işaretli coinlere para koymamak kitabı iyileştirmiyor → "yerine-gelen" hipotezi YANLIŞ; işaretli coinler (DÜZELTME: 802 vetosu sıçrama
 olasılığı EN DÜŞÜK %10'u işaretler — "ölü" long adayları; ön kayıttaki "en riskli" ifadesi gevşek) ortalamada kitaba zarar ETTİRMİYOR. Modelin AUC'si gerçek ama para değeri ≈ 0.
 ML ailesi (389 / 390 / 800-806 / 876 / 877) kapanır. g33 MOM_AGIR varsayılan kapalı kalır (zararsız, parite 0).
+
+## Madde 878 ÖN KAYIT (2026-12-11, sonuçlar görülmeden; kullanıcı: "makine ne öğrenebilir onu araştır, fayda sağlayacak bir şey vardır") — TEŞHİS: BOTUN KENDİ COİN K/Z'Sİ ÖĞRENİLEBİLİR Mİ?
+Hedef seçmek yerine kök soru: bot gerçekten tuttuğu (coin, gün) pozisyonlarında önümüzdeki H günün birim getirisi (Σ(fiyat + funding) / |ort_poz|, botun kendi GK defteri, iki hiza ort.)
+gözlenebilir özelliklerden tahmin edilebilir mi? Bu bir KURAL DEĞİL, üst sınır teşhisi: burada sinyal yoksa hiçbir ML vetosu / ağırlığı para getiremez.
+Veri: `/tmp/m783s` gk_0 / gk_1 (2020-07-19 → 2026-12-09). Özellikler: 802'nin 18 + 6 mum özelliği (t günü, kesitsel sıra) + taraf (long / short) + |ort_poz|.
+Model: HistGB regresör (300 / 0,05 / 31 / 500 / l2 1, tohum 878), yıllık yürüyen (yıl Y için eğitim ≤ Y−1, hedef sızıntısına karşı H gün boşluk). H ∈ {5, 20}; long ve short AYRI raporlanır.
+Ölçü: günlük kesitsel Spearman IC (tahmin vs gerçekleşen, o gün tutulan coinler arasında), ortalama ve t (örtüşmeyen H günlük örnekler); tahmin ondalıklarına göre gerçekleşen getiri.
+Dönem 2022-01 → 2026-09 (Eki-Ara 2026 ayrı). **"ÖĞRENİLEBİLİR" EŞİĞİ:** bir (taraf, H) için ort IC ≥ 0,05 VE t > 3 VE 2022-2026'nın en az 4 / 5 yılında IC > 0.
+Hiçbiri geçmezse → ML ailesi kesin kapanır. Geçen olursa → yalnız o (taraf, H) için ayrı ön kayıtla kural tasarlanır.
