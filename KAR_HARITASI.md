@@ -10003,3 +10003,9 @@ maliyet (5 bp / taraf) ve 0,52 / 0,48 bandı 879 ile AYNI. Kollar: **H4**: hedef
 **H24**: hedef t → t+24 sa, karar yalnız 00 UTC, pozisyon 24 sa tutulur. Eğitim satırları da yalnız karar saatleri (örtüşmeyen hedef).
 Dönem 2022-01 → 2026-09 (Eki-Kas 2026 ayrı). **GEÇER (879 ile aynı):** isabet ≥ %51,5 VE maliyet sonrası 2022-2026'nın en az 4 / 5 yılında > 0 VE maliyet sonrası Sharpe > 1.
 Ek kıyas (rapor): BTC / ETH al-tut ve 874'ün 200 g kuralı aynı dönemde. Geçen → ileri kâğıt izleme; aksi RED.
+**SONUÇ 880 (`arastirma_m880_dusuk_devir.py`): İKİ KOL DA RED.** (2022-01 → 2026-09, 5 sembol eşit ağırlık)
+H4: isabet %52,48 (51,2 / 54,4 / 53,4 / 52,2 / 50,8) · değişim 3,41 / gün / sembol · MALİYET ÖNCESİ Sharpe 0,06 (dd −80) · sonrası −1,83 (dd −99), artı yıl 1 / 5.
+H24: isabet %50,02 (yazı-tura) · değişim 0,61 · maliyet öncesi Sharpe −0,22 · sonrası −0,56 (dd −89), artı yıl 0 / 5. Eki-Kas 2026: H4 −10,2 · H24 +9,1 (maliyet sonrası).
+Kıyas aynı dönem: BTC al-tut Sh 0,50 · BTC 200 g 0,96 · ETH al-tut 0,25 · ETH 200 g 0,64.
+Okuma: öngörü 1 saatlik ufukta yoğun (mikro yapı: kısa vadeli ters dönüş / alış-satış sıçraması); ufuk uzadıkça isabet %50'ye iniyor ve 4 sa'de MALİYET ÖNCESİ bile para yok
+(%52 isabet ama kayıplar kazançlardan büyük). Düşük devirli tasarım kenarı korumuyor → saatlik yön ailesi kapanır.
