@@ -10036,3 +10036,8 @@ Ortak: BTC + ETH 1 sa (879 verisi), özellikler 879, model HistGB (881 A ayarı)
 tek pozisyon / sembol, aynı barda iki bariyer → stop, BTC+ETH eşit ağırlık.
 SEÇİM: 2022-2025 Sharpe'ı en yüksek aday (eşitlikte az işlem). **SON SINAV (2026-01 → 2026-11):** seçilen adayın maliyet sonrası Sharpe > 1 VE toplam > 0. Geçerse ileri kâğıt izleme;
 geçmezse üçlü bariyer ailesi kapanır. Ek rapor: 24 adayın 2022-2025 Sharpe dağılımı ve kaçının > 0 olduğu.
+**SONUÇ 882 (`arastirma_m882_bariyer_turnuva.py`): SEÇİLEN ADAY AYRILMIŞ 2026'DA ÇÖKTÜ → RED, üçlü bariyer ailesi kapanır.**
+24 aday 2022-2025: Sharpe > 0 yalnız 8 · medyan −0,36 · en iyi +0,63. SEÇİLEN (yalnız 2022-25'e göre): YÖN, CUSUM %3, bariyer %5, dikey 72 sa — 2022-25 Sh +0,63, +%83 (806 işlem).
+**SON SINAV 2026-01 → 2026-11: Sharpe −1,56, toplam −%34,7.** Bilgi (seçimde kullanılmadı): 24 adayın 2026 Sharpe medyanı −1,38, yalnız 1'i > 0.
+Okuma: seçim etkisinin ders kitabı örneği — 24 içinden en iyisi örneklem içinde +%83, dokunulmamış dönemde −%35. META-etiket ailesi de (en iyi +0,50) farklı değil.
+Bu bulgu 859-881 boyunca kullanılan "önce kayıt + ayrılmış dönem" disiplininin neden zorunlu olduğunu doğrudan gösteriyor.
