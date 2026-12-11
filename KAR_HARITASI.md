@@ -10055,3 +10055,9 @@ Pompalanmış coindeki bot long'ları (2020-01 → 2026-09), ileri 7 gün net: 1
 Ama medyan hep negatif (−%3,5..−4,2) ve kazanan oranı %42-45: çoğu küçük kaybeder, azınlık çok büyük kazanır (pompa devam eder). Shortlamak = sık küçük kazanç + nadir dev kayıp. Kullanıcının "hep kaybettirdi" algısı medyanı görüyor, ortalamayı değil.
 Yıllar: 7 yılın yalnız 1'i negatif (2022). Eki-Ara 2026: ileri 7 g −%15,3 / −%12,7 / −%17,9 (TÜM long −%7,4) — gözlem bu pencerede doğru, ama bu pencere ön kayıtla hariç ve tam da UCELE/383'ün geçmişte yakaladığı rejime özgü durum.
 Not: "yıl x/5" etiketi script'te 7 yıl üzerinden sayıyor (2020-2026); hüküm değişmez. Motor kolu açılmıyor; fikir kapanır. Ocak başı kontrolünde Eki-Ara rejiminin sürüp sürmediğine bakılacak.
+
+## MADDE 884 — ÖN KAYIT: AŞIRI POMPADA LONG ELEME (kullanıcı: "%60 yükselenler, ör. AKE, long'da çok zarar yazdı")
+Ek teşhis (883 devamı, /tmp/m883b.py): 1/3/7 g'ün herhangi birinde ≥%60 yükselmiş + bot long, ileri 7 g net (2020 → 2026-09): ort +%3,06 ama medyan −%5,63, kazanan %40, COİN BAZINDA ort −%3,68 (kazanan coin %37); yıllar 20:+8,6 21:+10,7 22:−7,3 23:−1,3 24:+4,5 25:+4,7 26:+0,3. ≥%100: ort +%2,96, medyan −%8,68, coin bazında −%7,78, 7 yılın 3'ü negatif. Eki-Ara 2026: ≥%60 −%19,4, ≥%100 −%29,3.
+AKE: pompa ÖNCESİ long'lar 12-15 Eyl ve 10-13 Kas'ta ileri 7 g +%199..+%300; pompa SONRASI (geçmiş +%250..+%373) 14-21 Kas −%55..−%85. Ortalama pozitif olduğu için "short" değil, yalnız "long açma" test edilir.
+Kollar (UCELE_TARAF=long, g33 mevcut anahtar, kod değişikliği yok): P60 = UCELE 0,60 · UCGERI 6 (24 sa ≥ %60) · P100 = UCELE 1,00 · UCGERI 42 (7 g ≥ %100). Parite koşusu (ayarsız) taban ile 0 fark vermeli.
+Ölçüt (704 §4, 2022-01 → 2026-09, motive edici Eki-Ara 2026 hariç): eşit risk ≥ taban + 8 VE Sh 22-24 ve 25+ düşmez VE dd en çok 1 puan kötü. Geçen kol → ileri izleme (botta değişiklik kullanıcı onayıyla). Eki-Ara 2026 ayrı raporlanır, hükme girmez.
