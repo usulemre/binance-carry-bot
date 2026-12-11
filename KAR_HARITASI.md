@@ -10041,3 +10041,12 @@ geçmezse üçlü bariyer ailesi kapanır. Ek rapor: 24 adayın 2022-2025 Sharpe
 **SON SINAV 2026-01 → 2026-11: Sharpe −1,56, toplam −%34,7.** Bilgi (seçimde kullanılmadı): 24 adayın 2026 Sharpe medyanı −1,38, yalnız 1'i > 0.
 Okuma: seçim etkisinin ders kitabı örneği — 24 içinden en iyisi örneklem içinde +%83, dokunulmamış dönemde −%35. META-etiket ailesi de (en iyi +0,50) farklı değil.
 Bu bulgu 859-881 boyunca kullanılan "önce kayıt + ayrılmış dönem" disiplininin neden zorunlu olduğunu doğrudan gösteriyor.
+
+## MADDE 883 — ÖN KAYIT (teşhis): "çok yükselmiş coinde bot long'u kaybettiriyor, short açsa kazanırdı" (kullanıcı gözlemi, 2026-12-11)
+Geçmiş: UCELE pump vetosu (bugün 0 = kapalı, açmak kötüleştirdi, madde 236/297) ve madde 383 momentum vetosu RED; madde 297 kazananı shortlayan ters kol Sh −0,56..−1,28.
+Bu madde yeni bir şey değil, kullanıcının gözlemini botun GERÇEK pozisyonlarıyla ölçer (gk_0/1 defteri, /tmp/m783s, 2022-01 → 2026-12-09).
+Tanım: bot o gün LONG ve coinin geçmiş getirisi 1 g ≥ %15, VEYA 3 g ≥ %25, VEYA 7 g ≥ %40 (üç ayrı grup).
+Ölçü: ileri H ∈ {1, 3, 7} gün net long getirisi (fiyat − ödenen funding). "Short açsaydı" = −(long net) − %0,2 maliyet.
+Kıyas: botun TÜM long'larının aynı ölçüsü.
+HÜKÜM (2022-01 → 2026-09, Eki-Ara 2026 motive edici pencere hariç): "short kazanırdı" ancak grup ortalaması < −%0,2 VE t < −2 VE 5 yılın ≥ 4'ünde negatif ise.
+Bu sağlanırsa motor kolu (pompa long'unu shorta çevir) ayrıca ön kayıtla test edilir; sağlanmazsa fikir kapanır. Eki-Ara 2026 ayrı raporlanır.
