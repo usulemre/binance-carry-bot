@@ -9996,3 +9996,10 @@ MALİYET ÖNCESİ Sharpe 1,58 · yıllar 2022 +121 · 2023 +68 · 2024 +339 · 2
 MALİYET SONRASI (5 bp / taraf, sembol başı günde 11,9 pozisyon değişimi): Sharpe −4,52 · her yıl ≈ −%80-92. Eşik ölçütü ✓, artı yıl 0 / 5 ✗, Sharpe ✗.
 Okuma: saatlik getirinin işareti %53 öngörülebilir ama saat başı ortalama hareket küçük; kenar işlem başına ≈ 1-2 bp, maliyet 10 bp gidiş-dönüş. Yapıcı (maker) ücretle bile
 (2 bp / taraf) günde ~12 değişim yıllık maliyeti brüt kazancın üstünde tutar. 2026'da brüt bile eksi (öngörü zayıflıyor). Düşük devirli bir tasarım ayrı ön kayıt ister.
+
+## Madde 880 ÖN KAYIT (2026-12-11, sonuçlar görülmeden; kullanıcı: "bunu iyileştirmek için farklı yaklaşımlar dene") — 879 DÜŞÜK DEVİR: daha uzun ufuk, seyrek işlem
+879 teşhisi: öngörü gerçek (%53) ama günde ~12 değişim × 10 bp maliyet. Eşik / parametre ARAMASI YOK; yalnız ufuk ve işlem sıklığı uzatılır. Özellikler, model, semboller, yürüyen eğitim,
+maliyet (5 bp / taraf) ve 0,52 / 0,48 bandı 879 ile AYNI. Kollar: **H4**: hedef t → t+4 sa getirisinin işareti, karar yalnız 00 / 04 / 08 / 12 / 16 / 20 UTC saatlerinde, pozisyon 4 sa tutulur ·
+**H24**: hedef t → t+24 sa, karar yalnız 00 UTC, pozisyon 24 sa tutulur. Eğitim satırları da yalnız karar saatleri (örtüşmeyen hedef).
+Dönem 2022-01 → 2026-09 (Eki-Kas 2026 ayrı). **GEÇER (879 ile aynı):** isabet ≥ %51,5 VE maliyet sonrası 2022-2026'nın en az 4 / 5 yılında > 0 VE maliyet sonrası Sharpe > 1.
+Ek kıyas (rapor): BTC / ETH al-tut ve 874'ün 200 g kuralı aynı dönemde. Geçen → ileri kâğıt izleme; aksi RED.
