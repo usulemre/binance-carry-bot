@@ -38,8 +38,12 @@ def egit(kol):
     t = D.index.get_level_values(0); Xa = D[kols].fillna(0.5).values - 0.5; ya = D["y"].values; ok = ~np.isnan(ya)
     gunler = pd.DatetimeIndex(sorted(set(t[t >= "2022-01-01"])))
     haftalar = gunler[::7]                                         # 876 SAPMA: haftalık yeniden eğitim
-    tah = np.full(len(D), np.nan); t0 = time.time()
+    tah = np.full(len(D), np.nan); t0 = time.time(); bas = 0
+    ara = f"{OUT}/ara_{kol}.pkl"                                   # yeniden başlamaya karşı ara kayıt
+    if os.path.exists(ara): bas, tah = pickle.load(open(ara, "rb")); print(f"{kol} ara kayıttan devam: hafta {bas}", flush=True)
     for i, d in enumerate(haftalar):
+        if i < bas: continue
+        if i and i % 10 == 0: pickle.dump((i, tah), open(ara + ".tmp", "wb")); os.replace(ara + ".tmp", ara)
         e = (t < d - pd.Timedelta(days=6)) & ok; s = (t >= d) & (t < d + pd.Timedelta(days=7))
         w = None
         if kol == "D2": w = 0.5 ** (((d - t[e]).days.values) / 180.0)
