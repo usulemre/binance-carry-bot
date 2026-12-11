@@ -9920,3 +9920,13 @@ carry P3T2 ×1,15: 285,2 % · 3,90 · −25,1 · −18,7 | BTC al-tut 30,5 · 0,
 BTC RSI −4,4 · 0,07 · −50,4 · −29,5 | ETH al-tut 33,7 · 0,76 · −79,4 · −43,8 | ETH 200 g 62,8 · 1,12 · −59,7 · −20,9 | ETH 50/200 34,4 · 0,79 · −68,6 · −38,1 | ETH RSI −7,6 · 0,04 · −61,5 · −26,5.
 Okuma: hiçbir ders kitabı kuralı carry'ye yaklaşmıyor (Sharpe ≤ 1,12 vs 3,90; düşüşler −50 … −79 vs −25). Eki-Ara 2026'da HEPSİ eksi (−14,6 … −45,6); carry −18,7 ortada.
 Bu dönemi kâra çeviren basit kural yok. Ayar DEĞİŞMEDİ.
+
+## Madde 875 — ÖĞRENEN ML (802 vetosu) İLERİ VERİ GÜNCELLEMESİ (2026-12-11; kullanıcı: "zamanla öğrenen model, her yıl iyiye gidiyorsa doğru yöntem"; karar vermez)
+Kullanıcının istediği yapı 802 / 806'da VAR: yıl yıl genişleyen pencereyle yeniden eğitilen sıçrama modeli (2026 modeli ≤ 2025 verisiyle → 2026 tahminleri örnek dışı).
+Yeniden kurulum `/tmp/m860b` (veri 9 Ara'ya kadar; `arastirma_m860_aralik.py kos`, kapı + S05 / S10 iki hiza rc 0). Öğrenme eğrisi (long adayı AUC): 2022 0,657 · 2023 0,690 ·
+2024 0,693 · 2025 0,726 · 2026 0,676 (802 ile aynı; 2026 tüm evren 0,813).
+İLERİ (16 Kas ön kaydından sonra, ×1,15): 16-30 Kas taban −3,81 / ML %10 −1,21 (+2,60) · **1-9 Ara −4,96 / −5,24 (−0,28)** · 16 Kas → 9 Ara −8,58 / −6,39 (**+2,19**);
+günlük fark ort +0,098 puan, artı gün 15 / 24, t 1,57 (anlamlı DEĞİL). ML %20: −0,77. Eki → 9 Ara: taban −18,68 · ML %10 −12,80 (+5,88).
+6 yıl (×1,15): ML %10 2022-2025'in her yılında tabandan 4-7 puan geride (71 / 395 / 138 / 336 vs 75 / 402 / 144 / 342), 2026'da önde (281 vs 277).
+Okuma: model öğreniyor (AUC artıyor) ama para etkisi rejime bağlı: alt ayısında yardım, diğer yıllarda küçük maliyet. İleri veri 24 gün, işaret artı ama zayıf.
+802 %10 izlemede kalır (860 listesi); Ocak değerlendirmesinde 16 Kas → 31 Ara ileri farkı raporlanır. Bot DEĞİŞMEDİ.
