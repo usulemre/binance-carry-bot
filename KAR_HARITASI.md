@@ -10077,3 +10077,7 @@ HLP 99 nokta, aralık medyan 14 g (2023-06 → 2026-12-11). Pencere 2023-06 → 
 carry taban yıllık +%352 · Sh 3,79 · dd −%11,1 | HLP yıllık +%36 · Sh 2,20 · dd −%5,8 | %80/%20 yıllık +%262 · Sh 3,96 · dd −%8,8. Korelasyon +0,02.
 Eki 2026 → 11 Ara: carry −%18,7 · HLP +%1,7 · karışım −%14,8. HLP yıllar: 23:+20,9 24:+79,1 25:+19,0 26:+9,9 (azalıyor; kasa APR bugün %4,3).
 ÇEKİNCELER: (1) dd iyileşmesinin çoğu riskin %20 azalmasından — %20 nakit de dd'yi ≈ −8,9'a indirir; HLP'nin gerçek katkısı Sh +0,17. (2) 14 günlük aralık kasa içi sert düşüşleri gizler (ör. Mar 2025 JELLY olayı). (3) Zincir üstü, ayrı platform, para transferi kullanıcının elle kararı; erişim/yasal durum kullanıcıca doğrulanmalı. Bota bağlanmaz.
+
+## MADDE 886 — GERÇEK PARA BOYUTU ÖLÇÜMÜ (karar değil; `arastirma_m886_boyut.py`, 2020-07 → 2026-12-09)
+Ölçek ×1,15 (bugün): gerçek en büyük düşüş −%25,1 · 1 yılda düşüş tipik −%13,9, %5 −%21,5, %1 −%26,7. ×1,00: −%22,1 / −12,1 / −18,3 / −22,5. ×0,75: −%16,9 / −9,2 / −14,0 / −16,9. ×0,50: −%11,5 / −6,1 / −9,5 / −11,7.
+Plan kuralı (madde 868): backtest iyimser olabilir; akademik funding faktörü dd −%35. Gerçek para = katlanılabilir en büyük kayıp ÷ 0,35 (×1,15'te). Zamanlanmış kontroller kuruldu: 2027-01-02, 01-25, 03-24 (bu oturuma geri döner).
