@@ -9930,3 +9930,11 @@ günlük fark ort +0,098 puan, artı gün 15 / 24, t 1,57 (anlamlı DEĞİL). ML
 6 yıl (×1,15): ML %10 2022-2025'in her yılında tabandan 4-7 puan geride (71 / 395 / 138 / 336 vs 75 / 402 / 144 / 342), 2026'da önde (281 vs 277).
 Okuma: model öğreniyor (AUC artıyor) ama para etkisi rejime bağlı: alt ayısında yardım, diğer yıllarda küçük maliyet. İleri veri 24 gün, işaret artı ama zayıf.
 802 %10 izlemede kalır (860 listesi); Ocak değerlendirmesinde 16 Kas → 31 Ara ileri farkı raporlanır. Bot DEĞİŞMEDİ.
+
+## Madde 876 ÖN KAYIT (2026-12-11, sonuçlar görülmeden; kullanıcı: "her yıl değil her gün eğitilsin") — ÖĞRENEN ML, GÜNLÜK YENİDEN EĞİTİM
+Model, özellikler, hedef ve hiperparametreler 802 ile BİREBİR (sıçrama: 5 g içinde 4 sa HIGH ≥ giriş × 1,45; HistGB 300 / 0,05 / 31 yaprak / 500 / l2 1; tohum 802).
+Tek değişiklik eğitim sıklığı: 802 her yıl başında; burada **her gün d için** eğitim = etiketi bilinen satırlar (t < d − 6 g), tahmin = d günü. 2022-01-01 → 2026-12-09.
+Kollar: **D1 günlük** · **D2 günlük + yakın geçmiş ağırlığı** (örnek ağırlığı 0,5^((d − t) / 180 g)). Motor: 802 mekanizması MOM_Q 0,05 (en riskli %10 long olamaz), P3T2 ENV,
+iki hiza, `/tmp/m876`. Kıyas: taban P3T2 (`/tmp/m783s`) ve yıllık ML %10 (`/tmp/m860b` S05).
+**Ölçüt (704 §4, 2022-01 → 2026-09, Eki-Ara 2026 hariç):** eşit risk ≥ taban + 8 VE Sharpe 2022-24 ve 2025+ tabandan düşük değil VE maks düşüş tabandan en çok 1 puan derin.
+Ek rapor: yıllık AUC (long adayı), yıllık ML %10'a göre fark, ileri pencere 16 Kas → 9 Ara. Geçen kol → izleme (bot değişmez, kullanıcı onayı). Önsel: yıllık ML RED'di; büyük fark beklenmez.
