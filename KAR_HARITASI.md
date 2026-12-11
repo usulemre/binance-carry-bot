@@ -10025,3 +10025,14 @@ makalenin dönemi (2022-04 → 2023-06) Sh −0,35, −14 %. B MLP: 687 işlem, 
 Okuma: kazanma oranı %48-50 → CUSUM olaylarında bariyer yönü öngörülemiyor (879'un 1 sa öngörüsü olay örneklemesinde kayboluyor). Makalenin ETH %91,6 / Sh 1,42 sonucu bu veri / özellik /
 modellerle tekrarlanmadı; muhtemel nedenler: ResNet-LSTM ve makalenin özellik modülü (BTC'de "olmadan pozitiften negatife" diyor), tick verisi, 5 çeyreklik kısa ve ayı ağırlıklı test,
 duyarlılık analizinde sonradan seçilmiş ayarlar. Aile kapanır.
+
+## Madde 882 ÖN KAYIT (2026-12-11, sonuçlar görülmeden; kullanıcı: "farklı yöntemlerle üçlü bariyeri çalışır yapmaya çalışalım") — ÜÇLÜ BARİYER TURNUVASI + AYRILMIŞ 2026
+Ayar araması seçim etkisi doğurur → kontrollü turnuva: TÜM adaylar baştan sabit, seçim yalnız 2022-2025, **2026-01 → 2026-11 hiç kullanılmadan ayrılmış** son sınav.
+Izgara (12 etiket ayarı): CUSUM {%1, %2, %3} × bariyer ±{%2,5, %5} × dikey {24, 72 sa}. İki aile (toplam 24 aday):
+(Y) YÖN: 881 gibi — model p(üst bariyer önce); p > 0,60 long, < 0,40 short.
+(M) META-ETİKET (López de Prado): birincil kural yönü verir = CUSUM tetik yönü (yukarı tetik → long, aşağı → short); model yalnız "birincil bu işlemde haklı mı" olasılığını tahmin eder;
+p > 0,55 → işleme gir, aksi geç. Meta etiket = birincil yönde ilk bariyer üst ise 1 (dikeyde getiri işareti).
+Ortak: BTC + ETH 1 sa (879 verisi), özellikler 879, model HistGB (881 A ayarı), yıllık yürüyen (2022, 2023, 2024, 2025 için eğitim ≤ Y−1; 2026 için eğitim ≤ 2025), maliyet %0,1 / taraf,
+tek pozisyon / sembol, aynı barda iki bariyer → stop, BTC+ETH eşit ağırlık.
+SEÇİM: 2022-2025 Sharpe'ı en yüksek aday (eşitlikte az işlem). **SON SINAV (2026-01 → 2026-11):** seçilen adayın maliyet sonrası Sharpe > 1 VE toplam > 0. Geçerse ileri kâğıt izleme;
+geçmezse üçlü bariyer ailesi kapanır. Ek rapor: 24 adayın 2022-2025 Sharpe dağılımı ve kaçının > 0 olduğu.
