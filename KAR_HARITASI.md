@@ -9972,3 +9972,13 @@ Model: HistGB regresör (300 / 0,05 / 31 / 500 / l2 1, tohum 878), yıllık yür
 Ölçü: günlük kesitsel Spearman IC (tahmin vs gerçekleşen, o gün tutulan coinler arasında), ortalama ve t (örtüşmeyen H günlük örnekler); tahmin ondalıklarına göre gerçekleşen getiri.
 Dönem 2022-01 → 2026-09 (Eki-Ara 2026 ayrı). **"ÖĞRENİLEBİLİR" EŞİĞİ:** bir (taraf, H) için ort IC ≥ 0,05 VE t > 3 VE 2022-2026'nın en az 4 / 5 yılında IC > 0.
 Hiçbiri geçmezse → ML ailesi kesin kapanır. Geçen olursa → yalnız o (taraf, H) için ayrı ön kayıtla kural tasarlanır.
+**SONUÇ 878 (`arastirma_m878_ogrenilebilir_mi.py`; 2022-01 → 2026-09, yıllık yürüyen, örtüşmeyen örnekler): DÖRT (taraf, H) DE ÖĞRENİLEMEZ → ML AİLESİ KESİN KAPANIR.**
+| | ort IC | t | yıllar 22 / 23 / 24 / 25 / 26 | tahmin alt %20 / üst %20 gerçekleşen | Eki-Ara 2026 IC |
+|---|---|---|---|---|---|
+| H 5 long | +0,016 | 1,01 | −0,03 / +0,07 / +0,02 / +0,02 / −0,00 | +0,32 / +1,63 % | +0,03 |
+| H 5 short | +0,020 | 1,02 | −0,06 / −0,02 / +0,02 / +0,10 / +0,08 | +1,22 / +1,98 % | +0,12 |
+| H 20 long | +0,004 | 0,13 | −0,10 / +0,16 / +0,01 / −0,05 / +0,01 | +0,76 / +0,16 % | +0,17 |
+| H 20 short | +0,034 | 0,92 | +0,03 / +0,08 / −0,10 / +0,08 / +0,08 | +2,97 / +4,56 % | +0,03 |
+Okuma: botun GERÇEKTEN tuttuğu pozisyonların ileri 5 / 20 g net getirisi, 802'nin 24 özelliğiyle (funding, momentum, oynaklık, OI, yaş, mum yolu...) ayırt edilemiyor (IC ≈ 0, yön yıldan
+yıla değişiyor). Bot seçimini zaten bu bilgilerle yaptığı için, seçilen kümenin içinde kalan farklar gürültü. 800-877'nin para getirmemesinin kök nedeni bu: öğrenilecek sinyal yok.
+Yeni ML denemesi ancak YENİ bilgi kaynağıyla (likidasyon, borsa dışı veri) anlamlı.
