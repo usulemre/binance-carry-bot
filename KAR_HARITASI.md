@@ -10019,3 +10019,9 @@ bariyer → stop), yalnız BTC ve ETH, olay anı özellikleri 879 ile aynı. Eti
 boşluk), test 2022-01 → 2026-11 (makalenin 5 çeyreği yerine ~5 yıl). İşlem: olay anında sinyal varsa ve açık pozisyon yoksa gir, ilk bariyerde çık.
 Model sapması: ResNet-LSTM yerine **A: HistGB** (makalede XGBoost bu kurguda zayıftı) · **B: MLP** (sklearn, 2 gizli katman 64 / 32, erken durdurma, tohum 881).
 Rapor: makalenin dönemi (2022-04 → 2023-06) ayrıca. **GEÇER:** BTC + ETH eşit ağırlık, maliyet sonrası 2022-2026'nın en az 4 / 5 yılında > 0 VE Sharpe > 1 VE maks düşüş > −%40. Aksi RED.
+**SONUÇ 881 (`arastirma_m881_uclu_bariyer.py`; 10.755 CUSUM olayı (BTC 4.342 · ETH 6.413), etiket yukarı %50,4, belirsiz bar %0,7): İKİ MODEL DE RED — makaleyi tekrarlamıyor.**
+A HistGB: 2.127 işlem, kazanan %50, ort −0,13 % (maliyet dahil) · BTC+ETH 2022-01 → 2026-11 Sh −1,19, toplam −78 %, dd −80 · yıllar 2022 −16 · 2023 −8 · 2024 −37 · 2025 −32 · 2026 −34 ·
+makalenin dönemi (2022-04 → 2023-06) Sh −0,35, −14 %. B MLP: 687 işlem, kazanan %48, ort −0,20 % · Sh −0,87, toplam −53 %, dd −58 · artı yıl 1 / 5 · makale dönemi Sh −1,15, −28 %.
+Okuma: kazanma oranı %48-50 → CUSUM olaylarında bariyer yönü öngörülemiyor (879'un 1 sa öngörüsü olay örneklemesinde kayboluyor). Makalenin ETH %91,6 / Sh 1,42 sonucu bu veri / özellik /
+modellerle tekrarlanmadı; muhtemel nedenler: ResNet-LSTM ve makalenin özellik modülü (BTC'de "olmadan pozitiften negatife" diyor), tick verisi, 5 çeyreklik kısa ve ayı ağırlıklı test,
+duyarlılık analizinde sonradan seçilmiş ayarlar. Aile kapanır.
