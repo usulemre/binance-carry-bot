@@ -9957,3 +9957,9 @@ Yeni mekanizma (projede yok): g33'e `MOM_AGIR` (vars. 0 = kapalı, eski davranı
 Kollar: **W50: ×0,5** · **W0: ×0** (motor ayarı MOM_AGIR=0,000001; 0 = kapalı olduğu için) (riskli long'a para yok, yerine kimse girmez — "yerine-gelen" hipotezinin doğrudan testi). P3T2 ENV, iki hiza, `/tmp/m877`.
 Parite: MOM_AGIR değişikliği sonrası ayarsız koşu taban `/tmp/m783s` E serisiyle BİREBİR olmalı (fark 0); tutmazsa sonuç sayılmaz.
 **Ölçüt (704 §4, 2022-01 → 2026-09):** eşit risk ≥ taban + 8 VE Sharpe 2022-24 ve 2025+ tabandan düşük değil VE maks düşüş tabandan en çok 1 puan derin. Geçen → izleme (bot değişmez).
+**SONUÇ 877 (`arastirma_m877_ml_agirlik.py`; 6 motor koşusu rc 0; PARİTE: MOM_AGIR eklenmiş g33 ayarsız = taban, fark 0,00 ✓): İKİ KOL DA RED. Bot DEĞİŞMEDİ.**
+2022-01 → 2026-09 (×1,15): taban Sh 3,68 · dd −15,2 · eşit risk 161,2 | W50 3,66 · −15,3 · 161,2 (+0,1) | W0 3,64 · −15,4 · 147,3 (−13,8). Eki → 9 Ara: −18,7 / −18,9 / −19,3.
+İleri 16 Kas → 9 Ara: −8,58 / −8,85 / −9,30.
+Okuma: yerine kimse girmeden (W0) bile işaretli coinlere para koymamak kitabı iyileştirmiyor → "yerine-gelen" hipotezi YANLIŞ; işaretli coinler (DÜZELTME: 802 vetosu sıçrama
+olasılığı EN DÜŞÜK %10'u işaretler — "ölü" long adayları; ön kayıttaki "en riskli" ifadesi gevşek) ortalamada kitaba zarar ETTİRMİYOR. Modelin AUC'si gerçek ama para değeri ≈ 0.
+ML ailesi (389 / 390 / 800-806 / 876 / 877) kapanır. g33 MOM_AGIR varsayılan kapalı kalır (zararsız, parite 0).
