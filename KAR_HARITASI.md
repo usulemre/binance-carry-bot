@@ -10050,3 +10050,8 @@ Tanım: bot o gün LONG ve coinin geçmiş getirisi 1 g ≥ %15, VEYA 3 g ≥ %2
 Kıyas: botun TÜM long'larının aynı ölçüsü.
 HÜKÜM (2022-01 → 2026-09, Eki-Ara 2026 motive edici pencere hariç): "short kazanırdı" ancak grup ortalaması < −%0,2 VE t < −2 VE 5 yılın ≥ 4'ünde negatif ise.
 Bu sağlanırsa motor kolu (pompa long'unu shorta çevir) ayrıca ön kayıtla test edilir; sağlanmazsa fikir kapanır. Eki-Ara 2026 ayrı raporlanır.
+**SONUÇ 883 (`arastirma_m883_pompa_long.py`): GÖZLEM YALNIZ EKİ-ARA 2026'DA DOĞRU; 2020 → 2026-09 TERSİ → "short kazanırdı" RED (9/9 hücre).**
+Pompalanmış coindeki bot long'ları (2020-01 → 2026-09), ileri 7 gün net: 1g≥%15 ort +%3,71 · 3g≥%25 +%3,71 (t 3,41) · 7g≥%40 +%3,31 (t 2,01) — TÜM long'lar +%1,55. Yani pompa long'u ortalamada botun ortalamasından İYİ.
+Ama medyan hep negatif (−%3,5..−4,2) ve kazanan oranı %42-45: çoğu küçük kaybeder, azınlık çok büyük kazanır (pompa devam eder). Shortlamak = sık küçük kazanç + nadir dev kayıp. Kullanıcının "hep kaybettirdi" algısı medyanı görüyor, ortalamayı değil.
+Yıllar: 7 yılın yalnız 1'i negatif (2022). Eki-Ara 2026: ileri 7 g −%15,3 / −%12,7 / −%17,9 (TÜM long −%7,4) — gözlem bu pencerede doğru, ama bu pencere ön kayıtla hariç ve tam da UCELE/383'ün geçmişte yakaladığı rejime özgü durum.
+Not: "yıl x/5" etiketi script'te 7 yıl üzerinden sayıyor (2020-2026); hüküm değişmez. Motor kolu açılmıyor; fikir kapanır. Ocak başı kontrolünde Eki-Ara rejiminin sürüp sürmediğine bakılacak.
