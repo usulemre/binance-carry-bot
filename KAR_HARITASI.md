@@ -9990,3 +9990,9 @@ BTC 1 sa ve 24 sa getirisi. Hedef: t → t+1 sa getirisinin işareti. Model: His
 İşlem: her saat p > 0,52 → long, p < 0,48 → short, aksi düz; sembol başı eşit ağırlık; maliyet 5 bp / taraf her pozisyon değişiminde (alıcı ücreti), funding yok sayılır.
 Dönem 2022-01 → 2026-09 (Eki-Kas 2026 ayrı). **GEÇER:** örnek dışı isabet ≥ %51,5 VE maliyet sonrası yıllık getiri 2022-2026'nın en az 4 / 5 yılında > 0 VE maliyet sonrası Sharpe > 1.
 Geçen → ileri kâğıt izleme (870 gibi); aksi RED.
+**SONUÇ 879 (`arastirma_m879_saatlik_yon.py`; 401 / 415 aylık dosya (eksikler listeleme öncesi), 291.139 saat-sembol, yıllık yürüyen): RED — tahmin GERÇEK, maliyet öldürüyor.**
+Örnek dışı isabet 2022-01 → 2026-09 **%53,35** (yıllık %53,32 / 54,18 / 53,90 / 52,66 / 52,45; işlem yapılan saatlerde %54,12, pozisyon oranı %78) → yön öngörüsü istatistikte çok güçlü.
+MALİYET ÖNCESİ Sharpe 1,58 · yıllar 2022 +121 · 2023 +68 · 2024 +339 · 2025 +66 · 2026 −18 % · Eki-Kas 2026 −14,9.
+MALİYET SONRASI (5 bp / taraf, sembol başı günde 11,9 pozisyon değişimi): Sharpe −4,52 · her yıl ≈ −%80-92. Eşik ölçütü ✓, artı yıl 0 / 5 ✗, Sharpe ✗.
+Okuma: saatlik getirinin işareti %53 öngörülebilir ama saat başı ortalama hareket küçük; kenar işlem başına ≈ 1-2 bp, maliyet 10 bp gidiş-dönüş. Yapıcı (maker) ücretle bile
+(2 bp / taraf) günde ~12 değişim yıllık maliyeti brüt kazancın üstünde tutar. 2026'da brüt bile eksi (öngörü zayıflıyor). Düşük devirli bir tasarım ayrı ön kayıt ister.
