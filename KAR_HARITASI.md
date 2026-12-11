@@ -9915,3 +9915,8 @@ Parametreler literatürden SABİT, hiç ayar yok: (1) al-tut · (2) 200 g ortala
 (4) RSI(14) < 30 al, > 70 sat (yalnız long). BTC ve ETH, günlük kapanış, sinyal t kapanışı → pozisyon t+1, 10 bp / işlem, nakitte getiri 0, kaldıraç yok.
 Dönem 2020-07-19 → 2026-12-09 (carry ile aynı); ayrıca Eki → 9 Ara 2026. Kıyas: carry P3T2 ×1,15 (m783s).
 Bu bir KIYAS ölçümüdür: hiçbir kural doğrudan bota alınmaz; bir kural carry'yi eşit riskte geçse bile ancak 870 gibi önceden yazılmış ileri izlemeyle değerlendirilir.
+**SONUÇ 874 (`arastirma_m874_basit_kurallar.py`; 2020-07-19 → 2026-12-09):** yıllık · Sharpe · maks düşüş · Eki → 9 Ara 2026
+carry P3T2 ×1,15: 285,2 % · 3,90 · −25,1 · −18,7 | BTC al-tut 30,5 · 0,75 · −76,7 · −39,7 | BTC 200 g 37,1 · 0,95 · −64,1 · −14,6 | BTC 50/200 22,8 · 0,68 · −63,7 · −45,6 |
+BTC RSI −4,4 · 0,07 · −50,4 · −29,5 | ETH al-tut 33,7 · 0,76 · −79,4 · −43,8 | ETH 200 g 62,8 · 1,12 · −59,7 · −20,9 | ETH 50/200 34,4 · 0,79 · −68,6 · −38,1 | ETH RSI −7,6 · 0,04 · −61,5 · −26,5.
+Okuma: hiçbir ders kitabı kuralı carry'ye yaklaşmıyor (Sharpe ≤ 1,12 vs 3,90; düşüşler −50 … −79 vs −25). Eki-Ara 2026'da HEPSİ eksi (−14,6 … −45,6); carry −18,7 ortada.
+Bu dönemi kâra çeviren basit kural yok. Ayar DEĞİŞMEDİ.
