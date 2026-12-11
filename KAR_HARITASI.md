@@ -10066,3 +10066,9 @@ Taban P3T2 (2022-01 → 2026-09): Sh 3,68 (3,19 / 4,42) · dd −15,2 · eşit r
 P60 (24 sa ≥ %60 long yok): Sh 3,68 · eşit risk 156,0 (−5,2) · dd −15,5 · 25:303 26:290 · Eki→9 Ara −15,5 (+3,2) → RED.
 P100 (7 g ≥ %100 long yok): Sh 3,61 (3,39 / 3,96) · eşit risk 139,6 (−21,6) · 23:435 24:167 ama 25:258 26:166 · Eki→9 Ara −14,5 (+4,2) → RED.
 Okuma: kullanıcının gözlemi Eki-Ara'da doğru (3-4 puan kurtarırdı), ama 2025-26'nın pompa devam eden coinlerindeki kazancı (ALPACA, FLOKI, AKE Eyl/Kas öncesi) daha fazla götürüyor. UCELE kapalı kalır. Ocak başı kontrolünde P100'ün Ara sonucu ayrıca izlenecek.
+
+## MADDE 885 — ÖN KAYIT: Hyperliquid HLP kasası ikinci kitap olarak (ayarsız; turnuva tuzağı yok)
+Veri: api.hyperliquid.xyz vaultDetails (HLP 0xdfc2…f303), allTime accountValue + pnl geçmişi, 2023-05 → 2026-12-11 (seyrek noktalar). Getiri = Δpnl / önceki hesap değeri (yatır/çek etkisinden arınık).
+Kıyas: carry taban (P3T2 ×1,15, /tmp/m783s) AYNI aralıklara toplanır. Raporlanır: HLP yıllık getiri, aralık Sharpe'ı, en büyük dd, carry ile korelasyon, Eki-Ara 2026 ikisinin sonucu.
+Karışım tek ve sabit: %80 carry / %20 HLP (yeniden dengeleme her aralıkta). Ayar taraması YOK.
+HÜKÜM (2023-06 → 2026-09, Eki-Ara 2026 hariç): "aday" ancak korelasyon < 0,3 VE karışım Sharpe ≥ carry Sharpe VE karışım dd carry dd'den kötü değil. Aday çıkarsa bile para hareketi/erişim riski (zincir üstü, kasa olayları) ayrıca kullanıcıyla konuşulur; bota bağlanmaz.
