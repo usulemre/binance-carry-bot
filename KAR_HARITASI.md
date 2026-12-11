@@ -10072,3 +10072,8 @@ Veri: api.hyperliquid.xyz vaultDetails (HLP 0xdfc2…f303), allTime accountValue
 Kıyas: carry taban (P3T2 ×1,15, /tmp/m783s) AYNI aralıklara toplanır. Raporlanır: HLP yıllık getiri, aralık Sharpe'ı, en büyük dd, carry ile korelasyon, Eki-Ara 2026 ikisinin sonucu.
 Karışım tek ve sabit: %80 carry / %20 HLP (yeniden dengeleme her aralıkta). Ayar taraması YOK.
 HÜKÜM (2023-06 → 2026-09, Eki-Ara 2026 hariç): "aday" ancak korelasyon < 0,3 VE karışım Sharpe ≥ carry Sharpe VE karışım dd carry dd'den kötü değil. Aday çıkarsa bile para hareketi/erişim riski (zincir üstü, kasa olayları) ayrıca kullanıcıyla konuşulur; bota bağlanmaz.
+**SONUÇ 885 (`arastirma_m885_hlp.py`): ÖLÇÜTE GÖRE ADAY — ama katkı küçük ve çekinceler büyük.**
+HLP 99 nokta, aralık medyan 14 g (2023-06 → 2026-12-11). Pencere 2023-06 → 2026-09 (92 aralık):
+carry taban yıllık +%352 · Sh 3,79 · dd −%11,1 | HLP yıllık +%36 · Sh 2,20 · dd −%5,8 | %80/%20 yıllık +%262 · Sh 3,96 · dd −%8,8. Korelasyon +0,02.
+Eki 2026 → 11 Ara: carry −%18,7 · HLP +%1,7 · karışım −%14,8. HLP yıllar: 23:+20,9 24:+79,1 25:+19,0 26:+9,9 (azalıyor; kasa APR bugün %4,3).
+ÇEKİNCELER: (1) dd iyileşmesinin çoğu riskin %20 azalmasından — %20 nakit de dd'yi ≈ −8,9'a indirir; HLP'nin gerçek katkısı Sh +0,17. (2) 14 günlük aralık kasa içi sert düşüşleri gizler (ör. Mar 2025 JELLY olayı). (3) Zincir üstü, ayrı platform, para transferi kullanıcının elle kararı; erişim/yasal durum kullanıcıca doğrulanmalı. Bota bağlanmaz.
