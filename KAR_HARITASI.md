@@ -9949,3 +9949,11 @@ Eki → 9 Ara: taban −18,7 · yıllık ML −12,8 · D1 −18,6 · D2 −19,0.
 Okuma: daha iyi tahmin ≠ daha çok para. Vetonun parası "kötü coini elemek"ten değil "yerine gelen coin"den belirleniyor (805 / 806 dersi); AUC +0,03-0,05 bu dengeyi değiştirmiyor.
 Sık eğitim, yıllık modelin bu rejimdeki avantajını da (−12,8) yok etti → o avantaj büyük ihtimalle tesadüf / yıllık modelin eski veriye takılı kalmasının yan etkisiydi.
 802 %10 izleme kolu değişmeden sürer (önceden kayıtlı); ML vetosu ailesi (389 / 390 / 800 / 801 / 802 / 804 / 806 / 876) motorda para getirmiyor.
+
+## Madde 877 ÖN KAYIT (2026-12-11, sonuçlar görülmeden; kullanıcı: "başka yollar dene") — ML PUANIYLA ELEME DEĞİL AĞIRLIK (yerine-gelen etkisini kaldırmak)
+Teşhis (805 / 806 / 876): model riskli long adayını iyi tanıyor (haftalık AUC 0,71-0,76) ama veto adayı ELEDİĞİ için sıradaki (çoğu zaman kötü) coin giriyor → kazanç sıfırlanıyor.
+Yeni mekanizma (projede yok): g33'e `MOM_AGIR` (vars. 0 = kapalı, eski davranış). > 0 iken MOM vetosu UYGULANMAZ; bunun yerine V ≤ MOM_Q olan LONG bacakların ağırlığı MOM_AGIR ile
+çarpılır, long tarafı toplamı korunur (diğer long'lar orantılı büyür; YENİ aday girmez) — 632 ARALIK_AG kalıbı. Puan: 876 D1 haftalık model (`/tmp/m876/veto_D1.pkl`), MOM_Q 0,05 (en riskli %10).
+Kollar: **W50: ×0,5** · **W0: ×0** (motor ayarı MOM_AGIR=0,000001; 0 = kapalı olduğu için) (riskli long'a para yok, yerine kimse girmez — "yerine-gelen" hipotezinin doğrudan testi). P3T2 ENV, iki hiza, `/tmp/m877`.
+Parite: MOM_AGIR değişikliği sonrası ayarsız koşu taban `/tmp/m783s` E serisiyle BİREBİR olmalı (fark 0); tutmazsa sonuç sayılmaz.
+**Ölçüt (704 §4, 2022-01 → 2026-09):** eşit risk ≥ taban + 8 VE Sharpe 2022-24 ve 2025+ tabandan düşük değil VE maks düşüş tabandan en çok 1 puan derin. Geçen → izleme (bot değişmez).

@@ -228,6 +228,7 @@ UCELE=float(os.environ.get("UCELE","0"))   # 0=kapali. >=UCELE pump long adayi O
 # MADDE 448: UCELE_TARAF=long -> yalniz pompa-long elemesi (cokmus coin short adayi KALIR). Bos/iki -> parite.
 UCELE_TARAF=os.environ.get("UCELE_TARAF","iki").strip()
 MOM_Q=float(os.environ.get('MOM_Q','0'))   # madde 383: 0 = kapali
+MOM_AGIR=float(os.environ.get('MOM_AGIR','0'))   # madde 877: >0 -> MOM vetosu yerine riskli LONG agirlik carpani (0 = kapali, eski davranis)
 _MOMV=None
 if MOM_Q>0:
     import pickle as _pk5
@@ -649,7 +650,7 @@ def _bt2g(bas,n,olcut=None,tp=None):
                     g=g&~(_pump&(_sr<_med))
                 else:
                     g=g&~(_pump&(_sr<_med))&~(_dump&(_sr>_med))
-            if _MOMV is not None:
+            if _MOMV is not None and MOM_AGIR<=0:
                 # MADDE 383: COK UFUKLU MOMENTUM VETOSU (madde 381: kriptoda
                 # kesitsel olarak yukselen yukselmeye devam ediyor, OOS).
                 # Momentumun ust MOM_Q diliminde olan coin SHORT adayi,
@@ -892,6 +893,13 @@ def _bt2g(bas,n,olcut=None,tp=None):
                     _ms=(y<0)&_ARV[i]
                     if _ms.any() and (~_ms&(y<0)).any():
                         _top=-y[y<0].sum(); y=np.where(_ms,y*ARALIK_AG,y); y=np.where(y<0,y*_top/(-y[y<0].sum()),y); _ARS[0]+=1
+                if _MOMV is not None and MOM_AGIR>0:
+                    # MADDE 877: ML PUANI AGIRLIGI (383 vetosunun yerine). V<=MOM_Q olan LONG bacak agirligi MOM_AGIR ile carpilir,
+                    # long tarafi toplami korunur (digerleri orantili buyur). Eleme YOK -> yerine yeni aday girmez.
+                    _mv=_MOMV[i]; _ml=(y>0)&np.isfinite(_mv)&(_mv<=MOM_Q)
+                    if _ml.any() and (~_ml&(y>0)).any():
+                        _tl=y[y>0].sum(); y=np.where(_ml,y*MOM_AGIR,y)
+                        if y[y>0].sum()>0: y=np.where(y>0,y*_tl/y[y>0].sum(),y)
                 if TARAF_S!=0.5:
                     # MADDE 566: brut sabit, short tarafin payi TARAF_S (long 1-TARAF_S). Dolar notrlugu BILEREK bozulur.
                     y=np.where(y>0,y*(1-TARAF_S)/0.5,np.where(y<0,y*TARAF_S/0.5,y))
