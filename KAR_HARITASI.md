@@ -10009,3 +10009,13 @@ H24: isabet %50,02 (yazı-tura) · değişim 0,61 · maliyet öncesi Sharpe −0
 Kıyas aynı dönem: BTC al-tut Sh 0,50 · BTC 200 g 0,96 · ETH al-tut 0,25 · ETH 200 g 0,64.
 Okuma: öngörü 1 saatlik ufukta yoğun (mikro yapı: kısa vadeli ters dönüş / alış-satış sıçraması); ufuk uzadıkça isabet %50'ye iniyor ve 4 sa'de MALİYET ÖNCESİ bile para yok
 (%52 isabet ama kayıplar kazançlardan büyük). Düşük devirli tasarım kenarı korumuyor → saatlik yön ailesi kapanır.
+
+## Madde 881 ÖN KAYIT (2026-12-11, sonuçlar görülmeden; kullanıcı: "üçlü bariyer dene") — CUSUM %2 + ÜÇLÜ BARİYER (Grądzki, Wójcik, Lessmann 2025, Financial Innovation 11:136)
+Makale (d-nb.info tam metin): Binance BTC / ETH 2018-01 → 2023-06, örnek dışı yalnız 5 çeyrek (2022 Ç2 → 2023 Ç2, 456 g, ayı piyasası; al-tut BTC −%34, ETH −%44); CUSUM %2 ana ayar;
+statik simetrik bariyer %2,5 (en sık aralıklar); dikey bariyer 24 periyot; p(yukarı) > %60 long, < %40 short, tek pozisyon, tüm sermaye; maliyet %0,1 açılış + %0,1 kapanış, kayma yok.
+En iyi: ResNet-LSTM — ETH yıllık net %91,6 / Sh 1,42; BTC %20,4 / Sh 0,51. En iyi duyarlılık çiftleri sonradan seçilmiş (seçim etkisi); next-bar etiketiyle 210 deneyin 29'u kârlı (879 ile tutarlı).
+Bizim test (makaleden SIKI): makalenin ANA ayarları DEĞİŞMEDEN (CUSUM %2 · bariyer ±%2,5 · dikey 24 sa · %60 / %40 · %0,1 / taraf), 1 sa kline (879 verisi, H / L ile bariyer; aynı barda iki
+bariyer → stop), yalnız BTC ve ETH, olay anı özellikleri 879 ile aynı. Etiket: üst bariyer önce → 1, alt önce → 0, dikey → getirinin işareti. Yürüyen: yıllık (Y için eğitim ≤ Y−1, etiket süresi kadar
+boşluk), test 2022-01 → 2026-11 (makalenin 5 çeyreği yerine ~5 yıl). İşlem: olay anında sinyal varsa ve açık pozisyon yoksa gir, ilk bariyerde çık.
+Model sapması: ResNet-LSTM yerine **A: HistGB** (makalede XGBoost bu kurguda zayıftı) · **B: MLP** (sklearn, 2 gizli katman 64 / 32, erken durdurma, tohum 881).
+Rapor: makalenin dönemi (2022-04 → 2023-06) ayrıca. **GEÇER:** BTC + ETH eşit ağırlık, maliyet sonrası 2022-2026'nın en az 4 / 5 yılında > 0 VE Sharpe > 1 VE maks düşüş > −%40. Aksi RED.
