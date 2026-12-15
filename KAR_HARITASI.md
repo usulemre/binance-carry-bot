@@ -10081,3 +10081,10 @@ Eki 2026 → 11 Ara: carry −%18,7 · HLP +%1,7 · karışım −%14,8. HLP yı
 ## MADDE 886 — GERÇEK PARA BOYUTU ÖLÇÜMÜ (karar değil; `arastirma_m886_boyut.py`, 2020-07 → 2026-12-09)
 Ölçek ×1,15 (bugün): gerçek en büyük düşüş −%25,1 · 1 yılda düşüş tipik −%13,9, %5 −%21,5, %1 −%26,7. ×1,00: −%22,1 / −12,1 / −18,3 / −22,5. ×0,75: −%16,9 / −9,2 / −14,0 / −16,9. ×0,50: −%11,5 / −6,1 / −9,5 / −11,7.
 Plan kuralı (madde 868): backtest iyimser olabilir; akademik funding faktörü dd −%35. Gerçek para = katlanılabilir en büyük kayıp ÷ 0,35 (×1,15'te). Zamanlanmış kontroller kuruldu: 2027-01-02, 01-25, 03-24 (bu oturuma geri döner).
+
+## MADDE 887 — ÖN KAYIT: Kronos (hazır eğitilmiş mum modeli, AAAI 2026) sıfır ayarla (kullanıcı: "test et")
+Model: NeoQuasar/Kronos-small + Kronos-Tokenizer-base, kod shiyu-coder/Kronos. Ayar YOK, README varsayılanları: T 1,0 · top_p 0,9 · max_context 512 · geçmiş 400 sa · tahmin 24 sa. sample_count 5 (kodun iç varsayılanı), örnek ortalaması.
+Veri: BTC + ETH 1 sa (/home/claude/is/saatlik; open/high/low/close/volume/amount=quote hacim). Her gün 00:00 UTC karar: tahmini 24 sa sonraki kapanış > şimdiki → LONG, değilse SHORT; 24 sa tut. Maliyet %0,1/taraf, yalnız yön değişince (dönüş 2 taraf). BTC+ETH eşit ağırlık.
+SIZINTI: Kronos'un ön eğitim verisi 2025'e kadar olabilir → 2024-2025 yalnız BİLGİ. KARAR DÖNEMİ 2026-01-01 → 2026-11-30.
+Kıyas: aynı kuralla "dünkü yön" (naif momentum) ve al-tut.
+HÜKÜM: 2026'da Sharpe > 1 VE toplam > 0 VE naif momentumdan iyi → ileri kağıt izleme; değilse RED. Ayrıca rapor: isabet oranı, IC (tahmin getirisi vs gerçekleşen).
