@@ -10088,3 +10088,4 @@ Veri: BTC + ETH 1 sa (/home/claude/is/saatlik; open/high/low/close/volume/amount
 SIZINTI: Kronos'un ön eğitim verisi 2025'e kadar olabilir → 2024-2025 yalnız BİLGİ. KARAR DÖNEMİ 2026-01-01 → 2026-11-30.
 Kıyas: aynı kuralla "dünkü yön" (naif momentum) ve al-tut.
 HÜKÜM: 2026'da Sharpe > 1 VE toplam > 0 VE naif momentumdan iyi → ileri kağıt izleme; değilse RED. Ayrıca rapor: isabet oranı, IC (tahmin getirisi vs gerçekleşen).
+887 SAPMA (sonuç görülmeden, hız ölçümü sonrası): işlemcide tahmin başına ≈ 17 s (5 örnek × 24 adım). 2024-2025 BİLGİ dönemi hesaplanmıyor (≈ 7 sa); yalnız KARAR dönemi 2026-01-01 → 2026-11-29 (≈ 666 tahmin, ≈ 3 sa). Ayarlar değişmedi.
