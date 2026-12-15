@@ -74,7 +74,8 @@ def analiz(d):
             y = x[a:b]; print(f"  {per:28s} Sharpe {sh(y):+.2f} · toplam {((1 + y).prod() - 1) * 100:+.1f}%")
     for per, a, b in (("2024-25", "2024", "2025"), ("2026", "2026-01", "2026-11")):
         x = D.set_index("g")[a:b]
-        ic = x.groupby("sem").apply(lambda v: v.tah.corr(v.ger, method="spearman"))
+        if x.empty: continue
+        ic = x.groupby("sem").apply(lambda v: v.tah.corr(v.ger, method="spearman")).astype(float)
         print(f"Kronos {per}: isabet %{(np.sign(x.tah) == np.sign(x.ger)).mean() * 100:.1f} · IC " + " ".join(f"{k[:3]} {v:+.3f}" for k, v in ic.items()))
     k26, m26 = G["KRONOS"]["2026-01":"2026-11"], G["dünkü yön"]["2026-01":"2026-11"]
     ok = sh(k26) > 1 and (1 + k26).prod() > 1 and sh(k26) > sh(m26)

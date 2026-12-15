@@ -10089,3 +10089,6 @@ SIZINTI: Kronos'un ön eğitim verisi 2025'e kadar olabilir → 2024-2025 yalnı
 Kıyas: aynı kuralla "dünkü yön" (naif momentum) ve al-tut.
 HÜKÜM: 2026'da Sharpe > 1 VE toplam > 0 VE naif momentumdan iyi → ileri kağıt izleme; değilse RED. Ayrıca rapor: isabet oranı, IC (tahmin getirisi vs gerçekleşen).
 887 SAPMA (sonuç görülmeden, hız ölçümü sonrası): işlemcide tahmin başına ≈ 17 s (5 örnek × 24 adım). 2024-2025 BİLGİ dönemi hesaplanmıyor (≈ 7 sa); yalnız KARAR dönemi 2026-01-01 → 2026-11-29 (≈ 666 tahmin, ≈ 3 sa). Ayarlar değişmedi.
+**SONUÇ 887 (`arastirma_m887_kronos.py`, /tmp/m887): RED (kısmi veri, ama hüküm fiilen kesin).** Koşu 2 sa ortam sınırında durdu: 666 tahminin 448'i (2026-01-01 → 2026-08-12) tamam; yeniden başlatılmadı.
+2026-01 → 08-12: Kronos Sharpe −1,76 · toplam −%45,0 | dünkü yön −0,29 · −%14,4 | al-tut −0,71 · −%26,6. İsabet %47,5 (yazı-turanın altında), IC BTC −0,035 · ETH −0,013.
+Toplamın tüm dönemde > 0 olması için kalan 3,5 ayda ≈ +%82 gerekir; Sharpe > 1 pratikte imkânsız. Makalenin RankIC iddiası (kesitsel, maliyetsiz) BTC/ETH günlük yönde maliyetle karşılık bulmuyor. Aile: hazır tahmin modelleri (879-882 + 887) kapalı.
