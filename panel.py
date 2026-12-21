@@ -2867,21 +2867,22 @@ async function islDevam(){   // 1. adım -> onay ekranı (sunucu önizlemesi)
 // MADDE 862: ALIM PARÇALARI — aynı coine farklı fiyatlardan yapılan her alım ayrı satır: kendi girişi, adedi, canlı K/Z'si, kendi Sat düğmesi.
 // Binance coin başına tek pozisyon tutar; parçaları kapı dolum geçmişinden kurar (azaltmalar: panelden seçilen parça, yoksa en eski).
 const parcaIsaret = s => (AS_F[s] > 0) ? AS_F[s] : (ISL && ISL.poz && ISL.poz.isaret) || null;
-const parcaKz = (x, m) => m > 0 && x.fiyat > 0 ? x.adet * (m - x.fiyat) : null;
+// madde 931b: parça K/Z'si pozisyonun ORTALAMA girişine göre (Binance gerçekleşen K/Z'yi böyle yazar; kullanıcı isteği 21 Ara)
+const parcaGiris = x => { const g = ISL && ISL.poz && ISL.poz.pozisyon && +ISL.poz.pozisyon.giris; return g > 0 ? g : x.fiyat; };
+const parcaKz = (x, m) => m > 0 && parcaGiris(x) > 0 ? x.adet * (m - parcaGiris(x)) : null;
 const parcaZaman = t => t ? new Date(t).toLocaleString("tr-TR", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) : "eski";
 function parcaKzHtml(x, m){
   const k = parcaKz(x, m); if (k == null) return "—";
-  const yz = k / (Math.abs(x.adet) * x.fiyat) * 100;
+  const yz = k / (Math.abs(x.adet) * parcaGiris(x)) * 100;
   return `<b>${k>=0?"▲":"▼"}\u00a0${isaretli(k)}</b><span>${(yz>=0?"+":"")}${yz.toFixed(1).replace(".",",")}%</span>`;
 }
 function islParcaHtml(){
   const L = ISL && ISL.poz && ISL.poz.parcalar; if (!L || L.length < 2) return "";
   const m = parcaIsaret(ISL.s), top = Math.abs(L.reduce((a,x)=>a + x.adet, 0)) || 1;
-  const enIyi = Math.max(...L.map(x=>parcaKz(x, m) ?? -Infinity));
-  return `<div class="ibas">Alımların <span class="k">· ${L.length} parça, her biri ayrı satılabilir</span></div><div class="iprl">${L.map((x,i)=>{
+  return `<div class="ibas">Alımların <span class="k">· ${L.length} parça, her biri ayrı satılabilir · K/Z ortalama girişe (${piyFiyat(parcaGiris(L[0]))}) göre</span></div><div class="iprl">${L.map((x,i)=>{
     const k = parcaKz(x, m), uz = x.adet > 0, w = Math.max(3, Math.abs(x.adet) / top * 100);
     return `<div class="ipr ${k==null?"":sinif(k)}"><div class="iprn">${i+1}</div>
-      <div class="iprm"><div class="iprt">${x.eski ? "önceki alımlar" : parcaZaman(x.t)}${k!=null && k === enIyi && L.length > 2 ? ` <span class="iprr">en kârlı</span>` : ""}</div>
+      <div class="iprm"><div class="iprt">${x.eski ? "önceki alımlar" : parcaZaman(x.t)}</div>
         <div class="k2">${elleAdet(x.adet)} adet @ <b>${piyFiyat(x.fiyat)}</b></div><div class="iprb"><span style="width:${w.toFixed(0)}%"></span></div></div>
         <button class="iprtp" onclick="islParcaTpslAc('${ea(x.id)}')" aria-label="${i+1}. alımın TP ve stop'u">${x.tp||x.sl
           ? `${x.tp?`<span class="art">TP ${piyFiyat(x.tp)}</span>`:""}${x.sl?`<span class="eks">stop ${piyFiyat(x.sl)}</span>`:`<span class="uyr">stop yok</span>`}<i>düzenle</i>`
@@ -2905,14 +2906,14 @@ function islParcaTpslAc(id){
 function islPdAyar(k, v){ if (!ISL || !ISL.pd) return; ISL.pd[k] = islSayi(v); const t = $("#ipdtah"); if (t) t.innerHTML = islPdTahmin(); }
 function islPdYuzde(k, y){
   const x = islPdParca(); if (!x || !ISL.pd) return; const uz = x.adet > 0, yon = k=="tp" ? 1 : -1;
-  ISL.pd[k] = +(x.fiyat * (1 + yon * (uz?1:-1) * y / 100)).toPrecision(6); islCiz();
+  ISL.pd[k] = +(parcaGiris(x) * (1 + yon * (uz?1:-1) * y / 100)).toPrecision(6); islCiz();
 }
 const islPdParca = () => ISL && ISL.pd && ISL.poz && (ISL.poz.parcalar||[]).find(p=>p.id == ISL.pd.id);
 function islPdTahmin(){
   const x = islPdParca(); if (!x) return ""; const P = ISL.pd, tp = +P.tp, sl = +P.sl, m = parcaIsaret(ISL.s), uz = x.adet > 0, U = [];
   if (tp > 0 && m && (uz ? tp <= m : tp >= m)) U.push(`TP şimdiki fiyatın ${uz?"üstünde":"altında"} olmalı (${piyFiyat(m)}).`);
   if (sl > 0 && m && (uz ? sl >= m : sl <= m)) U.push(`Stop şimdiki fiyatın ${uz?"altında":"üstünde"} olmalı (${piyFiyat(m)}).`);
-  const k = v => x.adet * (v - x.fiyat), yz = v => ((v / x.fiyat - 1) * 100 * (uz?1:-1));
+  const G = parcaGiris(x), k = v => x.adet * (v - G), yz = v => ((v / G - 1) * 100 * (uz?1:-1));
   const sat = (a, v) => `<div><span>${a}</span><b class="${sinif(k(v))}">${k(v)>=0?"▲":"▼"}\u00a0${isaretli(k(v))} <small>${(yz(v)>=0?"+":"")}${yz(v).toFixed(1).replace(".",",")}%</small></b></div>`;
   return `<div class="itg">${tp>0 ? sat("TP'de bu alım", tp) : ""}${sl>0 ? sat("Stop'ta bu alım", sl) : ""}${!(tp>0) && !(sl>0) ? `<div><span>TP ve stop boş</span><b class="k">kaydedersen bu alımınkiler kaldırılır</b></div>` : ""}</div>`
     + U.map(u=>`<p class="iuyr" role="alert">⚠ ${u}</p>`).join("");
@@ -2922,7 +2923,7 @@ function islPdHtml(){
   const L = ISL.poz.parcalar, i = L.indexOf(x) + 1, uz = x.adet > 0, P = ISL.pd;
   const hz = (k, Y) => `<div class="ichip">${Y.map(y=>`<button onclick="islPdYuzde('${k}',${y})">${(k=="tp") == uz ? "+" : "−"}${y}%</button>`).join("")}</div>`;
   return `<div class="ipd" id="ipd"><div class="ipdh"><b>${i}. alım · TP / stop</b><button class="shx" onclick="ISL.pd=null;islCiz()" aria-label="Vazgeç">✕</button></div>
-    <div class="k2">${x.eski ? "önceki alımlar" : parcaZaman(x.t)} · ${elleAdet(x.adet)} adet @ <b>${piyFiyat(x.fiyat)}</b> · yüzdeler bu alımın girişine göre</div>
+    <div class="k2">${x.eski ? "önceki alımlar" : parcaZaman(x.t)} · ${elleAdet(x.adet)} adet @ <b>${piyFiyat(x.fiyat)}</b> · yüzdeler ve K/Z ortalama girişe (${piyFiyat(parcaGiris(x))}) göre</div>
     <label class="ibas" for="ipdtp">TP (kâr al)</label><input id="ipdtp" inputmode="decimal" value="${ea(P.tp)}" oninput="islPdAyar('tp',this.value)" placeholder="boş: TP yok">${hz("tp", [5,10,20,30])}
     <label class="ibas" for="ipdsl">Stop</label><input id="ipdsl" inputmode="decimal" value="${ea(P.sl)}" oninput="islPdAyar('sl',this.value)" placeholder="boş: stop yok">${hz("sl", [3,5,10,20])}
     <div id="ipdtah">${islPdTahmin()}</div>
@@ -2931,7 +2932,7 @@ function islPdHtml(){
 }
 function islPdDevam(){
   const x = islPdParca(); if (!x) return; const P = ISL.pd, i = ISL.poz.parcalar.indexOf(x) + 1, tp = +P.tp || null, sl = +P.sl || null;
-  const ad = v => v ? `${piyFiyat(v)} <span class="${sinif(x.adet * (v - x.fiyat))}">${isaretli(x.adet * (v - x.fiyat))}</span>` : "kaldırılır";
+  const G = parcaGiris(x), ad = v => v ? `${piyFiyat(v)} <span class="${sinif(x.adet * (v - G))}">${isaretli(x.adet * (v - G))}</span>` : "kaldırılır";
   ISL.adim = {tur: "tpsl", baslik: `${ISL.s.replace(/USDT$/,"")} · ${i}. alımın TP / stop'u`,
     satir: [["Alım", `${elleAdet(x.adet)} adet @ ${piyFiyat(x.fiyat)}`], ["TP", ad(tp)], ["Stop", ad(sl)], ["Kapsam", "yalnız bu alım"]],
     not: ["Tetiklenince yalnız bu alımın adedi piyasa fiyatından kapanır."], dugme: "Kaydet", renk: "vurgu", yol: "tpsl",
@@ -2942,10 +2943,10 @@ function islParcaOnay(id){
   const L = ISL && ISL.poz && ISL.poz.parcalar, x = L && L.find(p=>p.id == id); if (!x) return;
   const m = parcaIsaret(ISL.s), k = parcaKz(x, m), i = L.indexOf(x) + 1, uz = x.adet > 0;
   ISL.adim = {tur: "kapat", baslik: `${ISL.s.replace(/USDT$/,"")} · ${i}. alımı ${uz ? "sat" : "kapat"}`,
-    satir: [["Alım", x.eski ? "önceki alımlar" : parcaZaman(x.t)], ["Adet", elleAdet(x.adet)], ["Giriş", piyFiyat(x.fiyat)], ["Şimdi", m ? piyFiyat(m) : "—"],
+    satir: [["Alım", x.eski ? "önceki alımlar" : parcaZaman(x.t)], ["Adet", elleAdet(x.adet)], ["Giriş", `${piyFiyat(x.fiyat)} <span class="k">· ortalama ${piyFiyat(parcaGiris(x))}</span>`], ["Şimdi", m ? piyFiyat(m) : "—"],
             ["Bu alımın K/Z'si", k == null ? "—" : `<span class="${sinif(k)}">≈\u00a0${isaretli(k)}</span>`], ["Fiyat", "piyasa fiyatından"]],
     not: [L.length > 1 ? "Diğer alımların açık kalır; TP / stop kalan adede göre yeniden kurulur." : "Bu son parça: pozisyon tamamen kapanır.",
-          "Binance gerçekleşen K/Z'yi ortalama girişten yazar; rakam burada gördüğünden farklı görünebilir, toplam aynıdır."],
+          "K/Z ortalama girişe göre: Binance'in İşlemler'e yazacağı rakamla aynıdır."],
     dugme: uz ? "Bu alımı sat" : "Bu alımı kapat", renk: "tehlike", yol: "kapat", govde: {sembol: ISL.s, oran: 1, parca: x.id}};
   ISL.msj = null; islCiz();
 }
