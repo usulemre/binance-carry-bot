@@ -1140,7 +1140,7 @@ svg[data-gz]{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-s
 .gcub{position:relative;display:flex;gap:10px;margin-top:28px}.gcub>b{position:absolute;left:0;right:0;height:1px;background:var(--cizgi)}
 .gc{flex:1;position:relative;min-width:0}.gc i{position:absolute;left:12%;right:12%;border-radius:7px;box-sizing:border-box}
 .gc .ge{position:absolute;left:-6px;right:-6px;text-align:center;font-size:11px;font-weight:650;white-space:nowrap}
-.galt{display:flex;gap:10px;margin-top:8px}.galt span{flex:1;text-align:center;font-size:11.5px;color:var(--soluk);min-width:0;white-space:nowrap}.galt .bg{color:var(--yazi)}
+.galt{display:flex;gap:10px;margin-top:8px}.galt span{flex:1;text-align:center;font-size:11.5px;color:var(--soluk);min-width:0;white-space:nowrap}.galt .bg{color:var(--yazi)}.gcub.sik,.galt.sik{gap:3px}.gcub.sik .gc i{left:8%;right:8%;border-radius:4px}.galt.sik span{display:flex;justify-content:center}.galt.sik .bg{justify-content:flex-end}
 .gliste{margin-top:22px}.gs{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--cizgi)}
 .ga{font-size:15px;font-weight:500}.gn{font-size:12px;color:var(--soluk);margin-top:2px}.gv{font-size:15px;font-weight:650}
 .gayr{width:100%;text-align:left;background:none;border:0;color:var(--yazi);font:inherit;font-size:14px;font-weight:600;padding:14px;cursor:pointer}
@@ -1419,8 +1419,13 @@ th{color:var(--soluk);font-weight:500}td.l,th.l{text-align:left}.tablo{overflow-
 .isl .ibtn.geri{flex:0 0 108px;background:var(--kart2);color:var(--yazi)}
 .isl .ibtn.tut::before{content:"";position:absolute;inset:0;width:0;background:rgba(255,255,255,.28);transition:width 0s}.isl .ibtn.tut.dolu::before{width:100%;transition:width .7s linear}
 .dnm{margin-top:12px;padding:6px 12px;border-radius:12px;background:var(--kart2);font-size:13px}.dnm .dnh,.dnm .dnr{display:grid;grid-template-columns:62px 58px minmax(0,1fr) 54px;gap:8px;align-items:center}.dnm .dnh{font-size:11px;color:var(--soluk);padding:4px 0;margin:0}.dnr{padding:7px 0;border-top:1px solid var(--cizgi)}.dna{font-weight:600;line-height:1.2}.dnz{min-width:0}.dnb{position:relative;display:block;height:6px;border-radius:3px;background:var(--cizgi)}.dnb i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--vurgu);border:2px solid var(--kart2)}.dnu{display:flex;justify-content:space-between;font-size:11px;color:var(--soluk);margin-top:3px;gap:4px}.dns{width:54px;height:22px}
-.asg{width:100%;height:auto;display:block;margin:4px 0 6px}.asgt{font-size:11px;fill:var(--soluk)}.asg .asgt{font-variant-numeric:tabular-nums}.asekb{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.asekb h2{margin:0}.asekb b{font-size:20px}.asekd{font-size:14px;font-weight:600;margin-top:2px}.asekd .k{font-weight:400}.asega{display:flex;margin:10px 0 6px}.asega button{flex:1}.aseka{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px}.aseka span{display:block;font-size:12px;color:var(--soluk)}.aseka b{font-size:14px}.kes{display:inline-block;width:16px;border-top:2px dashed var(--soluk);vertical-align:middle}
-.knr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--cizgi);font-size:14px}.knr small{display:block;font-size:12px;color:var(--soluk);font-weight:400;margin-top:1px}.knr>span:last-child{text-align:right;flex:none;font-variant-numeric:tabular-nums}.kn .ash{margin:14px 0 6px}.knaz{opacity:.6}.knn{font-size:12px;line-height:1.4;border-top:1px solid var(--cizgi);padding-top:9px}
+.asg{width:100%;height:auto;display:block;margin:4px 0 6px}.asgt{font-size:11px;fill:var(--soluk)}.kart.kat{padding:0;overflow:hidden}.katb{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 16px;border:0;background:none;color:var(--yazi);font:inherit;font-size:15px;text-align:left;cursor:pointer}.katb small{font-size:12.5px;color:var(--soluk);margin-left:8px}
+.katb>i{flex:none;width:8px;height:8px;border-right:2px solid var(--soluk);border-bottom:2px solid var(--soluk);transform:rotate(45deg);margin:-4px 3px 0 0;transition:transform .18s}.katb.ac>i{transform:rotate(-135deg);margin-top:4px}.katb:focus-visible{outline:2px solid var(--vurgu);outline-offset:-2px}
+.kati{padding:0 16px 16px}.egt{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.02em}.egd{font-size:14px;margin:3px 0 8px}.asg .asgt{font-variant-numeric:tabular-nums}.asega{display:flex;margin:8px 0 14px}.asega button{flex:1}
+.aseka{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}.aseka span{display:block;font-size:12px;color:var(--soluk)}.aseka b{font-size:14px;font-variant-numeric:tabular-nums}
+.knh,.knr{display:grid;grid-template-columns:minmax(0,1fr) 40px 64px;gap:0 10px;align-items:center}.knh{font-size:12px;color:var(--soluk);padding:0 0 6px}.knr+.knh{margin-top:18px}.knh span:nth-child(n+2){text-align:right}.knr{padding:9px 0;border-top:1px solid var(--cizgi);font-size:14px}.knr small{font-size:12px;color:var(--soluk);margin-left:6px;white-space:nowrap}.knr>b,.kny{text-align:right;font-variant-numeric:tabular-nums}
+.knb{grid-row:2;grid-column:1/-1;height:3px;border-radius:2px;background:var(--kart2);margin-top:7px;overflow:hidden}.knb i{display:block;height:100%;border-radius:2px;background:var(--vurgu)}.knaz{opacity:.6}.knn{font-size:12px;line-height:1.4;margin-top:12px}
+.isn{border:1px solid var(--cizgi);border-radius:12px;margin-top:10px;font-size:14px;overflow:hidden}.isn .katb{min-height:44px;padding:0 12px;font-size:14px}.isn>.k{display:block;font-size:12.5px;line-height:1.4;padding:0 12px 11px}
 .pksn{display:block;font-size:12px;font-weight:600;line-height:1.35;margin-top:2px}.sny{color:var(--art)}.snu{color:var(--uyari)}.snk{color:var(--eks)}.isn{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}.isn b{display:block}.isn .k{font-size:12.5px;line-height:1.4;display:block;margin-top:2px}
 .asoz{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.asb{font-size:20px;font-weight:700;margin-top:2px}.asb .k{font-size:12px;font-weight:500}
 .elp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--kart2);font-size:13.5px}.elh{font-weight:700;margin-bottom:6px}.elr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;line-height:1.4}.elr .r{text-align:right}.eld{margin-top:8px}.eld summary{cursor:pointer;color:var(--soluk);font-size:13px;padding:4px 0}
@@ -1799,7 +1804,8 @@ function sinyalSatir(o){ const g = sinyal(o); return g ? `<span class="pksn ${SN
 function sinyalKutu(s){
   const o = PIY[s]; if (!sinyalUygun(o)) return ""; if (!SNY[s] || Date.now() - SNY[s].t > SNY_MS) sinyalYukle(s).then(()=>{ const e = $("#islsny"); if (e && ISL && ISL.s == s) e.innerHTML = sinyalKutu(s); });
   const g = sinyal(o); if (!g) return ""; const [c, ad, kaz, ort] = SNY_G[g.k];
-  return `<div class="isn"><b class="${c}">${ad}</b><span class="k">${g.ek}. Geçmişte böyle açılan shortların %${kaz}'${{60:"ı",64:"ü",68:"i"}[kaz]} 3 gün sonra kârdaydı, ortalama sonuç ${ort ? (ort > 0 ? "+" : "−") + "%" + String(Math.abs(ort)).replace(".",",") : "başa baş"}. Garanti değil.</span></div>`;
+  const ac = KAT.has("sny");
+  return `<div class="isn"><button onclick="katAc('sny')" class="katb ${ac ? "ac" : ""}" aria-expanded="${ac}"><span><b class="${c}">${ad}</b></span><i aria-hidden="true"></i></button>${!ac ? "" : `<span class="k">${g.ek}. Geçmişte böyle açılan shortların %${kaz}'${{60:"ı",64:"ü",68:"i"}[kaz]} 3 gün sonra kârdaydı, ortalama sonuç ${ort ? (ort > 0 ? "+" : "−") + "%" + String(Math.abs(ort)).replace(".",",") : "başa baş"}. Garanti değil.</span>`}</div>`;
 }
 async function sinyalListe(L){   // görünen satırlar; aynı anda en çok 5 istek çifti
   if (sinyalListe.calis) return; const S = L.filter(o=>sinyalUygun(o) && (!SNY[o.s] || Date.now() - SNY[o.s].t > SNY_MS)).map(o=>o.s); if (!S.length) return;
@@ -1906,35 +1912,56 @@ function egriKes(E, G, a){
   const b = Date.parse(G[i].t + "T00:00:00Z"); return [[b, G[i-1].oz], ...E.filter(x=>x[0] > b)];
 }
 function asEgAralik(a){ AS_EGA = a; try { localStorage.setItem("carry_egri_aralik", a); } catch(_){} gzGizle(); const e = $("#as-eg"), A = asGecmisCanliVeri(); if (e && A) e.innerHTML = asEgri(A.egri, A.gunler); }
+// MADDE 940: dokununca açılan bölümler (kapalı başlar, seçim bu cihazda hatırlanır) — Geçmiş kalabalık olmasın.
+const KAT = new Set((()=>{ try { return JSON.parse(localStorage.getItem("carry_kat") || "[]"); } catch(_){ return []; } })());
+function katAc(id){ KAT.has(id) ? KAT.delete(id) : KAT.add(id); try { localStorage.setItem("carry_kat", JSON.stringify([...KAT])); } catch(_){} gzGizle(); ISL ? islCiz() : ciz(); }
+function katBas(id, ad, alt){ const a = KAT.has(id); return `<button class="katb ${a ? "ac" : ""}" onclick="katAc('${id}')" aria-expanded="${a}"><span><b>${ad}</b>${alt ? `<small>${alt}</small>` : ""}</span><i aria-hidden="true"></i></button>`; }
+// tek yönlü (monoton) yumuşatma: çizgi noktaların dışına taşmaz, olmayan tepe / dip üretmez
+function yumusak(P){
+  const n = P.length; if (n < 3) return P.map((p,i)=>`${i?"L":"M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("");
+  const dx = [], m = [], t = []; for (let i = 0; i < n-1; i++){ dx[i] = Math.max(1e-6, P[i+1][0] - P[i][0]); m[i] = (P[i+1][1] - P[i][1]) / dx[i]; }
+  t[0] = m[0]; t[n-1] = m[n-2];
+  for (let i = 1; i < n-1; i++) t[i] = m[i-1] * m[i] <= 0 ? 0 : 3 * (dx[i-1] + dx[i]) / ((2*dx[i] + dx[i-1]) / m[i-1] + (dx[i] + 2*dx[i-1]) / m[i]);
+  let y = `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+  for (let i = 0; i < n-1; i++){ const h = dx[i] / 3; y += `C${(P[i][0]+h).toFixed(1)} ${(P[i][1]+t[i]*h).toFixed(1)} ${(P[i+1][0]-h).toFixed(1)} ${(P[i+1][1]-t[i+1]*h).toFixed(1)} ${P[i+1][0].toFixed(1)} ${P[i+1][1].toFixed(1)}`; }
+  return y;
+}
 function asEgri(E, G){
-  if (!E || E.length < 2) return `<div class="kart"><h2>Hesap eğrisi</h2><div class="k">Birkaç saat içinde oluşur (özkaynak 5 dk'da bir kaydediliyor).</div></div>`;
   if (!AS_EGL[AS_EGA]) AS_EGA = "tum";
-  const gunS = AS_EGA != "tum", sg = G && G.length ? G[G.length-1].t : "";
+  const bas_ = katBas("egri", "Hesap eğrisi", KAT.has("egri") ? "" : "gün · hafta · ay · tümü");
+  if (!KAT.has("egri")) return `<div class="kart kat">${bas_}</div>`;
+  if (!E || E.length < 2) return `<div class="kart kat">${bas_}<div class="kati k">Birkaç saat içinde oluşur.</div></div>`;
+  const sg = G && G.length ? G[G.length-1].t : "";
   const donAd = {gun: "bugün, 03:00'ten beri", hafta: "son 7 gün", ay: sg ? AYAD[+sg.slice(5,7)-1] : "bu ay", tum: "başlangıçtan beri"}[AS_EGA];
   E = egriKes(E, G, AS_EGA);
-  const W = Math.max(260, Math.min(920, (($("#icerik")||{}).clientWidth || 390) - 30)), H = W > 600 ? 260 : 210, sag = 46, ust = 20, alt = H - 24, PW = W - sag;
-  const D = seyrelt(E, 110), t0 = E[0][0], t1 = E[E.length-1][0], bas = E[0][1], son = E[E.length-1][1], V = E.map(x=>x[1]), mx = Math.max(...V), mn = Math.min(...V);
-  const ham_ = Math.max(mx - mn, mx * 0.004) / 3, us = 10 ** Math.floor(Math.log10(ham_)), ad = [1,2,2.5,5,10].map(k=>k*us).find(k=>k >= ham_);
-  const pay = Math.max(mx - mn, mx * 0.004) * 0.08, lo = mn - pay, hi = mx + pay, iz = []; for (let v = Math.ceil(lo / ad) * ad; v <= hi; v += ad) iz.push(v);
-  const X = t => 5 + (t - t0) / Math.max(1, t1 - t0) * (PW - 10), Y = v => alt - (v - lo) / (hi - lo) * (alt - ust);
-  const renk = css(son >= bas ? "--art" : "--eks"), sy = v => v.toLocaleString("tr-TR", {maximumFractionDigits: ad < 1 ? 2 : ad < 10 ? 1 : 0});
-  const gu = t => { const g = new Date(t); return `${g.getDate()} ${AYAD[g.getMonth()].slice(0,3)}`; }, tz = t => gu(t) + " " + new Date(t).toLocaleTimeString("tr-TR", {hour:"2-digit", minute:"2-digit"});
-  const yol = D.map((x,i)=>`${i?"L":"M"}${X(x[0]).toFixed(1)} ${Y(x[1]).toFixed(1)}`).join(""), dd = enDerin(E), tp = E.find(x=>x[1] === mx), sonda = Math.abs(X(tp[0]) - X(t1)) < 12;
-  const gunN = (t1 - t0) / 864e5, sa = t => new Date(t).toLocaleTimeString("tr-TR", {hour:"2-digit", minute:"2-digit"}), et = t => gunN < 1.5 ? sa(t) : gu(t), fk = son - bas, tk = [t0, t0 + (t1 - t0) / 3, t0 + (t1 - t0) * 2 / 3, t1];
-  const nokta = (x, r) => `<circle cx="${X(x[0]).toFixed(1)}" cy="${Y(x[1]).toFixed(1)}" r="${r}" fill="${renk}" stroke="${css("--kart")}" stroke-width="2"/>`;
-  const gz = gzKayit("asegri", {px: D.map(x=>X(x[0])), py: D.map(x=>Y(x[1])), lab: D.map((x,i)=>`${i == D.length-1 ? "şimdi" : tz(x[0])} · ${para(x[1])}`), renk, ust, alt, w: PW});
-  return `<div class="kart asek"><div class="asekb"><h2>Hesap eğrisi</h2><b>${para(son)}</b></div>
-    <div class="asekd"><span class="${sinif(fk)}">${fk >= 0 ? "▲" : "▼"}\u00a0${isaretli(fk)}${bas > 0 ? ` (${fk >= 0 ? "+" : "−"}%${Math.abs(fk / bas * 100).toFixed(1).replace(".",",")})` : ""}</span> <span class="k">${donAd}</span></div>
+  const W = Math.max(260, Math.min(920, (($("#icerik")||{}).clientWidth || 390) - 32)), H = W > 600 ? 270 : 200, ust = 14, alt = H - 26, PW = W - 42;
+  const t0 = E[0][0], t1 = E[E.length-1][0], bas = E[0][1], son = E[E.length-1][1], V = E.map(x=>x[1]), mx = Math.max(...V), mn = Math.min(...V), fk = son - bas;
+  // zaman eşit aralığa: son 2 gün 10 dk'lık, öncesi saatlik; uzun aralıkta hepsi saatlik (yoksa sağ uç sıkışır)
+  const sa_ = t1 - t0 > 2 * 864e5 ? E.filter((x,i)=>i == 0 || i == E.length-1 || x[1] === mx || x[1] === mn || Math.floor(x[0] / 36e5) != Math.floor(E[i+1][0] / 36e5)) : E;
+  const D = seyrelt(sa_, W > 600 ? 110 : 64), pay = Math.max(mx - mn, mx * 0.004) * 0.1, lo = mn - pay, hi = mx + pay;
+  const ham_ = (hi - lo) / 3, us = 10 ** Math.floor(Math.log10(ham_)), ad = [1,2,2.5,5,10].map(k=>k*us).find(k=>k >= ham_), iz = [];
+  for (let v = Math.ceil(lo / ad) * ad; v <= hi; v += ad) iz.push(v);
+  const X = t => 1 + (t - t0) / Math.max(1, t1 - t0) * (PW - 9), Y = v => alt - (v - lo) / (hi - lo) * (alt - ust);
+  const renk = css(fk >= 0 ? "--art" : "--eks"), sy = v => v.toLocaleString("tr-TR", {maximumFractionDigits: ad < 1 ? 2 : ad < 10 ? 1 : 0});
+  const gu = t => { const g = new Date(t); return `${g.getDate()} ${AYAD[g.getMonth()].slice(0,3)}`; }, sa = t => new Date(t).toLocaleTimeString("tr-TR", {hour:"2-digit", minute:"2-digit"});
+  const SA = 36e5, sure = t1 - t0, et = sure < 1.5 * 864e5 ? sa : gu;   // yuvarlak saat / gün başı etiketleri (gün = 03:00)
+  const adim = [SA/2, SA, 3*SA, 6*SA, 24*SA, 48*SA, 120*SA, 240*SA, 720*SA, 2160*SA].find(a=>sure / a <= 5) || sure / 4, tk = [];
+  for (let t = Math.ceil(t0 / adim) * adim; t < t1; t += adim) if (X(t) < PW - 52 && (X(t) > 40 || t - t0 < 6e4)) tk.push(t);
+  const P = D.map(x=>[X(x[0]), Y(x[1])]), yol = yumusak(P), dd = enDerin(E), xs = X(t1).toFixed(1), ys = Y(son).toFixed(1);
+  const gz = gzKayit("asegri", {px: P.map(p=>p[0]), py: P.map(p=>p[1]), lab: D.map((x,i)=>`${i == D.length-1 ? "şimdi" : `${gu(x[0])} ${sa(x[0])}`} · ${para(x[1])}`), renk, ust, alt, w: PW});
+  return `<div class="kart kat">${bas_}<div class="kati">
+    <div class="egt">${para(son)}</div><div class="egd"><b class="${sinif(fk)}">${isaretli(fk)}${bas > 0 ? ` · %${Math.abs(fk / bas * 100).toFixed(1).replace(".",",")}` : ""}</b> <span class="k">${donAd}</span></div>
+    <svg viewBox="0 0 ${W} ${H}" class="asg" role="img" aria-label="Hesap eğrisi, ${donAd}: ${para(bas)} → ${para(son)}, en yüksek ${para(mx)}"${gz}>
+    <defs><linearGradient id="egg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${renk}" stop-opacity=".26"/><stop offset="1" stop-color="${renk}" stop-opacity="0"/></linearGradient></defs>
+    ${iz.map(v=>`<line x1="0" x2="${PW}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${css("--cizgi")}"/>`).join("")}
+    <path d="${yol}L${xs} ${alt}L${X(t0).toFixed(1)} ${alt}Z" fill="url(#egg)"/>
+    <line x1="0" x2="${PW}" y1="${Y(bas).toFixed(1)}" y2="${Y(bas).toFixed(1)}" stroke="${css("--soluk")}" stroke-opacity=".7" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="${yol}" fill="none" stroke="${renk}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>
+    ${iz.map(v=>`<text x="${W}" y="${(Y(v)+4).toFixed(1)}" class="asgt" text-anchor="end">${sy(v)}</text>`).join("")}
+    <circle cx="${xs}" cy="${ys}" r="8" fill="${renk}" opacity=".22"/><circle cx="${xs}" cy="${ys}" r="4" fill="${renk}"/>
+    ${tk.map(t=>`<text x="${X(t).toFixed(1)}" y="${H - 6}" class="asgt" text-anchor="${X(t) < 20 ? "start" : "middle"}">${et(t)}</text>`).join("")}<text x="${PW}" y="${H - 6}" class="asgt" text-anchor="end">şimdi</text></svg>
     <div class="gdon asega" role="group" aria-label="Eğri aralığı">${Object.entries(AS_EGL).map(([a,x])=>`<button class="${AS_EGA==a?"on":""}" aria-pressed="${AS_EGA==a}" onclick="asEgAralik('${a}')">${x}</button>`).join("")}</div>
-    <svg viewBox="0 0 ${W} ${H}" class="asg" role="img" aria-label="Hesap eğrisi: ${para(bas)} ile başladı, şimdi ${para(son)}, en yüksek ${para(mx)}, en derin düşüş yüzde ${Math.round(-dd.o*100)}"${gz}>
-    ${iz.map(v=>`<line x1="0" x2="${PW}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${css("--cizgi")}"/><text x="${W}" y="${(Y(v)+4).toFixed(1)}" class="asgt" text-anchor="end">${sy(v)}</text>`).join("")}
-    <path d="${yol}L${X(t1).toFixed(1)} ${alt}L${X(t0).toFixed(1)} ${alt}Z" fill="${renk}" opacity=".1"/>
-    <line x1="0" x2="${PW}" y1="${Y(bas).toFixed(1)}" y2="${Y(bas).toFixed(1)}" stroke="${css("--soluk")}" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <path d="${yol}" fill="none" stroke="${renk}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    ${sonda ? "" : nokta(tp, 4)}${nokta(E[E.length-1], 5)}
-    ${tk.map((t,i)=>`<text x="${(i ? i == tk.length-1 ? PW : X(t) : 0).toFixed(1)}" y="${H - 5}" class="asgt" text-anchor="${i ? i == tk.length-1 ? "end" : "middle" : "start"}">${i == tk.length-1 ? "şimdi" : et(t)}</text>`).join("")}</svg>
-    <div class="aseka"><div><span>${gunS ? "Aralık başı" : "Başlangıç"} <i class="kes"></i></span><b>${para(bas)}</b></div><div><span>En yüksek · ${et(tp[0])}</span><b>${para(mx)}</b></div>
-      ${dd.o < -0.001 ? `<div><span>En derin düşüş · ${et(dd.dip[0])}</span><b class="eks">−%${(-dd.o*100).toFixed(dd.o > -0.1 ? 1 : 0).replace(".",",")}</b></div>` : ""}</div></div>`;
+    <div class="aseka"><div><span>Başta</span><b>${para(bas)}</b></div><div><span>En yüksek</span><b>${para(mx)}</b></div><div><span>En derin düşüş</span><b>${dd.o < -0.001 ? `%${(-dd.o*100).toFixed(dd.o > -0.1 ? 1 : 0).replace(".",",")}` : "yok"}</b></div></div></div></div>`;
 }
 // madde 855: al-sat verisini botun Geçmiş bileşenlerinin beklediği biçime çevirir (seri: tarih / kitap / gün getirisi)
 function asK(A){
@@ -1995,16 +2022,17 @@ function asGecmisParca(A){
 // MADDE 938: GİRİŞ KARNESİ — bütün girişler (açıklar son fiyatla), girerkenki sinyale (madde 936) ve kaçıncı alım olduğuna göre. Hesap sunucuda (alsat_karne).
 function asKarne(N){
   if (!N || !N.toplam) return "";
-  const T = N.toplam, az = 10;
-  if (!T.n) return `<div class="kart"><h2>Giriş karnesi</h2><div class="k">İlk girişinle birlikte dolmaya başlar.</div></div>`;
+  const ac = KAT.has("karne"), T = N.toplam, bas = katBas("karne", "Giriş karnesi", ac ? "" : "hangi girişlerin kazandırıyor?");
+  if (!ac) return `<div class="kart kat">${bas}</div>`;
+  if (!T.n) return `<div class="kart kat">${bas}<div class="kati k">İlk girişinle birlikte dolmaya başlar.</div></div>`;
   const y1 = v => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1).replace(".",",") + " $";
-  const sat = (ad, x, c="") => !x || !x.n ? "" : `<div class="knr ${x.n < az ? "knaz" : ""}"><span><b class="${c}">${ad}</b><small>${x.n} giriş${x.acik ? ` (${x.acik} açık)` : ""} · %${Math.round(x.kaz / x.n * 100)} kârlı${x.n < az ? " · az veri" : ""}</small></span><span><b class="${sinif(x.net)}">${isaretli(x.net)}</b><small>100 $'da ${y1(x.yz || 0)}</small></span></div>`;
-  const S = N.sinyal || {}, R = N.sira || {};
-  return `<div class="kart kn"><div class="apkh"><div><b>Giriş karnesi</b><span class="say">${T.n}</span></div><b class="${sinif(T.net)}">${isaretli(T.net)}</b></div>
-    <div class="ash">Short açarken sinyal neydi?</div>${["satici","alici","fon","yeni"].map(k=>sat(k == "yeni" ? "Yeni coin" : SNY_G[k][1], S[k], SNY_G[k][0])).join("")}${sat("%20'den az yükselmişti", S.az)}
-    ${N.bekleyen ? `<div class="k" style="padding:6px 0">${N.bekleyen} girişin sinyali hesaplanıyor…</div>` : ""}
-    <div class="ash">Kaçıncı alımdı?</div>${sat("İlk alım", R["1"])}${sat("2. ve 3. alım", R["2"])}${sat("4. ve sonrası", R["4"])}
-    <div class="k knn">Komisyon ve funding dahil. Açık girişler son fiyatla sayılır, 10 dakikada bir yenilenir.</div></div>`;
+  const sat = (ad, x) => { if (!x || !x.n) return ""; const yz = Math.round(x.kaz / x.n * 100);
+    return `<div class="knr ${x.n < 10 ? "knaz" : ""}"><span>${ad}<small>${x.n} giriş${x.n < 10 ? " · az veri" : ""}</small></span><span class="knb"><i style="width:${yz}%"></i></span><span class="kny">%${yz}</span><b class="${sinif(x.yz || 0)}">${y1(x.yz || 0)}</b></div>`; };
+  const bol = (ad, h) => h ? `<div class="knh"><span>${ad}</span><span>kârlı</span><span>100 $'da</span></div>${h}` : "", S = N.sinyal || {}, R = N.sira || {};
+  return `<div class="kart kat">${bas}<div class="kati">
+    ${bol("Short açarken sinyal", ["satici","alici","fon","yeni"].map(k=>sat(k == "yeni" ? "Yeni coin" : SNY_G[k][1], S[k])).join("") + sat("%20'den az yükselmiş", S.az))}
+    ${bol("Kaçıncı alım", sat("İlk alım", R["1"]) + sat("2. ve 3. alım", R["2"]) + sat("4. ve sonrası", R["4"]))}
+    <div class="k knn">Komisyon ve funding dahil, açık girişler son fiyatla.${N.bekleyen ? ` ${N.bekleyen} girişin sinyali hesaplanıyor.` : ""}</div></div></div>`;
 }
 // madde 868: coin bazında sonuç — tablo yerine kart satırlar (telefonda 5 sütun sığmıyordu); en kötü / en iyi 4, gerisi dokununca
 function asCoinListe(C){
@@ -4076,7 +4104,7 @@ function gecmisSade(k){
     return `<div class="gc"><span class="ge n ${art?"art":"eks"}" style="top:${eT}px">${et ? (art?"+":"−") + Math.abs(g.usd).toFixed(0) : ""}</span>
       <i style="top:${tp}px;height:${b}px;background:${g.canli ? `color-mix(in srgb, ${r} 35%, transparent)` : r};${g.canli ? `border:1.5px dashed ${r}` : ""}" title="${ad(g)} ${isaretli(g.usd)}"></i></div>`; }).join("");
   const adim = Math.ceil(D.length / 8);
-  const alt = D.map((g,i)=>`<span class="${g.canli?"bg":""}">${(i % adim === 0 || i === D.length-1) ? kisa(g) : ""}</span>`).join("");
+  const alt = D.map((g,i)=>`<span class="${g.canli?"bg":""}">${((i % adim === 0 && D.length - 1 - i >= Math.max(2, adim)) || i === D.length-1) ? kisa(g) : ""}</span>`).join("");
   const liste = D.slice().reverse().map(g=>`<div class="gs"><div><div class="ga">${ad(g)}</div>${not(g)?`<div class="gn">${not(g)}</div>`:""}</div>
     <div style="text-align:right"><div class="gv n ${sinif(g.usd)}">${isaretli(g.usd)}</div><div class="gn n">${yz(g.oran)}</div></div></div>`).join("");
   const dk = d => `<button class="${GEC_DONEM==d?"on":""}" onclick="gecDonem('${d}')">${{hafta:"Hafta", ay:"Ay", tum:"Tümü"}[d]}</button>`;
@@ -4085,7 +4113,7 @@ function gecmisSade(k){
     <div class="gk">${baslik} · toplam kâr / zarar</div>
     <div class="gt n">${top<0?"−":"+"}${Math.abs(top).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})}\u00a0<small>$</small></div>
     <div class="go n ${sinif(top)}">${top>=0?"▲":"▼"}\u00a0%${Math.abs((oran||0)*100).toFixed(2).replace(".",",")} · ${D.length} ${birim}</div>
-    <div class="gcub" style="height:${H}px"><b style="top:${sifir}px"></b>${cub}</div><div class="galt n">${alt}</div>
+    <div class="gcub ${et ? "" : "sik"}" style="height:${H}px"><b style="top:${sifir}px"></b>${cub}</div><div class="galt n ${et ? "" : "sik"}">${alt}</div>
     <div class="gliste">${liste}</div></div>`;
 }
 function gecmisSayfa(k){

@@ -1653,8 +1653,8 @@ def gecmis(kapi: "Kapi", gun: int = 90) -> dict:
         onceki = son
         t += 86400
     egri, son_saat = [[ilk - 1, round(bas, 4)]], None
-    for t_, v in N:                       # saatte bir nokta
-        s_ = t_ // 3600000
+    for t_, v in N:                       # saatte bir nokta; son 2 gün 10 dk'da bir (madde 940: "Gün" eğrisi 9-10 noktayla köşeli duruyordu)
+        s_ = (t_ // 600000, 1) if simdi - t_ < 2 * 86400000 else (t_ // 3600000, 0)
         if s_ != son_saat:
             egri.append([t_, round(v, 4)]); son_saat = s_
         else:
