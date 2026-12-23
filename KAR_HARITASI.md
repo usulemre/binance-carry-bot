@@ -10100,3 +10100,8 @@ Gün korelasyonu 0,52, aynı yön %76; 17/18/20 Ara'da ters (bt +3,3/+2,8/−1,4
 888 ek (coin bazında, gk defteri): 20 Ara farkının çoğu BTW (bt −3,49 puan; demo BTW işlemiyor) — BTW'siz bt +2,18 vs demo +3,3. 17/18 Ara BTW'siz bt +2,41 / +1,74 vs demo −0,2 / −1,8 → BTW açıklamıyor.
 17 Ara bt büyük kalemler: O short +1,77 · BTW +0,96 · STRK long +0,61 · CAP short +0,59 · FIGHT short +0,49 · RIVER short −1,53. 18 Ara: EDEN long +1,57 · STRK +1,08 · BTW +1,04 · RIVER short −1,04 · HYPE short −0,40.
 1-21 Ara gk toplamı +2,79 (gunluk serisi +2,00 — tanım farkı), BTW'siz +6,34 → Aralık'ta demo ile fark BTW dışında ≈ 8 puan; Kasım'daki "fark = BTW" açıklaması Aralık'a uymuyor. Demo'nun coin dökümü bekleniyor.
+
+## MADDE 889 — ÖN KAYIT (teşhis): "zarardaki pozisyonu kapatmasa, tutsa kazanırdı" (kullanıcı: AKE / FIGHT)
+AKE gerçeği (gk + zemin): bot long 31 Eki → 21 Kas; çıkış ≈ 0,0055-0,0028; sonra 30 Kas 0,0009, 21 Ara 0,0004 (tutsa ≈ −%93 daha). 27 Kas'tan short, +1,6 puan.
+Genel ölçü: gk defterinde her pozisyon dönemi (aynı yön, ağırlık ≠ 0 kesintisiz). Dönem zararla bittiyse (fiyat katkısı toplamı < 0), çıkış gününden ileri 7 ve 30 gün aynı yönde fiyat getirisi (funding hariç).
+HÜKÜM: "tutmak kazandırırdı" ancak ileri 30 g ortalaması > 0 VE medyanı > 0 VE t > 2 (2022-01 → 2026-09). Ayrıca Eki-Ara 2026, long/short ayrı.
