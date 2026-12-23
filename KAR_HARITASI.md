@@ -10110,3 +10110,8 @@ HÜKÜM: "tutmak kazandırırdı" ancak ileri 30 g ortalaması > 0 VE medyanı >
 - Zararla kapanan LONG tutulsaydı: ort −%3,2 · medyan −%8,4 · kazanan %35 · t −4,3 → çıkmak doğru (AKE tipik örnek). Eki-Ara 2026: −%25,5, kazanan %6.
 - Zararla kapanan SHORT tutulsaydı: ort +%2,5 · medyan +%7,0 · kazanan %61 · t +2,8 → tutmak daha iyi. Eki-Ara 2026: +%27,0, kazanan %93.
 Kullanıcının FIGHT (short) gözlemi short tarafında genel olarak doğru; AKE (long) gözlemi yanlış. ÇEKİNCE: short tarafı ön kayıtlı hüküm değil, ayrıca test edilmeli; getiriler −%100'de kırpıldı (short kuyruğu eksik ölçülür), funding hariç. Sonraki adım (kullanıcı onayıyla): g33'e varsayılan KAPALI "zarardaki short'u N gün daha tut" anahtarı + önkayıtlı motor kolu.
+
+## MADDE 890 — ÖN KAYIT: ZARARDAKİ SHORT'U TUT (kullanıcı onayı 2026-12-23 "Koş"; 889'un short bulgusu)
+g33 anahtarı ZS_TUT=<gün> (varsayılan 0 = parite, canlıya dokunmaz): dengeleme (tam ya da S_REB ara) bir short'u kapatacakken short zarardaysa (fiyat > dilim girişi) ve pozisyon yaşı < ZS_TUT gün ise aynı ağırlık/girişle sürer; short bacak toplamı korunur (yeni short hedefleri orantılı küçülür). SLS +%200 stop, TPS, SLS24 aynen çalışır (felaket sigortası korunur).
+Kollar: ZS10 (10 g), ZS30 (30 g). Parite koşusu (ayarsız) taban ile 0 fark vermeli.
+Ölçüt (704 §4, 2022-01 → 2026-09; Eki-Ara 2026 ayrı, hükme girmez): eşit risk ≥ taban + 8 VE Sh 22-24 ve 25+ düşmez VE dd en çok 1 puan kötü. Geçen kol → ileri izleme; botta değişiklik ancak kullanıcı onayıyla.

@@ -186,6 +186,7 @@ KOM=float(os.environ.get("KOM","0.0002"))
 AKW=float(os.environ.get("AKIS","0.2")); SS_AKIS=int(os.environ.get("SS_AKIS","0")); TPX=float(os.environ.get("TP","0.7"))
 SLL=float(os.environ.get("SLL","0"))   # LONG bacak stop (0=kapali)
 SLS=float(os.environ.get("SLS","0"))   # SHORT bacak stop
+ZS_TUT=int(float(os.environ.get("ZS_TUT","0"))*6); _ZST=[0]   # MADDE 890: zarardaki short'u en cok ZS_TUT gun tut (0 = parite)
 # MADDE 449: LONG 24 SA DUSUS STOP'U. Giris fiyatindan bagimsiz: coin son 24 sa'teki
 # (6 bar once) kapanisindan SLL24 kadar duserse long bacak kapanir. 0 = kapali (parite).
 SLL24=float(os.environ.get("SLL24","0"))
@@ -602,6 +603,15 @@ def _bt2g(bas,n,olcut=None,tp=None):
                 # MADDE 474: kademesi dolmus ve yeniden secilen coin TAZELENMEZ: kalan ⅓ ayni giris/TP ile surer
                 _dv=merd_yapildi&(poz!=0)&(np.sign(y)==np.sign(poz))
                 y=np.where(_dv,poz,y)
+            if ZS_TUT>0:
+                # MADDE 890: ZARARDAKI SHORT'U TUT. Dengeleme bir short'u kapatacakken (yeni hedefte short degil) short
+                # zarardaysa (fiyat dilim girisinin ustunde) ve pozisyon yasi < ZS_TUT bar ise ayni agirlik/girisle surer.
+                # Short bacak toplami korunur: yeni short hedefleri tutulanlar kadar orantili kuculur. Stop/TP kurallari aynen.
+                _zs=(poz<0)&(y>=0)&np.isfinite(giris)&np.isfinite(cv[i])&(cv[i]>giris)&(_yas<ZS_TUT)
+                if _zs.any():
+                    _hs=-float(y[y<0].sum()); _tt=-float(poz[_zs].sum())
+                    if _hs>0: y=np.where(y<0,y*max(0.0,(_hs-_tt)/_hs),y)
+                    y=np.where(_zs,poz,y); _dv=_dv|_zs; _ZST[0]+=int(_zs.sum())
             eq[-1]*=1-np.abs(y-poz).sum()*KOM
             _gs,_zs=giris.copy(),zirve.copy()
             poz=y; giris=np.where(y!=0,cv[i],np.nan); zirve=np.where(y!=0,cv[i],np.nan); tp_yapildi=np.where(y!=0,False,tp_yapildi); bek=None
@@ -1447,6 +1457,7 @@ def calis2(ad,n,olcut):
         print(f'    {ad:<22} {AY[k]/NF/yl*100:>+8.1f} puan/yil   (payi %{abs(AY[k])/t*100:>4.1f})')
     print(f'    {"TOPLAM":<22} {sum(AY[k] for k in ("Sf","Lf","Sp","Lp","Stp","Ltp"))/NF/yl*100:>+8.1f} puan/yil')
     print(f'REB{REB//6}g FAZ{_fz} TOL{TOL} REZ{REZERV}/{REZ_ESIK} YARIM{YARIM} AYNI{AYNI} rez_kullanim/yil {say_r[0]/NF/((len(C)-1200)/(6*365.25)):.0f} | {ad:<4} tp{TP} kom{KOM} doldur{DOLDUR} dolan{say_d[0]//NF} {n}+{n} | '+' | '.join(out),flush=True)
+    if ZS_TUT>0: print(f'MADDE 890 ZS_TUT {ZS_TUT//6} g: tutulan short olayi {_ZST[0]}',flush=True)
 
 if __name__=='__main__':
     ad=sys.argv[1]; n=int(sys.argv[2])
