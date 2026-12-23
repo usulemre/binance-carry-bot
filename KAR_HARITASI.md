@@ -10115,3 +10115,8 @@ Kullanıcının FIGHT (short) gözlemi short tarafında genel olarak doğru; AKE
 g33 anahtarı ZS_TUT=<gün> (varsayılan 0 = parite, canlıya dokunmaz): dengeleme (tam ya da S_REB ara) bir short'u kapatacakken short zarardaysa (fiyat > dilim girişi) ve pozisyon yaşı < ZS_TUT gün ise aynı ağırlık/girişle sürer; short bacak toplamı korunur (yeni short hedefleri orantılı küçülür). SLS +%200 stop, TPS, SLS24 aynen çalışır (felaket sigortası korunur).
 Kollar: ZS10 (10 g), ZS30 (30 g). Parite koşusu (ayarsız) taban ile 0 fark vermeli.
 Ölçüt (704 §4, 2022-01 → 2026-09; Eki-Ara 2026 ayrı, hükme girmez): eşit risk ≥ taban + 8 VE Sh 22-24 ve 25+ düşmez VE dd en çok 1 puan kötü. Geçen kol → ileri izleme; botta değişiklik ancak kullanıcı onayıyla.
+**SONUÇ 890 (`arastirma_m890_short_tut.py`, /tmp/m890): İKİ KOL DA RED, açıkça.** Parite ✓ (fark 0). Tutulan short olayı (dilim-bar) ZS10 ≈ 44 bin, ZS30 ≈ 74,6 bin.
+Taban: Sh 3,68 (3,19 / 4,42) · dd −15,2 · 2026 +305 · Eki→9 Ara −18,7 · Ara 1-21 +2,00.
+ZS10: Sh 3,36 (3,07 / 3,82) · dd −21,3 · 2024 108 · 2026 162 · Eki→9 Ara −19,5 · Ara +0,21.
+ZS30: Sh 3,12 (2,89 / 3,49) · dd −23,1 · 2026 124 · Eki→9 Ara −21,2 · Ara −2,16. (Eşit risk nan: esit_kur bu dd'de tanımsız; Sh ve dd ölçütleri zaten düşüyor.)
+Okuma: 889'un fiyat-yalnız teşhisi (zararla kapanan short 30 g sonra ort +%2,5) motorda tersine dönüyor: (1) zarardaki short'ta funding çoğu kez negatife dönmüş — tutmak funding ÖDETİYOR; (2) tutulan ağırlık yeni, yüksek funding'li short'lardan çalınıyor (fırsat maliyeti); (3) kuyruk: dd −15 → −21/−23. Motive edici Eki-Ara'da bile kötü. Elle işlemde (funding'siz, tek coin, kullanıcının seçimi) farklı olabilir; bot için kapanır. ZS_TUT varsayılan 0 kalır.
