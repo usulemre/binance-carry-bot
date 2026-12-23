@@ -1270,7 +1270,7 @@ th{color:var(--soluk);font-weight:500}td.l,th.l{text-align:left}.tablo{overflow-
 .iiz{margin-top:12px;padding:12px;border-radius:14px;background:var(--kart2);border:1px solid var(--cizgi)}.iiz .iseg{margin-top:10px}.iiz .ichip button,.isl .iiz input,.iiz .iacil{background:var(--kart)}
 .ialm{margin-top:12px}.ialr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--cizgi)}.ialr>span:nth-child(2){display:flex;flex-direction:column;min-width:0;cursor:pointer}.ialr .k{font-size:11.5px}.ialr .art{color:var(--art)}.ialr .eks{color:var(--eks)}.ialr button{width:36px;height:36px;border-radius:10px;border:1px solid var(--cizgi);background:var(--kart2);color:var(--soluk);font:inherit}.ialr.cal{opacity:.8}.ialm .ichip{margin-top:8px}.ialf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}.isl .ialf input{margin:0;width:100%}.isl .ialf .ibtn{flex:none;height:44px;padding:0 16px;width:auto;font-size:15px}.ialm .say{margin-left:6px;font-size:12px;font-weight:700;color:var(--soluk);background:var(--kart2);border-radius:999px;padding:1px 8px}
 .asalm{padding:12px 14px}.asalm .gayr{margin-top:6px}
-#almtoast{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:1000;display:flex;flex-direction:column;gap:8px;width:min(440px,calc(100vw - 24px))}.almt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 12px 12px 14px;border-radius:14px;background:var(--kart);border:1px solid var(--cizgi);border-left:4px solid var(--mor);box-shadow:0 8px 30px rgba(0,0,0,.35);cursor:pointer;font-size:14px}.almt>span:nth-child(2){display:flex;flex-direction:column;min-width:0}.almt .k{font-size:12px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}@media (max-width:380px){.almt{padding:9px 10px;gap:8px;font-size:13px}.almt .k{-webkit-line-clamp:1}}.almt.yuk{border-left-color:var(--art)}.almt.dus{border-left-color:var(--eks)}.almt button{width:34px;height:34px;border-radius:10px;border:0;background:var(--kart2);color:var(--soluk);font:inherit}
+#almtoast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:1000;display:flex;flex-direction:column;gap:8px;width:min(400px,calc(100vw - 24px))}.almt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 12px 12px 14px;border-radius:14px;background:var(--kart);border:1px solid var(--cizgi);border-left:4px solid var(--mor);box-shadow:0 8px 30px rgba(0,0,0,.35);cursor:pointer;font-size:14px}.almt>span:nth-child(2){display:flex;flex-direction:column;min-width:0}.almt .k{font-size:12px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}@media (max-width:380px){.almt{padding:9px 10px;gap:8px;font-size:13px}.almt .k{-webkit-line-clamp:1}}.almt.yuk{border-left-color:var(--art)}.almt.dus{border-left-color:var(--eks)}.almt button{width:34px;height:34px;border-radius:10px;border:0;background:var(--kart2);color:var(--soluk);font:inherit}
 .asrk{padding:12px 14px}.asrkh{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;font-size:13px}.asrkh>b{font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}.asrk b.art{color:var(--art)}.asrk b.eks{color:var(--eks)}.asrk b.uy{color:var(--uyari)}.asrc{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}.asrs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:9px 0;border-top:1px solid var(--cizgi);margin-top:10px;font-size:13.5px}.asrs+.asrs{margin-top:0}.asrs>b{font-variant-numeric:tabular-nums;white-space:nowrap}.asrs .k{grid-column:1/-1;font-size:12px}
 .asfl{grid-column:1/-1;margin-top:8px;display:flex;flex-direction:column}.asfl>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--cizgi)}.asfl>div>span:nth-child(2){display:flex;flex-direction:column;min-width:0}.asfl .k{font-size:11.5px}.asfr{display:flex;flex-direction:column;align-items:flex-end}.asfr b{font-size:13px;font-variant-numeric:tabular-nums}.asfl b.art{color:var(--art)}.asfl b.eks{color:var(--eks)}
 .actop{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 12px 2px;margin-top:6px;border-top:1px solid var(--cizgi);font-size:13px;font-weight:650}.actop .aca{font-weight:500}
@@ -1434,7 +1434,7 @@ input,select,textarea{font-size:max(16px,1em)}.tsor input,.ruv input,.pkara inpu
 /* çok dar ekran: pozisyon satırında K/Z alt satıra iner, orta sütun ezilmez */
 @media (max-width:340px){.apr{grid-template-columns:30px minmax(0,1fr)!important;row-gap:4px!important}.apik,.apik .pkav{width:30px;height:30px}.aprk{grid-column:2;display:flex;align-items:baseline;gap:8px;text-align:left}.aprk b{display:inline}.apr .pyn{white-space:nowrap}}
 /* Piyasa: sekmeler yana kaymasın, alt satıra geçsin; dönem + hacim satırı dar ekranda kırılsın */
-.pksek{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0;-webkit-mask-image:none;mask-image:none}.pksek button{flex:1 1 auto;padding:0 12px}.pkay{flex-wrap:wrap;row-gap:8px}.pkdon{flex:1 1 auto;min-width:0;max-width:100%}.pkdon button{flex:1 1 0;min-width:0;padding:0 4px}.pkhac{margin-left:auto}
+.pksek{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0;-webkit-mask-image:none;mask-image:none}.pksek button{flex:1 1 auto;padding:0 12px}.pkay{flex-wrap:wrap;row-gap:8px}.pkdon{flex:1 1 auto;min-width:0;max-width:100%}.pkdon button{flex:1 1 auto;min-width:0;padding:0 6px;white-space:nowrap}.pkhac{margin-left:auto}
 @media (max-width:340px){.pk2{padding:12px 10px}.pkr{grid-template-columns:minmax(0,1fr) auto 28px;gap:6px;padding-left:10px}.pkr>.pkav{display:none}.pkd{min-width:0;font-size:12.5px;padding:6px 5px}.pky{width:28px}.pks{font-size:11.5px}}
 </style></head><body><div class="kap">
 <header id="ust"><div><h1><button class="hmb" id="hmb" onclick="menuAc()" aria-label="Menü: Bot / Al-Sat" aria-haspopup="true">☰</button><img src="ikon-192.png" alt=""><span id="baslik">Carry</span></h1><div class="k" id="alt"></div><div id="ustkitap"></div></div>
@@ -1479,8 +1479,9 @@ function alanSec(a){ ALAN = a; SAYFALAR = a == "alsat" ? SAYFA_AS : SAYFA_BOT; t
 // madde 879: menü — alan kartlarında canlı özet (bot kitabı / al-sat özkaynağı, pozisyon sayısı), tema seçimi, bağlantı durumu
 function menuAc(){ const m = $("#menu"); m.hidden = false;
   const k = VERI && VERI.kurulumlar && VERI.kurulumlar[secili], E = ELLE_OZ && !ELLE_OZ.hata ? ELLE_OZ : null;
-  const botOz = k ? `<span class="mz"><b>${para(k.kitap_canli!=null ? k.kitap_canli : k.kitap)}</b> <span class="${sinif(k.kar_oran)}">${yz(k.kar_oran)}</span> · ${Object.keys(k.pozisyonlar||{}).length} pozisyon</span>` : "";
-  const asOz = E && E.hesap && E.hesap.ozkaynak!=null ? `<span class="mz"><b>${para(E.hesap.ozkaynak)}</b> · ${(E.pozisyonlar||[]).length} pozisyon</span>` : "";
+  const bf = k ? canliFark(k) : 0, bo = k && k.kar_usd != null && k.kitap_bas ? (k.kar_usd + bf) / k.kitap_bas : k ? k.kar_oran : null;   // madde 932: Özet ile aynı canlı bakiye
+  const botOz = k ? `<span class="mz"><b>${para((k.kitap_canli!=null ? k.kitap_canli : k.kitap) + (k.kitap_canli!=null ? bf : 0))}</b> <span class="${sinif(bo)}">${yz(bo)}</span> · ${Object.keys(k.pozisyonlar||{}).length} pozisyon</span>` : "";
+  const asOz = E && E.hesap && E.hesap.ozkaynak!=null ? `<span class="mz"><b>${para(E.hesap.ozkaynak + (E.pozisyonlar||[]).reduce((a,x)=>a + asKz(x) - x.kz, 0))}</b> · ${(E.pozisyonlar||[]).length} pozisyon</span>` : "";
   const b = (a, i, ad, alt, oz) => `<button class="ms ${ALAN==a?"on":""}" onclick="alanSec('${a}')" aria-current="${ALAN==a}"><i aria-hidden="true">${i}</i><span><b>${ad}</b><span class="k">${alt}</span>${oz}</span></button>`;
   const T = [["oto","◐","Otomatik"],["koyu","☾","Koyu"],["acik","☀","Açık"]];
   const cn = $("#canliust");
@@ -1648,6 +1649,19 @@ function yillik(k){
 // MADDE 732: ANLIK FİYAT. Pozisyon listesi (miktar, giriş) sunucudan; işaret fiyatı tarayıcıdan Binance'in HERKESE AÇIK
 // akışından (wss://fstream.binance.com/market — eski /stream adresi bağlanıp veri göndermiyor; anahtarsız, saniyede bir). Panel yine emir veremez, anahtar görmez.
 // MADDE 740: aynı akış funding oranını (r) ve sonraki funding zamanını (T) da verir.
+// MADDE 932: demo borsanın işaret fiyatı gerçek piyasadan kopabiliyor (INIT +%16). Sunucudaki bakiye, eğri ve borsadaki K/Z demo fiyatıyla; tarayıcı
+// gerçek fiyatla hesaplayınca aynı bakiye iki yerde farklı çıkıyor, eğrinin ucu düşüyordu. Demoda canlı fiyat × (demo / gerçek) oranı kullanılır
+// (oran 30 sn'de bir, iki uç aynı anda, anahtarsız). HAM = gerçek piyasa fiyatı (grafikler, alarmlar). Oran alınamazsa gerçek fiyat (eski davranış).
+let HAM = {}, DM = {}, DM_HAZIR = false;
+const ham = (s, f) => HAM[s] > 0 ? HAM[s] : f;
+const dmFiyat = (s, f, canli) => canli ? f : !DM_HAZIR ? null : f * (DM[s] || 1);
+async function dmYukle(){
+  if (VERI_GOMULU || document.hidden && DM_HAZIR) return;
+  try { const [G, D] = await Promise.all(["fapi", "demo-fapi"].map(async h=>{ const r = await fetch(`https://${h}.binance.com/fapi/v1/premiumIndex`, {cache: "no-store"}); if (!r.ok) throw 0; return r.json(); }));
+    const g = {}, o = {}; for (const x of G) g[x.symbol] = +x.markPrice; for (const x of D) if (+x.markPrice > 0 && g[x.symbol] > 0) o[x.symbol] = +x.markPrice / g[x.symbol];
+    DM = o; } catch(_){}
+  DM_HAZIR = true;
+}
 let WS = null, WSK = "", FIYAT = {}, FUND = {}, ONCEKI = {}, wsZaman = 0;
 function canliBagla(k){
   if (VERI_GOMULU || !window.WebSocket) return;
@@ -1657,7 +1671,7 @@ function canliBagla(k){
   if (WS){ WS.onclose = null; WS.close(); WS = null; }
   WSK = anahtar; if (!anahtar) return;
   WS = new WebSocket("wss://fstream.binance.com/market/stream?streams=" + P.map(p=>p[0].toLowerCase()+"@markPrice@1s").join("/"));
-  WS.onmessage = e => { try { const d = JSON.parse(e.data).data; if (d && d.s && +d.p>0){ FIYAT[d.s] = +d.p; wsZaman = Date.now();
+  WS.onmessage = e => { try { const d = JSON.parse(e.data).data; if (d && d.s && +d.p>0){ HAM[d.s] = +d.p; const K = VERI && VERI.kurulumlar[secili], hf = dmFiyat(d.s, +d.p, K && K.mod == "live"); if (hf){ FIYAT[d.s] = hf; wsZaman = Date.now(); }
     if (d.r!=null && d.T) FUND[d.s] = {r: +d.r, T: +d.T}; } } catch(_){} };
   WS.onclose = () => { WS = null; WSK = ""; setTimeout(()=>canliBagla(VERI && VERI.kurulumlar[secili]), 5000); };
 }
@@ -1999,7 +2013,7 @@ function asAkisBagla(){
   if (k === AS_WSK && AS_WS && AS_WS.readyState <= 1) return;
   if (AS_WS){ AS_WS.onclose = null; AS_WS.close(); }
   AS_WSK = k; const ws = new WebSocket("wss://fstream.binance.com/market/stream?streams=" + S.map(s=>s.toLowerCase()+"@markPrice@1s").join("/")); AS_WS = ws;
-  ws.onmessage = e => { try { const d = JSON.parse(e.data).data; if (d && d.s && +d.p > 0){ AS_F[d.s] = +d.p; AS_ZAMAN = Date.now(); if (d.r != null && d.r !== "" && d.T){ if (!AS_FR[d.s]) asFrYeni(); AS_FR[d.s] = {r: +d.r, T: +d.T}; } } } catch(_){} };
+  ws.onmessage = e => { try { const d = JSON.parse(e.data).data; if (d && d.s && +d.p > 0){ HAM[d.s] = +d.p; const hf = dmFiyat(d.s, +d.p, (ISL_DURUM||{}).mod == "live"); if (hf) AS_F[d.s] = hf; AS_ZAMAN = Date.now(); if (d.r != null && d.r !== "" && d.T){ if (!AS_FR[d.s]) asFrYeni(); AS_FR[d.s] = {r: +d.r, T: +d.T}; } } } catch(_){} };
   ws.onclose = () => { if (AS_WS === ws){ AS_WS = null; AS_WSK = ""; setTimeout(asAkisBagla, 4000); } };
 }
 const asKz = x => { const f = AS_F[x.sembol]; return f > 0 && x.adet && x.giris > 0 ? x.adet * (f - x.giris) : x.kz; };
@@ -2086,33 +2100,38 @@ async function fonAraYukle(){ if (fonAraYukle.y || VERI_GOMULU) return; fonAraYu
 // coinlerin medyanı alınır, harekette pozisyon büyüklüğüyle orantılı büyür. Tahmindir: funding, kademeli MM oranları ve demo/gerçek farkı yok sayılır.
 let AS_SEN = (()=>{ try { return +localStorage.getItem("carry_as_sen") || 25; } catch(_){ return 25; } })(), AS_RK_T = 0;
 function asSen(v){ AS_SEN = v; AS_RK_T = 0; try { localStorage.setItem("carry_as_sen", v); } catch(_){} ciz(); }
-function asRiskHesap(oz, P){
+function asRiskHesap(oz, P){   // madde 933: izole pozisyon yalnız kendi teminatını kaybeder; hesap likidasyonu yalnız ÇAPRAZ pozisyonlardan hesaplanır
   const L = P.filter(x=>x.adet).map(x=>({x, f: AS_F[x.sembol] > 0 ? AS_F[x.sembol] : x.giris + (x.adet ? x.kz / x.adet : 0)})).filter(o=>o.f > 0);
-  const A = L.reduce((a,o)=>a + o.x.adet * o.f, 0), N = L.reduce((a,o)=>a + Math.abs(o.x.adet) * o.f, 0);
-  const mmL = L.filter(o=>o.x.likidasyon > 0).map(o=>oz + o.x.adet * (o.x.likidasyon - o.f)).filter(v=>v >= 0 && v < oz).sort((a,b)=>a-b);
+  for (const o of L) o.izo = !!(o.x.izole && o.x.likidasyon > 0);
+  const C = L.filter(o=>!o.izo), enCok = o => Math.abs(o.x.adet) * Math.abs(o.x.likidasyon - o.f);   // izolede likidasyona kadar kayıp
+  const A = L.reduce((a,o)=>a + o.x.adet * o.f, 0), N = C.reduce((a,o)=>a + Math.abs(o.x.adet) * o.f, 0);
+  const ozC = oz - L.filter(o=>o.izo).reduce((a,o)=>a + enCok(o), 0);   // çaprazı taşıyan özkaynak
+  const mmL = C.filter(o=>o.x.likidasyon > 0).map(o=>ozC + o.x.adet * (o.x.likidasyon - o.f)).filter(v=>v >= 0 && v < ozC).sort((a,b)=>a-b);
   const MM = mmL.length ? mmL[Math.floor(mmL.length / 2)] : 0, m = N > 0 ? MM / N : 0;
-  const ozR = r => oz + A * r, mmR = r => m * L.reduce((a,o)=>a + Math.abs(o.x.adet) * o.f * Math.max(0, 1 + r), 0);
+  const kay = (o, r) => { const d = o.x.adet * o.f * r; return o.izo && d < 0 ? Math.max(d, -enCok(o)) : d; };
+  const kz = r => L.reduce((a,o)=>a + kay(o, r), 0), kzC = r => C.reduce((a,o)=>a + o.x.adet * o.f * r, 0);
+  const ozR = r => oz + kz(r), mmR = r => m * C.reduce((a,o)=>a + Math.abs(o.x.adet) * o.f * Math.max(0, 1 + r), 0);
+  const olurC = r => C.length > 0 && ozC + kzC(r) <= mmR(r);
   const esik = yon => {   // yon +1 yükseliş, -1 düşüş; ilk likide olunan oran (en çok %500 / %99)
-    const ust = yon > 0 ? 5 : 0.99, olur = r => ozR(yon * r) <= mmR(yon * r);
-    if (!olur(ust)) return null; let a = 0, b = ust;
-    for (let i = 0; i < 40; i++){ const c = (a + b) / 2; olur(c) ? b = c : a = c; } return b; };
-  return {L, A, N, MM, m, ozR, mmR, yuk: esik(1), dus: esik(-1)};
+    const ust = yon > 0 ? 5 : 0.99; if (!olurC(yon * ust)) return null; let a = 0, b = ust;
+    for (let i = 0; i < 40; i++){ const c = (a + b) / 2; olurC(yon * c) ? b = c : a = c; } return b; };
+  return {L, C, A, N, MM, m, kz, ozR, mmR, olurC, enCok: L.filter(o=>o.izo).reduce((a,o)=>a + enCok(o), 0), yuk: esik(1), dus: esik(-1)};
 }
 function asRisk(E, P){
   const H = E && E.hesap; if (!H || H.ozkaynak == null || !P || !P.length) return "";
   const fark = P.reduce((a,x)=>a + x.kz, 0) - (E.pozisyonlar||[]).reduce((a,x)=>a + x.kz, 0), oz = H.ozkaynak + fark;
   const R = asRiskHesap(oz, P); if (!R.L.length) return "";
-  const X = AS_SEN / 100, kYuk = R.A * X, kDus = -R.A * X, ac = ACIK.has("asrk"), yz = v => "%" + Math.round(v * 100);
+  const X = AS_SEN / 100, kYuk = R.kz(X), kDus = R.kz(-X), ac = ACIK.has("asrk"), yz = v => "%" + Math.round(v * 100);
   const tehlike = R.A < 0 ? {ad: "yükselirse", k: kYuk, e: R.yuk, r: X} : {ad: "düşerse", k: kDus, e: R.dus, r: -X};
-  const esikMetin = tehlike.e != null ? `hesap ≈ ${yz(tehlike.e)} ${R.A < 0 ? "yükselişte" : "düşüşte"} likide olur` : "ortak harekette likidasyon görünmüyor";
+  const esikMetin = tehlike.e != null ? `hesap ≈ ${yz(tehlike.e)} ${R.A < 0 ? "yükselişte" : "düşüşte"} likide olur` : R.C.length ? "ortak harekette likidasyon görünmüyor" : `pozisyonların izole: hepsi likide olsa bile en çok ≈\u00a0${para(R.enCok)} kaybedersin`;
   const lik = o => o.x.likidasyon > 0 ? Math.abs(o.x.likidasyon / o.f - 1) : null;
   const yakin = R.L.filter(o=>lik(o) != null).sort((a,b)=>lik(a) - lik(b))[0];
   const ozet = `<div class="asrkh" role="button" tabindex="0" aria-expanded="${ac}" onclick="olayAc('asrk')"><span><b>Ne olur?</b> <span class="k">· piyasa %${AS_SEN} ${tehlike.ad}</span></span><b class="${sinif(tehlike.k)}">${isaretli(tehlike.k)}</b>
     <span class="k" style="grid-column:1/-1">${esikMetin}${yakin ? ` · likidasyona en yakın ${ea(yakin.x.sembol.replace(/USDT$/,""))} ${yz(lik(yakin))} uzak` : ""} · <span style="color:var(--vurgu)">${ac ? "▾ gizle" : "▸ ayrıntı"}</span></span></div>`;
   if (!ac) return `<div class="kart asrk" id="asrk" onpointerdown="AS_RK_T=Date.now()">${ozet}</div>`;
-  const sat = (ad, k, r) => { const o2 = R.ozR(r), lk = o2 <= R.mmR(r);
+  const sat = (ad, k, r) => { const o2 = R.ozR(r), lk = R.olurC(r);
     return `<div class="asrs"><span>Piyasa %${AS_SEN} ${ad}</span><b class="${sinif(k)}">${isaretli(k)}</b><span class="k">bakiye ${para(oz)} → <b class="${lk ? "eks" : ""}">${lk ? "likide olur" : para(o2)}</b></span></div>`; };
-  const tek = o => -Math.abs(o.x.adet) * o.f * X;
+  const tek = o => { const v = Math.abs(o.x.adet) * o.f * X; return -(o.izo ? Math.min(v, Math.abs(o.x.adet) * Math.abs(o.x.likidasyon - o.f)) : v); };
   const liste = R.L.slice().sort((a,b)=>(lik(a) ?? 9e9) - (lik(b) ?? 9e9)).map(o=>{ const ad = o.x.sembol.replace(/USDT$/,""), u = lik(o), uz = o.x.adet > 0;
     return `<div>${coinIkon(ad, "kucuk")}<span><b>${ea(ad)} <span class="pkz sen ${uz?"L":"S"}">${uz?"L":"S"}</span></b><span class="k">${u != null ? `likidasyon ${piyFiyat(o.x.likidasyon)} · <b class="${u < 0.15 ? "eks" : u < 0.4 ? "uy" : ""}">${yz(u)} ${uz ? "aşağıda" : "yukarıda"}</b>` : "likidasyon yok"}</span></span>
       <span class="asfr"><b class="eks">${isaretli(tek(o))}</b><span class="k">tek başına %${AS_SEN} ters</span></span></div>`; }).join("");
@@ -2120,7 +2139,7 @@ function asRisk(E, P){
     <div class="tsor asrc" role="group" aria-label="Hareket büyüklüğü">${[10,25,50,100].map(v=>`<button class="${AS_SEN==v?"on":""}" aria-pressed="${AS_SEN==v}" onclick="asSen(${v})">%${v}</button>`).join("")}</div>
     ${sat("yükselirse", kYuk, X)}${sat("düşerse", kDus, -X)}
     <div class="asfl">${liste}</div>
-    <p class="k" style="margin:10px 2px 0;line-height:1.45">Tahmin: tüm coinler aynı oranda hareket eder varsayılır; bakım teminatı borsanın likidasyon fiyatlarından çıkarıldı (≈\u00a0${para(R.MM)}). Funding, komisyon ve kayma dahil değil. Coin satırındaki likidasyon fiyatı diğer coinler yerinde kalırsa geçerlidir.</p></div>`;
+    <p class="k" style="margin:10px 2px 0;line-height:1.45">Tahmin: tüm coinler aynı oranda hareket eder varsayılır. ${R.C.length ? `Bakım teminatı borsanın likidasyon fiyatlarından çıkarıldı (≈\u00a0${para(R.MM)}).` : "İzole coin likide olursa yalnız kendi teminatı gider; boştaki para etkilenmez."} Funding, komisyon ve kayma dahil değil. Coin satırındaki likidasyon fiyatı diğer coinler yerinde kalırsa geçerlidir.</p></div>`;
 }
 // madde 883: Al-Sat long / short dengesi (Bot Özet'teki çubuğun aynısı) — bakiye kartının altında
 function asDenge(P){
@@ -2273,9 +2292,15 @@ async function islIstek(yol, govde){
   if (!d) d = {ok:false, hata:`sunucu yanıtı okunamadı (${r.status})`};
   return d;
 }
+function islSonEmir(){   // madde 934: pencere son gönderilen emrin yönü ve tutarıyla açılır; kayıt yoksa açık pozisyonlardaki son alım
+  const v = PIY_DEP("carry_isl_son"); if (v && (v.yon == "L" || v.yon == "S") && v.usd > 0) return v;
+  const L = (((ELLE_OZ||{}).pozisyonlar) || []).flatMap(x=>x.parcalar || []).filter(x=>x.t && x.adet && x.fiyat > 0).sort((a,b)=>b.t - a.t)[0];
+  return L ? {yon: L.adet > 0 ? "L" : "S", usd: Math.round(Math.abs(L.adet) * L.fiyat / 10) * 10 || 50} : {yon: "L", usd: 50};
+}
 function islAc(s, yon){
+  const son = islSonEmir();
   const yer = k => { try { return localStorage.getItem(k); } catch(_){ return null; } };
-  ISL = {s, yon: yon || "L", usd: Math.min(50, islMax()), boyut: "usd", risk: 5, tip:"MARKET", fiyat:"", tp:"", sl:"", tpsl: !!((ISL_DURUM||{}).koruma||{}).stop_zorunlu,
+  ISL = {s, yon: yon || son.yon, usd: Math.min(son.usd, islMax()), boyut: "usd", risk: 5, tip:"MARKET", fiyat:"", tp:"", sl:"", tpsl: !!((ISL_DURUM||{}).koruma||{}).stop_zorunlu,
          pin:"", poz:null, oniz:null, msj:null, mesgul:false, gor: yon ? "emir" : "poz", adim: null,
          aralik: yer("carry_isl_ar") || "1h", gtur: yer("carry_isl_gt") || "mum"};
   const el = $("#sheet"); el.hidden = false;
@@ -2595,7 +2620,7 @@ async function islFiyatGetir(s){
 const almOku = k => { try { return JSON.parse(localStorage.getItem(k) || "[]") || []; } catch(_){ return []; } };
 let ALM = almOku("carry_alarm"), ALM_CAL = almOku("carry_alarm_cal"), ALM_F = {}, ALM_WS = null, ALM_WSK = "";
 function almKaydet(){ try { localStorage.setItem("carry_alarm", JSON.stringify(ALM)); localStorage.setItem("carry_alarm_cal", JSON.stringify(ALM_CAL.slice(0, 10))); } catch(_){} }
-const almFiyat = s => ALM_F[s] > 0 ? ALM_F[s] : AS_F[s] > 0 ? AS_F[s] : (PIY[s]||{}).f > 0 ? PIY[s].f : null;
+const almFiyat = s => ALM_F[s] > 0 ? ALM_F[s] : HAM[s] > 0 ? HAM[s] : (PIY[s]||{}).f > 0 ? PIY[s].f : null;
 function almBagla(){
   const S = VERI_GOMULU || !window.WebSocket ? [] : [...new Set(ALM.map(a=>a.s))].sort(), k = S.join(",");
   if (!S.length){ if (ALM_WS){ ALM_WS.onclose = null; ALM_WS.close(); ALM_WS = null; ALM_WSK = ""; } return; }
@@ -2619,7 +2644,7 @@ function almCal(a, p){
   const d = document.createElement("div"); d.className = "almt " + (a.yon > 0 ? "yuk" : "dus");
   d.innerHTML = `<span>🔔</span><span><b>${ea(m)}</b><span class="k">dokun: ${ea(ad)} penceresini aç</span></span><button aria-label="Kapat">✕</button>`;
   d.onclick = e => { d.remove(); if (!e.target.closest("button")) islAc(a.s); };
-  el.prepend(d); [...el.children].slice(2).forEach(x=>x.remove()); setTimeout(()=>d.remove(), 60e3);
+  el.prepend(d); [...el.children].slice(1).forEach(x=>x.remove()); setTimeout(()=>d.remove(), 20e3);
   try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch(_){}
   try { const C = new (window.AudioContext || window.webkitAudioContext)(), o = C.createOscillator(), g = C.createGain();
     o.frequency.value = a.yon > 0 ? 880 : 520; g.gain.setValueAtTime(0.12, C.currentTime); g.gain.exponentialRampToValueAtTime(0.001, C.currentTime + 0.6);
@@ -2689,7 +2714,7 @@ function ruCal(s, baslik, metin, tur){
   const d = document.createElement("div"); d.className = "almt dus";
   d.innerHTML = `<span>⚠️</span><span><b>${ea(baslik)}</b><span class="k">${ea(metin)}${s ? " · dokun: penceresini aç" : ""}</span></span><button aria-label="Kapat">✕</button>`;
   d.onclick = e => { d.remove(); if (!e.target.closest("button") && s) islAc(s); };
-  el.prepend(d); [...el.children].slice(2).forEach(x=>x.remove()); setTimeout(()=>d.remove(), 90e3);
+  el.prepend(d); [...el.children].slice(1).forEach(x=>x.remove()); setTimeout(()=>d.remove(), 12e3);   // madde 934: tek ve kısa; geçmişi Alarmlar > Son çalanlar
   try { navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 300]); } catch(_){}
   try { const C = new (window.AudioContext || window.webkitAudioContext)(); for (const [i, fr] of [[0, 660], [0.25, 440]]){ const o = C.createOscillator(), g = C.createGain();
     o.frequency.value = fr; g.gain.setValueAtTime(0.14, C.currentTime + i); g.gain.exponentialRampToValueAtTime(0.001, C.currentTime + i + 0.22); o.connect(g).connect(C.destination); o.start(C.currentTime + i); o.stop(C.currentTime + i + 0.24); } } catch(_){}
@@ -2709,10 +2734,10 @@ function riskDenetle(){
     const s = x.sembol, ad = s.replace(/USDT$/,""), f = AS_F[s] > 0 ? AS_F[s] : null, kz = asKz(x), sh = x.adet < 0;
     if (RU.kz > 0) deg = ruKademe("kz:" + s, kz < 0 ? Math.floor(-kz / RU.kz) : 0, () => ruCal(s, `${ad} zararı ${isaretli(kz)}`, `${sh ? "short" : "long"} · eşik her ${para(RU.kz)}${f ? " · fiyat " + piyFiyat(f) : ""}`, "kz")) || deg;
     if (f){
-      const L = RU_IZ[s] = (RU_IZ[s] || []).filter(o=>simdi - o[0] < 15 * 60e3); if (!L.length || simdi - L[L.length-1][0] > 5e3) L.push([simdi, f]);
-      const uc = sh ? Math.min(...L.map(o=>o[1])) : Math.max(...L.map(o=>o[1])), ters = sh ? f / uc - 1 : 1 - f / uc;
+      const hf = ham(s, f), L = RU_IZ[s] = (RU_IZ[s] || []).filter(o=>simdi - o[0] < 15 * 60e3); if (!L.length || simdi - L[L.length-1][0] > 5e3) L.push([simdi, hf]);   // madde 932: hız gerçek fiyatla
+      const uc = sh ? Math.min(...L.map(o=>o[1])) : Math.max(...L.map(o=>o[1])), ters = sh ? hf / uc - 1 : 1 - hf / uc;
       if (RU.hiz > 0 && L.length > 3 && ters * 100 >= RU.hiz && simdi - (RU_D["hiz:" + s] || 0) > 30 * 60e3){ RU_D["hiz:" + s] = simdi; deg = true;
-        ruCal(s, `${ad} 15 dk'da %${(ters * 100).toFixed(1).replace(".",",")} ${sh ? "yükseldi" : "düştü"}`, `pozisyonuna karşı · ${piyFiyat(uc)} → ${piyFiyat(f)} · K/Z ${isaretli(kz)}`, "hiz"); }
+        ruCal(s, `${ad} 15 dk'da %${(ters * 100).toFixed(1).replace(".",",")} ${sh ? "yükseldi" : "düştü"}`, `pozisyonuna karşı · ${piyFiyat(uc)} → ${piyFiyat(hf)} · K/Z ${isaretli(kz)}`, "hiz"); }
       if (RU.lik > 0 && x.likidasyon > 0){ const u = Math.abs(x.likidasyon / f - 1) * 100, k = u <= RU.lik / 5 ? 3 : u <= RU.lik / 2 ? 2 : u <= RU.lik ? 1 : 0;
         deg = ruKademe("lik:" + s, k, () => ruCal(s, `${ad} likidasyona %${Math.round(u)} kaldı`, `likidasyon ${piyFiyat(x.likidasyon)} · fiyat ${piyFiyat(f)}`, "lik")) || deg; }
     }
@@ -2720,7 +2745,7 @@ function riskDenetle(){
   if (RU.fon > 0 && FON_ARA) for (const x of P){   // madde 921: funding yükü kademesi (her RU.fon %'de bir); aralıklar yüklenmeden ölçme
     const G = asFonGun(x), s = x.sembol, ad = s.replace(/USDT$/,""); if (!G) continue;
     deg = ruKademe("fon:" + s, G.oran < 0 ? Math.floor(-G.oran * 100 / RU.fon) : 0, () => ruCal(s, `${ad} funding günde ${isaretli(G.gun)}`,
-      `büyüklüğün %${(-G.oran*100).toFixed(1).replace(".",",")}'i · oran ${G.r < 0 ? "−" : ""}%${Math.abs(G.r*100).toFixed(3).replace(".",",")} / ${G.ara} sa · ${x.adet < 0 ? "short" : "long"} ödüyor`, "fon")) || deg;
+      `${(ISL_DURUM||{}).mod == "live" ? "" : "gerçek piyasa oranı, demo farklı · "}büyüklüğün %${(-G.oran*100).toFixed(1).replace(".",",")}'i · oran ${G.r < 0 ? "−" : ""}%${Math.abs(G.r*100).toFixed(3).replace(".",",")} / ${G.ara} sa · ${x.adet < 0 ? "short" : "long"} ödüyor`, "fon")) || deg;
   }
   for (const k of Object.keys(RU_D)) if (/^(kz|lik|fon):/.test(k) && !P.some(x=>k.endsWith(":" + x.sembol))){ delete RU_D[k]; deg = true; }   // kapanan pozisyon
   if (RU.hesap > 0 && P.length){ const T = P.reduce((a,x)=>a + asKz(x), 0);
@@ -2828,12 +2853,16 @@ function islEkEtki(O){
   if (H && H.ozkaynak != null && E.pozisyonlar){
     const P = E.pozisyonlar.map(x=>({...x, kz: asKz(x)})), oz = H.ozkaynak + P.reduce((a,x,i)=>a + x.kz - E.pozisyonlar[i].kz, 0);
     const P2 = P.filter(x=>x.sembol != O.sembol);
-    if (a1) P2.push({sembol: O.sembol, adet: a1, giris: g1, kz: a1 * ((AS_F[O.sembol] > 0 ? AS_F[O.sembol] : O.isaret) - g1), likidasyon: 0});
+    // madde 933: izolede yeni likidasyon ≈ adet ağırlıklı (eski likidasyon ile eklenen parçanınki); aynı kaldıraç varsayılır
+    const izA = (ISL_DURUM||{}).izole, izo = var0 ? !!P0.izole : !!izA, kal = (izA && izA.kaldirac) || 3, lE = O.fiyat * (1 - sg / kal) / (1 - sg * 0.015);
+    const l0 = var0 && P0.likidasyon > 0 ? P0.likidasyon : 0, l1 = !izo || !a1 ? 0 : !var0 ? lE : ayni ? (l0 ? (Math.abs(a0) * l0 + O.adet * lE) / Math.abs(a1) : 0) : (a0 > 0) == (a1 > 0) ? l0 : lE;
+    if (a1) P2.push({sembol: O.sembol, adet: a1, giris: g1, kz: a1 * ((AS_F[O.sembol] > 0 ? AS_F[O.sembol] : O.isaret) - g1), likidasyon: l1, izole: izo});
+    if (l1) satir.push(["Likidasyon", `${l0 ? piyFiyat(l0) + " → " : ""}≈\u00a0<b>${piyFiyat(l1)}</b>`]);
     const R1 = asRiskHesap(oz, P), R2 = asRiskHesap(oz, P2), X = AS_SEN / 100, yuk = R2.A < 0 || (!R2.A && R1.A < 0);
     if (R2.L.length){
-      const k = R => (yuk ? 1 : -1) * R.A * X, e = R => yuk ? R.yuk : R.dus, yz = v => v == null ? "yok" : "%" + Math.round(v * 100);
-      satir.push([`Piyasa %${AS_SEN} ${yuk ? "yükselirse" : "düşerse"}`, `<span class="${sinif(k(R1))}">${R1.L.length ? isaretli(k(R1)) : "—"}</span> → <b class="${sinif(k(R2))}">${isaretli(k(R2))}</b>`],
-                 ["Hesap likide olur", `${yz(e(R1))} ${yuk ? "yükselişte" : "düşüşte"} → <b class="${e(R2) != null && (e(R1) == null || e(R2) < e(R1) - 0.005) ? "eks" : ""}">${yz(e(R2))}</b>`]);
+      const k = R => R.kz((yuk ? 1 : -1) * X), e = R => yuk ? R.yuk : R.dus, yz = v => v == null ? "yok" : "%" + Math.round(v * 100);
+      satir.push([`Piyasa %${AS_SEN} ${yuk ? "yükselirse" : "düşerse"}`, `<span class="${sinif(k(R1))}">${R1.L.length ? isaretli(k(R1)) : "—"}</span> → <b class="${sinif(k(R2))}">${isaretli(k(R2))}</b>`]);
+      if (R1.C.length || R2.C.length) satir.push(["Hesap likide olur", `${yz(e(R1))} ${yuk ? "yükselişte" : "düşüşte"} → <b class="${e(R2) != null && (e(R1) == null || e(R2) < e(R1) - 0.005) ? "eks" : ""}">${yz(e(R2))}</b>`]);
     }
   }
   return satir.length || not.length ? {satir, not} : null;
@@ -3099,6 +3128,7 @@ async function islOnayla(){   // basılı tutma tamamlanınca
   const d = await islIstek(yol, {...A.govde, pin: ISL.pin});
   if (!ISL) return; ISL.mesgul = false;
   if (!d.ok){ ISL.msj = {hata: d.hata}; islCiz(); return; }
+  if (yol == "emir" && !(ISL.poz && ISL.poz.pozisyon && ISL.poz.pozisyon.adet && (ISL.poz.pozisyon.adet > 0) != (A.govde.yon == "L")) && +A.govde.usd > 0) PIY_DEP("carry_isl_son", {yon: A.govde.yon, usd: Math.round(+A.govde.usd * 100) / 100});   // azaltma emri varsayılanı değiştirmez
   const pdIdi = A.pd; ISL.adim = null; ISL.oniz = null; if (pdIdi) ISL.pd = null; if (yol == "iz") ISL.izAc = false; if (yol == "teminat"){ ISL.tmAc = false; ISL.tm = ""; }
   ISL.msj = {ok: pdIdi ? "Bu alımın TP / stop'u kaydedildi" : yol=="emir" ? `${d.emir.durum=="FILLED" ? "Doldu" : d.emir.durum=="NEW" ? "Emir bekliyor" : "Gönderildi"}: ${d.emir.tip=="LIMIT"?"limit":"piyasa"} ${d.emir.adet.toLocaleString("tr-TR")} adet`
                  + (d.tpsl && d.tpsl.length ? `, ${d.tpsl.map(x=>(x.tur=="SL"?"stop":x.tur)+" "+piyFiyat(x.fiyat)).join(", ")}` : "") + (d.tpsl_hata ? `. ⚠️ ${d.tpsl_hata}` : "")
@@ -3167,14 +3197,14 @@ function islCiz(){
     if (varPoz && I.gor=="poz"){
       const deger = Math.abs(pz.adet) * (PR.isaret || pz.giris), kzp = pz.giris>0 ? pz.kz / (Math.abs(pz.adet) * pz.giris) * 100 : null;
       const tTP = PR.tpsl.find(x=>x.tur=="TP"), tSL = PR.tpsl.find(x=>x.tur=="SL");
-      const likU = pz.likidasyon>0 && PR.isaret ? Math.abs(PR.isaret / pz.likidasyon - 1) * 100 : null;
+      const likU = pz.likidasyon>0 && PR.isaret ? Math.abs(pz.likidasyon / PR.isaret - 1) * 100 : null;
       const kut = (e, d) => `<div class="iku"><span class="k">${e}</span><b>${d}</b></div>`;
       h += `<div class="ipoz"><div class="iph"><div><span class="iyon ${uzun?"L":"S"}">${uzun?"Long":"Short"}</span><span class="iadet">${Math.abs(pz.adet).toLocaleString("tr-TR")}\u00a0adet</span></div>
           <div class="ikz ${sinif(pz.kz)}">${pz.kz>=0?"▲":"▼"}\u00a0${isaretli(pz.kz)}<small>${kzp==null?"":(kzp>=0?"+":"")+kzp.toFixed(2).replace(".",",")+"%"}</small></div></div>
         <div class="ikg">${kut("Giriş", fg(pz.giris))}${kut("Şimdi", fg(PR.isaret) + uzak(PR.isaret, pz.giris))}${kut("Değer", para(deger))}
           ${kut("TP", tTP ? fg(tTP.fiyat) + uzak(tTP.fiyat, PR.isaret) : "<span class='k'>yok</span>")}${kut("Stop", tSL ? fg(tSL.fiyat) + uzak(tSL.fiyat, PR.isaret) : PR.tpsl.some(x=>x.tur=="IZ") ? `<span class="k">iz süren %${islGos(PR.tpsl.find(x=>x.tur=="IZ").oran)}</span>` : "<span class='uyr'>yok</span>")}
           ${kut("Likidasyon", pz.likidasyon>0 ? fg(pz.likidasyon) : "—")}</div>
-        ${likU!=null ? `<div class="ilik"><div class="ilikb"><span style="width:${Math.max(4, Math.min(100, likU / 50 * 100)).toFixed(0)}%" class="${likU<10?"kr":likU<30?"tu":"ye"}"></span></div><span class="k">likidasyona %${likU.toFixed(0)} uzak</span></div>` : ""}${islGelirHtml(PR, pz)}</div>
+        ${likU!=null ? `<div class="ilik"><div class="ilikb"><span style="width:${Math.max(4, Math.min(100, likU / 50 * 100)).toFixed(0)}%" class="${likU<10?"kr":likU<30?"tu":"ye"}"></span></div><span class="k">likidasyona %${likU.toFixed(0)} ${uzun ? "düşüş" : "yükseliş"} var</span></div>` : ""}${islGelirHtml(PR, pz)}</div>
         ${islTmHtml()}
         ${islNotHtml()}
         <div class="ibas">Kapat</div><div class="iseg kucuk"><button onclick="islKapatOnay(0.25)">%25</button><button onclick="islKapatOnay(0.5)">%50</button><button class="tehlike" onclick="islKapatOnay(1)">Tümü</button></div>
@@ -3307,7 +3337,7 @@ function kivilcim(s, p, f, renk, W=160, H=64){   // madde 755: W/H = gösterildi
   const M = MUM[s], simdi = Date.now();
   if (!M || M.bas !== gunBasi(simdi)) return `<div class="grbekle iskelet"></div>`;
   const nok = M.nok.filter(n => n[0] < simdi - 1e3);   // tamamlanan mumlar; son nokta anlık fiyat
-  if (f) nok.push([simdi, f]);
+  if (f) nok.push([simdi, ham(s, f)]);
   if (nok.length < 2) return `<div class="grbekle">gün yeni başladı (03:00)…</div>`;
   // madde 743: en küçük dikey aralık fiyatın %1'i (gün başında 2-3 mumluk oynama duvar gibi görünmesin)
   const lab = nok.map((n,i)=>`${i == nok.length-1 && f ? "şimdi" : gzSaat(n[0])} · ${piyFiyat(n[1])}`);   // madde 924
@@ -3338,7 +3368,7 @@ function kutuIc(s, p, k){
   const g = ok ? p.miktar * (f - p.giris) : p.gerceklesmemis, usd = ok ? Math.abs(p.miktar) * f : p.usd;
   const renk = css((ky||0) >= 0 ? "--art" : "--eks");
   const o = ONCEKI[s], flas = (o && f && f!==o) ? (f>o ? "yukari" : "asagi") : ""; ONCEKI[s] = f;
-  const M = MUM[s], acilis = M && M.bas===gunBasi() && M.nok.length ? M.nok[0][1] : null, bg = acilis && f ? (f/acilis - 1) : null;
+  const M = MUM[s], acilis = M && M.bas===gunBasi() && M.nok.length ? M.nok[0][1] : null, bg = acilis && f ? (ham(s, f)/acilis - 1) : null;
   return `<div class="ad"><span>${s.replace(/USDT$/,"")}</span><span class="k">${para(usd)}</span></div>
     <div class="f ${flas}">${fiyatYaz(f)}</div><div class="gr"><span>giriş ${fiyatYaz(p.giris)}</span>${bg!=null?`<span class="${sinif(bg)}">bugün ${yz(bg)}</span>`:""}</div>
     <div class="y ${sinif(ky)}"><span class="rz">${ok_(ky)} ${ky==null?"—":Math.abs(ky).toFixed(2).replace(".",",")+"%"}</span><small>${g==null?"":isaretli(g)}</small></div>
@@ -3352,7 +3382,7 @@ function satirIc(s, p, k){
   const D = k.stop_durum, sv = D && !D.kapali && p.miktar>0 ? (D.coin||{})[s.replace(/USDT$/,"")] : null;
   const uy = sv!=null && sv <= -D.esik_coin*0.5 ? `<span class="w ${sv<=-D.esik_coin?'e':''}" title="koşullu stop'a yakın">!</span>` : "";
   const ac = ACIK.has("p"+s), renk = css((ky||0) >= 0 ? "--art" : "--eks");
-  const M = MUM[s], acilis = M && M.bas===gunBasi() && M.nok.length ? M.nok[0][1] : null, bg = acilis && f ? (f/acilis - 1) : null;
+  const M = MUM[s], acilis = M && M.bas===gunBasi() && M.nok.length ? M.nok[0][1] : null, bg = acilis && f ? (ham(s, f)/acilis - 1) : null;
   return `<div class="ust" onclick="pozAc('${s}')"><span class="c"><b>${s.replace(/USDT$/,"")}</b><span class="yb">${p.miktar>0?"L":"S"}</span>${uy}</span>
       <span class="u">${para(usd)}</span><span class="p"><span class="rz ${sinif(ky)}">${ky==null?"—":(ky>=0?"+":"−")+Math.abs(ky).toFixed(1).replace(".",",")+"%"}</span></span><span class="g ${sinif(g)}">${g==null?"":isaretli(g)}</span></div>
     ${ac ? `<div class="det"><div class="f">${fiyatYaz(f)}</div><div class="gr"><span>giriş ${fiyatYaz(p.giris)}</span>${bg!=null?`<span class="${sinif(bg)}">bugün ${yz(bg)}</span>`:""}</div>
@@ -3530,6 +3560,7 @@ function canliBoya(){
   { const e = document.getElementById("taraf-E"); if (e) e.innerHTML = `${para(eT[0])} · <span class="${sinif(eT[1])}">${eT[1]>=0?"▲":"▼"}\u00a0${isaretli(eT[1])}</span>`; }
   if (SHEET){ const si = $("#sheetic"), sp = (k.pozisyonlar||{})[SHEET]; if (si && sp) si.innerHTML = sheetIc(SHEET, sp, k); else if (!sp) sheetKapat(); }
   if (sayfa=="gecmis"){ const gs = $("#gsade"); if (gs) gs.innerHTML = gecmisSade(k); }   // madde 757: geçmiş de saniyelik canlı
+  const oz = $("#opz"); if (oz){ const t = document.createElement("div"); t.innerHTML = ozetPoz(k); if (t.firstElementChild && oz.innerHTML !== t.firstElementChild.innerHTML) oz.innerHTML = t.firstElementChild.innerHTML; }   // madde 932
   const dn = $("#denge"); if (dn) dn.innerHTML = dengeIc(taraf);
   const ih = $("#isi"); if (ih){ ih.innerHTML = isiHarita(k); isiSigdir(); }
   const eg2 = $("#egri"); if (eg2) eg2.innerHTML = egriIc(k);
@@ -3725,7 +3756,7 @@ function ozetPoz(k){
   let L = 0, S = 0, nl = 0, ns = 0, g = 0;
   for (const [s, p] of P){ const d = pozDeger(s, p); if (p.miktar > 0){ L += d.usd||0; nl++; } else { S += d.usd||0; ns++; } g += d.g||0; }
   const T = L + S || 1, kit = k.kitap_canli!=null ? k.kitap_canli : k.kitap;
-  return `<a class="kart opz" href="#poz" onclick="sayfaSec('poz');return false">
+  return `<a class="kart opz" id="opz" href="#poz" onclick="sayfaSec('poz');return false">
     <div class="opzh"><span><b>Pozisyonlar</b><span class="say">${P.length}</span></span><span class="k">açık <b class="${sinif(g)}">${isaretli(g)}</b> ›</span></div>
     <div class="opzb"><i class="l" style="flex:${L.toFixed(2)}"></i><i class="s" style="flex:${S.toFixed(2)}"></i></div>
     <div class="opzl"><span><i class="l"></i>Long ${nl} · <b>${para(L)}</b></span><span>Short ${ns} · <b>${para(S)}</b><i class="s"></i></span></div>
@@ -3747,7 +3778,7 @@ function stopYakin(k, s, p){
 }
 function minik(s, p, f, renk){   // satır içi mini grafik: yalnız çizgi (60x24)
   const M = MUM[s]; if (!M || M.bas !== gunBasi() || !M.nok.length) return `<svg class="dsp" viewBox="0 0 60 24" aria-hidden="true"></svg>`;
-  const v = M.nok.map(n=>n[1]); if (f) v.push(f); if (v.length < 2) return `<svg class="dsp" viewBox="0 0 60 24" aria-hidden="true"></svg>`;
+  const v = M.nok.map(n=>n[1]); if (f) v.push(ham(s, f)); if (v.length < 2) return `<svg class="dsp" viewBox="0 0 60 24" aria-hidden="true"></svg>`;
   let lo = Math.min(...v), hi = Math.max(...v); const m = Math.max(hi - lo, 0.01 * (f || v[v.length-1])); const o = (lo + hi) / 2; lo = o - m/2; hi = o + m/2;
   const d = v.map((x,i)=>`${i?"L":"M"}${(1 + i/(v.length-1)*58).toFixed(1)} ${(22 - (x-lo)/(hi-lo)*20).toFixed(1)}`).join("");
   return `<svg class="dsp" viewBox="0 0 60 24" aria-hidden="true"><path d="${d}" fill="none" stroke="${renk}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -3831,7 +3862,7 @@ function sheetKapat(){ SHEET = null; CIKIS_TUM = false; const el = $("#sheet"); 
 addEventListener("keydown", e=>{ if (e.key === "Escape" && SHEET) sheetKapat(); });
 function sheetIc(s, p, k){
   const {f, ky, g, usd} = pozDeger(s, p), renk = css((g||0) >= 0 ? "--art" : "--eks"), uzun = p.miktar > 0;
-  const M = MUM[s], acilis = M && M.bas===gunBasi() && M.nok.length ? M.nok[0][1] : null, bg = acilis && f ? (f/acilis - 1) : null;
+  const M = MUM[s], acilis = M && M.bas===gunBasi() && M.nok.length ? M.nok[0][1] : null, bg = acilis && f ? (ham(s, f)/acilis - 1) : null;
   const W = Math.max(240, Math.min(560, innerWidth) - 48);
   const F = FUND[s], fr = F && p.miktar ? -p.miktar * f * F.r : null;
   const D = k.stop_durum, sv = uzun && D && !D.kapali ? (D.coin||{})[s.replace(/USDT$/,"")] : null, ec = D ? D.esik_coin : 0.45;
@@ -4231,7 +4262,7 @@ async function yukle(){
   // dolumları Piyasa açılmadan hiç yüklenmiyordu. Açıksa elle özeti hemen yüklenir.
   if (ALAN == "alsat" && !ISL && VERI && ELLE_OZ && !$("#piyelle") && sayfa == "alsat") ciz();
 }
-yukle(); if(!VERI_GOMULU){ setInterval(yukle, 60000); setInterval(canliBoya, 1000); }
+dmYukle(); yukle(); if(!VERI_GOMULU){ setInterval(dmYukle, 30000); setInterval(yukle, 60000); setInterval(canliBoya, 1000); }
 if(!VERI_GOMULU && "serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js"); }catch(e){} }
 if(!VERI_GOMULU){ bldDurum(); setTimeout(uyariYukle, 1500); setInterval(uyariYukle, 60000); }   // madde 929 / 930
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ()=>VERI && ciz());
@@ -4303,7 +4334,7 @@ def uygulama(klasorler: list[str]):
         r.headers["Referrer-Policy"] = "no-referrer"
         r.headers["Cache-Control"] = r.headers.get("Cache-Control") if request.path.startswith(("/font/", "/ikon-")) else "no-store"
         r.headers["Content-Security-Policy"] = ("default-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; "
-                                                "style-src 'unsafe-inline'; connect-src 'self' wss://fstream.binance.com https://fapi.binance.com; img-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'")
+                                                "style-src 'unsafe-inline'; connect-src 'self' wss://fstream.binance.com https://fapi.binance.com https://demo-fapi.binance.com; img-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'")
         return r
 
     # MADDE 680: PWA — telefonda "Ana ekrana ekle" ile uygulama gibi açılır (Tailscale HTTPS adresinde). Önbellek YALNIZ kabuk

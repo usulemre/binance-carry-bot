@@ -186,7 +186,7 @@ _sy2 = app.get("/").data
 kontrol("sayfada ısı haritası, funding, yıllık takvim, tema", all(x in _sy2 for x in (b"isiHarita", b"fundSatir", b"yillik(", b"temaDegis", b"bugunEgri")))
 # MADDE 732: anlık fiyat (tarayıcı -> Binance herkese açık akış)
 _csp = app.get("/").headers["Content-Security-Policy"]
-kontrol("CSP yalnız Binance herkese açık akışı / REST", "connect-src 'self' wss://fstream.binance.com https://fapi.binance.com;" in _csp, _csp)
+kontrol("CSP yalnız Binance herkese açık akışı / REST", "connect-src 'self' wss://fstream.binance.com https://fapi.binance.com https://demo-fapi.binance.com;" in _csp, _csp)
 _sy = app.get("/").data
 kontrol("sayfada markPrice akışı ve canlı hücre kimlikleri", b"@markPrice@1s" in _sy and b'id="t-${x[0]}"' in _sy and b"fapi/v1/klines" in _sy and b'id="gerc"' in _sy)
 
