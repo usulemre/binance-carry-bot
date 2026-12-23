@@ -10097,3 +10097,6 @@ Toplamın tüm dönemde > 0 olması için kalan 3,5 ayda ≈ +%82 gerekir; Sharp
 Backtest ×1,15, 1 → 21 Ara: +%2,00 (1-9 Ara −4,97 · 10-21 Ara +7,33). Demo aynı günler: −%2,05 (1-9 −5,51 · 10-21 +3,66); demo ay toplamı 23 Ara itibarıyla +%1,75.
 Gün korelasyonu 0,52, aynı yön %76; 17/18/20 Ara'da ters (bt +3,3/+2,8/−1,4, demo −0,2/−1,8/+3,3) — gün kayması değil, ayrı incelenmeli.
 7 Kas → 21 Ara: backtest −%8,28 · demo −%9,48 (fark 1,2 puan; önceki BTW farkıyla uyumlu). Sonuç: genel olarak aynı yolda.
+888 ek (coin bazında, gk defteri): 20 Ara farkının çoğu BTW (bt −3,49 puan; demo BTW işlemiyor) — BTW'siz bt +2,18 vs demo +3,3. 17/18 Ara BTW'siz bt +2,41 / +1,74 vs demo −0,2 / −1,8 → BTW açıklamıyor.
+17 Ara bt büyük kalemler: O short +1,77 · BTW +0,96 · STRK long +0,61 · CAP short +0,59 · FIGHT short +0,49 · RIVER short −1,53. 18 Ara: EDEN long +1,57 · STRK +1,08 · BTW +1,04 · RIVER short −1,04 · HYPE short −0,40.
+1-21 Ara gk toplamı +2,79 (gunluk serisi +2,00 — tanım farkı), BTW'siz +6,34 → Aralık'ta demo ile fark BTW dışında ≈ 8 puan; Kasım'daki "fark = BTW" açıklaması Aralık'a uymuyor. Demo'nun coin dökümü bekleniyor.
