@@ -10105,3 +10105,8 @@ Gün korelasyonu 0,52, aynı yön %76; 17/18/20 Ara'da ters (bt +3,3/+2,8/−1,4
 AKE gerçeği (gk + zemin): bot long 31 Eki → 21 Kas; çıkış ≈ 0,0055-0,0028; sonra 30 Kas 0,0009, 21 Ara 0,0004 (tutsa ≈ −%93 daha). 27 Kas'tan short, +1,6 puan.
 Genel ölçü: gk defterinde her pozisyon dönemi (aynı yön, ağırlık ≠ 0 kesintisiz). Dönem zararla bittiyse (fiyat katkısı toplamı < 0), çıkış gününden ileri 7 ve 30 gün aynı yönde fiyat getirisi (funding hariç).
 HÜKÜM: "tutmak kazandırırdı" ancak ileri 30 g ortalaması > 0 VE medyanı > 0 VE t > 2 (2022-01 → 2026-09). Ayrıca Eki-Ara 2026, long/short ayrı.
+**SONUÇ 889 (`arastirma_m889_tutsaydi.py`): ön kayıtlı hüküm (hepsi) → TUTMAK KAZANDIRMAZDI (30 g ort −%0,8, medyan −%1,8, t −1,4). AMA YÖNE GÖRE TAM TERS:**
+8056 pozisyon dönemi, 4230'u zararla kapanmış. 2022-01 → 2026-09, ileri 30 g (fiyat, funding hariç):
+- Zararla kapanan LONG tutulsaydı: ort −%3,2 · medyan −%8,4 · kazanan %35 · t −4,3 → çıkmak doğru (AKE tipik örnek). Eki-Ara 2026: −%25,5, kazanan %6.
+- Zararla kapanan SHORT tutulsaydı: ort +%2,5 · medyan +%7,0 · kazanan %61 · t +2,8 → tutmak daha iyi. Eki-Ara 2026: +%27,0, kazanan %93.
+Kullanıcının FIGHT (short) gözlemi short tarafında genel olarak doğru; AKE (long) gözlemi yanlış. ÇEKİNCE: short tarafı ön kayıtlı hüküm değil, ayrıca test edilmeli; getiriler −%100'de kırpıldı (short kuyruğu eksik ölçülür), funding hariç. Sonraki adım (kullanıcı onayıyla): g33'e varsayılan KAPALI "zarardaki short'u N gün daha tut" anahtarı + önkayıtlı motor kolu.
