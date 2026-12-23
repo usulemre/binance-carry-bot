@@ -1788,7 +1788,8 @@ def uygulama(kapi_fabrika=None):
 
     @app.get("/gecmis")
     def r_gecmis():
-        return calistir(lambda: gecmis(kapi()))
+        import alsat_karne
+        return calistir(lambda: {**gecmis(kapi()), "karne": alsat_karne.ozet_oku(_karne_yol())})
 
     @app.get("/pozisyon/<sem>")
     def r_poz(sem):
@@ -1867,6 +1868,25 @@ def _uyari_dongu(app) -> None:
         time.sleep(alsat_izci.TUR_SN)
 
 
+def _karne_yol() -> str:
+    return ayarlar().get("karne") or os.path.join("defter", "alsat_karne.json")
+
+
+def _karne_dongu(app) -> None:
+    """MADDE 938: 10 dk'da bir giriş karnesi (alsat_karne; yalnız okur). Hata döngüyü durdurmaz."""
+    import alsat_karne
+    kapi = app.config["kapi"]
+    k = alsat_karne.Karne(_karne_yol(), lambda: kapi().ic, lambda: donem_oku(kapi()).get("t"), _gelirler, alsat_karne.piyasa)
+    time.sleep(20)
+    while True:
+        try:
+            if kapi().ayar.get("ayri"):
+                k.tur()
+        except Exception as e:
+            logger.warning("giriş karnesi: %s", str(e)[:200])
+        time.sleep(alsat_karne.TUR_SN)
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="carry panel işlem kapısı (yalnız 127.0.0.1)")
@@ -1878,6 +1898,7 @@ def main(argv=None) -> int:
     app = uygulama()
     threading.Thread(target=_anlik_dongu, args=(app,), daemon=True).start()   # madde 852
     threading.Thread(target=_uyari_dongu, args=(app,), daemon=True).start()   # madde 930
+    threading.Thread(target=_karne_dongu, args=(app,), daemon=True).start()   # madde 938
     serve(app, host="127.0.0.1", port=a.port, threads=2)
     return 0
 

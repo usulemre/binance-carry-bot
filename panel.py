@@ -1420,6 +1420,7 @@ th{color:var(--soluk);font-weight:500}td.l,th.l{text-align:left}.tablo{overflow-
 .isl .ibtn.tut::before{content:"";position:absolute;inset:0;width:0;background:rgba(255,255,255,.28);transition:width 0s}.isl .ibtn.tut.dolu::before{width:100%;transition:width .7s linear}
 .dnm{margin-top:12px;padding:6px 12px;border-radius:12px;background:var(--kart2);font-size:13px}.dnm .dnh,.dnm .dnr{display:grid;grid-template-columns:62px 58px minmax(0,1fr) 54px;gap:8px;align-items:center}.dnm .dnh{font-size:11px;color:var(--soluk);padding:4px 0;margin:0}.dnr{padding:7px 0;border-top:1px solid var(--cizgi)}.dna{font-weight:600;line-height:1.2}.dnz{min-width:0}.dnb{position:relative;display:block;height:6px;border-radius:3px;background:var(--cizgi)}.dnb i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--vurgu);border:2px solid var(--kart2)}.dnu{display:flex;justify-content:space-between;font-size:11px;color:var(--soluk);margin-top:3px;gap:4px}.dns{width:54px;height:22px}
 .asg{width:100%;height:auto;display:block;margin:4px 0 6px}.asgt{font-size:11px;fill:var(--soluk)}.asg .asgt{font-variant-numeric:tabular-nums}.asekb{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.asekb h2{margin:0}.asekb b{font-size:20px}.asekd{font-size:14px;font-weight:600;margin-top:2px}.asekd .k{font-weight:400}.asega{display:flex;margin:10px 0 6px}.asega button{flex:1}.aseka{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px}.aseka span{display:block;font-size:12px;color:var(--soluk)}.aseka b{font-size:14px}.kes{display:inline-block;width:16px;border-top:2px dashed var(--soluk);vertical-align:middle}
+.knr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--cizgi);font-size:14px}.knr small{display:block;font-size:12px;color:var(--soluk);font-weight:400;margin-top:1px}.knr>span:last-child{text-align:right;flex:none;font-variant-numeric:tabular-nums}.kn .ash{margin:14px 0 6px}.knaz{opacity:.6}.knn{font-size:12px;line-height:1.4;border-top:1px solid var(--cizgi);padding-top:9px}
 .pksn{display:block;font-size:12px;font-weight:600;line-height:1.35;margin-top:2px}.sny{color:var(--art)}.snu{color:var(--uyari)}.snk{color:var(--eks)}.isn{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}.isn b{display:block}.isn .k{font-size:12.5px;line-height:1.4;display:block;margin-top:2px}
 .asoz{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.asb{font-size:20px;font-weight:700;margin-top:2px}.asb .k{font-size:12px;font-weight:500}
 .elp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--kart2);font-size:13.5px}.elh{font-weight:700;margin-bottom:6px}.elr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;line-height:1.4}.elr .r{text-align:right}.eld{margin-top:8px}.eld summary{cursor:pointer;color:var(--soluk);font-size:13px;padding:4px 0}
@@ -1895,13 +1896,22 @@ function enDerin(E){   // tepeden dibe en büyük düşüş (oran, tepe, dip)
   return r;
 }
 let AS_EGA = (()=>{ try { return localStorage.getItem("carry_egri_aralik") || "tum"; } catch(_){ return "tum"; } })();
-const AS_EGL = {gun: ["Gün", 1, "son 24 saat"], hafta: ["Hafta", 7, "son 7 gün"], ay: ["Ay", 30, "son 30 gün"], tum: ["Tümü", 0, "başlangıçtan beri"]};
-function asEgAralik(a){ AS_EGA = a; try { localStorage.setItem("carry_egri_aralik", a); } catch(_){} gzGizle(); const e = $("#as-eg"), A = asGecmisCanliVeri(); if (e && A) e.innerHTML = asEgri(A.egri); }
-function asEgri(E){
+const AS_EGL = {gun: "Gün", hafta: "Hafta", ay: "Ay", tum: "Tümü"};
+// madde 939: aralıklar alttaki gün listesiyle AYNI (gecmisSade): gün 03:00'te başlar (00:00 UTC), hafta = bugün dahil 7 gün, ay = ayın 1'i.
+// Aralık başı = önceki günün kapanış bakiyesi; böylece eğrideki kazanç listedeki toplamla birebir tutar.
+function egriKes(E, G, a){
+  if (a == "tum" || !G || !G.length) return E;
+  const son = G[G.length-1].t, kes = a == "gun" ? son : a == "hafta" ? new Date(Date.parse(son + "T00:00:00Z") - 6 * 864e5).toISOString().slice(0,10) : son.slice(0,7) + "-01";
+  const i = G.findIndex(g=>g.t >= kes); if (i <= 0) return E;
+  const b = Date.parse(G[i].t + "T00:00:00Z"); return [[b, G[i-1].oz], ...E.filter(x=>x[0] > b)];
+}
+function asEgAralik(a){ AS_EGA = a; try { localStorage.setItem("carry_egri_aralik", a); } catch(_){} gzGizle(); const e = $("#as-eg"), A = asGecmisCanliVeri(); if (e && A) e.innerHTML = asEgri(A.egri, A.gunler); }
+function asEgri(E, G){
   if (!E || E.length < 2) return `<div class="kart"><h2>Hesap eğrisi</h2><div class="k">Birkaç saat içinde oluşur (özkaynak 5 dk'da bir kaydediliyor).</div></div>`;
   if (!AS_EGL[AS_EGA]) AS_EGA = "tum";
-  const [, gunS, donAd] = AS_EGL[AS_EGA];
-  if (gunS){ const sn = E[E.length-1][0] - gunS * 864e5, k = E.findIndex(x=>x[0] >= sn); E = E.slice(Math.max(0, Math.min(k - 1, E.length - 2))); }   // aralık başındaki son bilinen değer dahil
+  const gunS = AS_EGA != "tum", sg = G && G.length ? G[G.length-1].t : "";
+  const donAd = {gun: "bugün, 03:00'ten beri", hafta: "son 7 gün", ay: sg ? AYAD[+sg.slice(5,7)-1] : "bu ay", tum: "başlangıçtan beri"}[AS_EGA];
+  E = egriKes(E, G, AS_EGA);
   const W = Math.max(260, Math.min(920, (($("#icerik")||{}).clientWidth || 390) - 30)), H = W > 600 ? 260 : 210, sag = 46, ust = 20, alt = H - 24, PW = W - sag;
   const D = seyrelt(E, 110), t0 = E[0][0], t1 = E[E.length-1][0], bas = E[0][1], son = E[E.length-1][1], V = E.map(x=>x[1]), mx = Math.max(...V), mn = Math.min(...V);
   const ham_ = Math.max(mx - mn, mx * 0.004) / 3, us = 10 ** Math.floor(Math.log10(ham_)), ad = [1,2,2.5,5,10].map(k=>k*us).find(k=>k >= ham_);
@@ -1915,7 +1925,7 @@ function asEgri(E){
   const gz = gzKayit("asegri", {px: D.map(x=>X(x[0])), py: D.map(x=>Y(x[1])), lab: D.map((x,i)=>`${i == D.length-1 ? "şimdi" : tz(x[0])} · ${para(x[1])}`), renk, ust, alt, w: PW});
   return `<div class="kart asek"><div class="asekb"><h2>Hesap eğrisi</h2><b>${para(son)}</b></div>
     <div class="asekd"><span class="${sinif(fk)}">${fk >= 0 ? "▲" : "▼"}\u00a0${isaretli(fk)}${bas > 0 ? ` (${fk >= 0 ? "+" : "−"}%${Math.abs(fk / bas * 100).toFixed(1).replace(".",",")})` : ""}</span> <span class="k">${donAd}</span></div>
-    <div class="gdon asega" role="group" aria-label="Eğri aralığı">${Object.entries(AS_EGL).map(([a,x])=>`<button class="${AS_EGA==a?"on":""}" aria-pressed="${AS_EGA==a}" onclick="asEgAralik('${a}')">${x[0]}</button>`).join("")}</div>
+    <div class="gdon asega" role="group" aria-label="Eğri aralığı">${Object.entries(AS_EGL).map(([a,x])=>`<button class="${AS_EGA==a?"on":""}" aria-pressed="${AS_EGA==a}" onclick="asEgAralik('${a}')">${x}</button>`).join("")}</div>
     <svg viewBox="0 0 ${W} ${H}" class="asg" role="img" aria-label="Hesap eğrisi: ${para(bas)} ile başladı, şimdi ${para(son)}, en yüksek ${para(mx)}, en derin düşüş yüzde ${Math.round(-dd.o*100)}"${gz}>
     ${iz.map(v=>`<line x1="0" x2="${PW}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${css("--cizgi")}"/><text x="${W}" y="${(Y(v)+4).toFixed(1)}" class="asgt" text-anchor="end">${sy(v)}</text>`).join("")}
     <path d="${yol}L${X(t1).toFixed(1)} ${alt}L${X(t0).toFixed(1)} ${alt}Z" fill="${renk}" opacity=".1"/>
@@ -1944,7 +1954,7 @@ function asGecmisSayfa(A){   // madde 868: bot Geçmiş'i gibi sade — özet + 
   if (!AS_GEC) return `<div class="kart"><div class="iskelet" style="height:34px;width:60%"></div><div class="iskelet" style="height:150px;margin-top:14px"></div></div>`;
   if (AS_GEC.hata) return `<div class="kart bos">${ea(AS_GEC.hata)}</div>`;
   const P = asGecmisParca(A || asGecmisCanliVeri()), ac = ACIK.has("asay"), n = (AS_GEC.coin_ozet||[]).length;
-  return `<div id="as-eg">${P.eg}</div><div id="as-ust">${P.ust}</div><div id="as-oz">${P.oz}</div>
+  return `<div id="as-eg">${P.eg}</div><div id="as-ust">${P.ust}</div><div id="as-oz">${P.oz}</div>${asKarne(AS_GEC.karne)}
     <div id="as-coin">${P.coin}</div>${P.kap}
     <div class="kart" style="padding:0"><button class="gayr" onclick="olayAc('asay')">${ac?"▾":"▸"} Ayrıntılar <span class="k">takvim · son 1 yıl</span></button></div>
     ${!ac ? "" : `<div class="kart"><h2>Günlük takvim</h2><div id="as-tak">${P.tak}</div>
@@ -1980,7 +1990,21 @@ function asGecmisParca(A){
   const oz = `<div class="kart"><div class="k">Başlangıçtan beri</div><div class="asb ${sinif(A.toplam)}">${A.toplam>=0?"▲":"▼"}\u00a0${isaretli(A.toplam)}<span class="k">${yzd(A.oran)}</span></div>
     <div class="k" style="margin-top:4px">${para(A.baslangic)} → <b style="color:var(--yazi)">${para(A.ozkaynak)}</b></div>
     ${kalemCubuk([["Kapanan", O.gerceklesen||0], ["Açık", A.acik||0], ["Funding", O.funding||0], ["Komisyon", O.komisyon||0]])}</div>`;
-  return {eg: asEgri(A.egri), ust: gecmisSade(K), oz, tak: takvim(K), coin: asCoinListe(A.coin_ozet || []), kap: asKapanis(A.kapanislar || [])};
+  return {eg: asEgri(A.egri, A.gunler), ust: gecmisSade(K), oz, tak: takvim(K), coin: asCoinListe(A.coin_ozet || []), kap: asKapanis(A.kapanislar || [])};
+}
+// MADDE 938: GİRİŞ KARNESİ — bütün girişler (açıklar son fiyatla), girerkenki sinyale (madde 936) ve kaçıncı alım olduğuna göre. Hesap sunucuda (alsat_karne).
+function asKarne(N){
+  if (!N || !N.toplam) return "";
+  const T = N.toplam, az = 10;
+  if (!T.n) return `<div class="kart"><h2>Giriş karnesi</h2><div class="k">İlk girişinle birlikte dolmaya başlar.</div></div>`;
+  const y1 = v => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1).replace(".",",") + " $";
+  const sat = (ad, x, c="") => !x || !x.n ? "" : `<div class="knr ${x.n < az ? "knaz" : ""}"><span><b class="${c}">${ad}</b><small>${x.n} giriş${x.acik ? ` (${x.acik} açık)` : ""} · %${Math.round(x.kaz / x.n * 100)} kârlı${x.n < az ? " · az veri" : ""}</small></span><span><b class="${sinif(x.net)}">${isaretli(x.net)}</b><small>100 $'da ${y1(x.yz || 0)}</small></span></div>`;
+  const S = N.sinyal || {}, R = N.sira || {};
+  return `<div class="kart kn"><div class="apkh"><div><b>Giriş karnesi</b><span class="say">${T.n}</span></div><b class="${sinif(T.net)}">${isaretli(T.net)}</b></div>
+    <div class="ash">Short açarken sinyal neydi?</div>${["satici","alici","fon","yeni"].map(k=>sat(k == "yeni" ? "Yeni coin" : SNY_G[k][1], S[k], SNY_G[k][0])).join("")}${sat("%20'den az yükselmişti", S.az)}
+    ${N.bekleyen ? `<div class="k" style="padding:6px 0">${N.bekleyen} girişin sinyali hesaplanıyor…</div>` : ""}
+    <div class="ash">Kaçıncı alımdı?</div>${sat("İlk alım", R["1"])}${sat("2. ve 3. alım", R["2"])}${sat("4. ve sonrası", R["4"])}
+    <div class="k knn">Komisyon ve funding dahil. Açık girişler son fiyatla sayılır, 10 dakikada bir yenilenir.</div></div>`;
 }
 // madde 868: coin bazında sonuç — tablo yerine kart satırlar (telefonda 5 sütun sığmıyordu); en kötü / en iyi 4, gerisi dokununca
 function asCoinListe(C){
