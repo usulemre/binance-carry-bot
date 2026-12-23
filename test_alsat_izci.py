@@ -82,6 +82,20 @@ kontrol("kapanan pozisyonun kademeleri temizlenir", not any(k.endswith(":FIGHTUS
 az.ayar_guncelle(yol, {"ru": {"acik": False}}); B.clear(); F["EULUSDT"] = (1.17, -0.05); saat[0] += 60; iz.tur()
 kontrol("risk uyarıları kapalıyken sessiz", not B, B)
 
+# 9b. madde 937: çıkış haberi (başa baş + kâr kademesi), borsanın K/Z'si esas
+yol4 = yol + "4"; P4 = [{"s": "ABCUSDT", "adet": -1000.0, "giris": 1.0, "lik": 0, "kz": 5.0}]; F4 = {"ABCUSDT": (1.0, 0.0)}
+iz4 = az.Izci(yol4, lambda: F4, lambda: P4, lambda: {}, lambda m, a: B.append((m, a)), saat=lambda: saat[0])
+B.clear(); iz4.tur(); P4[0]["kz"] = -10.0; iz4.tur(); P4[0]["kz"] = 3.0; iz4.tur()
+kontrol("küçük zarardan dönüş haber vermez", not B, B)
+P4[0]["kz"] = -80.0; iz4.tur(); P4[0]["kz"] = -5.0; iz4.tur()
+kontrol("zarar sürerken başa baş demez", not B, B)
+P4[0]["kz"] = 1.0; iz4.tur(); P4[0]["kz"] = -4.0; iz4.tur(); P4[0]["kz"] = 2.0; iz4.tur()
+kontrol("zarardan girişe dönünce bir kez haber", sum("başa baş" in m and "80" in m for m, _ in B) == 1 and len(B) == 1, B)
+B.clear(); P4[0]["kz"] = 55.0; iz4.tur(); iz4.tur(); P4[0]["kz"] = 48.0; iz4.tur(); P4[0]["kz"] = 52.0; iz4.tur()
+kontrol("kâr 50 $ kademesi bir kez (sınırda gidip gelince tekrarlamaz)", sum("kârı" in m for m, _ in B) == 1 and len(B) == 1, B)
+P4[0]["kz"] = 101.0; iz4.tur(); kontrol("sonraki kademe yeniden haber", len(B) == 2, B)
+P4.clear(); iz4.tur(); kontrol("kapanan pozisyonun dip / kâr kaydı silinir", not any(k.startswith(("dip:", "kar:")) for k in az.oku(yol4)["durum"]), az.oku(yol4)["durum"])
+
 # 10. bildirim hatası turu durdurmaz
 az.ayar_guncelle(yol, {"alarmlar": [{"id": "z", "s": "EULUSDT", "f": 1.0, "yon": 1}]})
 iz3 = az.Izci(yol, lambda: F, lambda: None, lambda: {}, lambda m, a: (_ for _ in ()).throw(RuntimeError("ağ yok")), saat=lambda: saat[0])

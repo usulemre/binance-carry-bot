@@ -8,6 +8,7 @@ buradan okur. carry-islem içindeki iş parçacığı 20 sn'de bir:
   - fiyat alarmı: hedef geçilince bildirim, alarm silinir, "çalanlar"a (son 10) eklenir
   - risk (ayar açıksa, al-sat ayrı hesabı): pozisyon zararı her `kz` $, hesabın açık zararı her `hesap` $, likidasyona %`lik` /
     yarısı / beşte biri kala (ACİL), günlük funding büyüklüğün her %`fon`'u, 15 dk'da pozisyona karşı %`hiz` (30 dk'da bir)
+  - çıkış (madde 937): zarardan girişe dönünce bir kez (zarar en az 20 $ ve büyüklüğün %3'ü olmuşsa), kârda her `kar` $
 Kademe mantığı panelle aynı: ilk görülen durum sessizce taban olur; kademe yükselince uyarır; iki kademe düşünce taban iner.
 Bildirim hatası izleyiciyi durdurmaz.
 """
@@ -21,7 +22,7 @@ import threading
 import time
 
 logger = logging.getLogger("alsat_izci")
-RU_VAR = {"acik": True, "kz": 250.0, "hiz": 10.0, "hesap": 1000.0, "lik": 50.0, "fon": 3.0}
+RU_VAR = {"acik": True, "kz": 250.0, "hiz": 10.0, "hesap": 1000.0, "lik": 50.0, "fon": 3.0, "kar": 50.0}
 TUR_SN = 20
 HIZ_PENCERE_SN = 15 * 60
 HIZ_ARA_SN = 30 * 60
@@ -189,6 +190,16 @@ class Izci:
                     kz = (f - float(x["giris"])) * q; top += kz
                     if R["kz"] > 0 and self._kademe(D, "kz:" + s, int(-kz // R["kz"]) if kz < 0 else 0):
                         self._bildir(f"Al-Sat · {ad} zararı {para(kz)} ({'short' if sh else 'long'} · eşik her {R['kz']:g} $ · fiyat {fiyat_yaz(f)})"); cikti["risk"] += 1
+                    # MADDE 937: çıkış haberi borsanın kendi K/Z'siyle (demo fiyatı gerçek piyasadan sapabiliyor); yoksa hesaplanan
+                    kb = kz if x.get("kz") is None else float(x["kz"])
+                    dip = min(float(D.get("dip:" + s) or 0), kb)
+                    if kb >= 0 and dip <= -max(20.0, 0.03 * abs(q) * float(x["giris"])):
+                        D.pop("dip:" + s, None)
+                        self._bildir(f"🎯 Al-Sat · {ad} başa baş: zarardan girişine döndü (en kötü {para(dip)} · fiyat {fiyat_yaz(f)})"); cikti["risk"] += 1
+                    elif dip < 0:
+                        D["dip:" + s] = round(dip, 2)
+                    if R["kar"] > 0 and self._kademe(D, "kar:" + s, int(kb // R["kar"]) if kb > 0 else 0):
+                        self._bildir(f"🎯 Al-Sat · {ad} kârı {para(kb)} ({'short' if sh else 'long'} · eşik her {R['kar']:g} $ · fiyat {fiyat_yaz(f)})"); cikti["risk"] += 1
                     lik = float(x.get("lik") or 0)
                     if R["lik"] > 0 and lik > 0:
                         u = abs(lik / f - 1) * 100
@@ -265,5 +276,6 @@ def kapi_pozisyonlari(kapi) -> list | None:
     for p in kapi.ic.futures_position_information() or []:
         q = float(p.get("positionAmt") or 0)
         if q:
-            L.append({"s": p["symbol"], "adet": q, "giris": float(p.get("entryPrice") or 0), "lik": float(p.get("liquidationPrice") or 0)})
+            L.append({"s": p["symbol"], "adet": q, "giris": float(p.get("entryPrice") or 0), "lik": float(p.get("liquidationPrice") or 0),
+                      "kz": float(p["unRealizedProfit"]) if p.get("unRealizedProfit") not in (None, "") else None})
     return L
