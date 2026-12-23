@@ -10092,3 +10092,8 @@ HÜKÜM: 2026'da Sharpe > 1 VE toplam > 0 VE naif momentumdan iyi → ileri kağ
 **SONUÇ 887 (`arastirma_m887_kronos.py`, /tmp/m887): RED (kısmi veri, ama hüküm fiilen kesin).** Koşu 2 sa ortam sınırında durdu: 666 tahminin 448'i (2026-01-01 → 2026-08-12) tamam; yeniden başlatılmadı.
 2026-01 → 08-12: Kronos Sharpe −1,76 · toplam −%45,0 | dünkü yön −0,29 · −%14,4 | al-tut −0,71 · −%26,6. İsabet %47,5 (yazı-turanın altında), IC BTC −0,035 · ETH −0,013.
 Toplamın tüm dönemde > 0 olması için kalan 3,5 ayda ≈ +%82 gerekir; Sharpe > 1 pratikte imkânsız. Makalenin RankIC iddiası (kesitsel, maliyetsiz) BTC/ETH günlük yönde maliyetle karşılık bulmuyor. Aile: hazır tahmin modelleri (879-882 + 887) kapalı.
+
+## MADDE 888 — ARALIK ARA KONTROL (veri 2026-12-21'e kadar; /home/claude/is/hat10.sh)
+Backtest ×1,15, 1 → 21 Ara: +%2,00 (1-9 Ara −4,97 · 10-21 Ara +7,33). Demo aynı günler: −%2,05 (1-9 −5,51 · 10-21 +3,66); demo ay toplamı 23 Ara itibarıyla +%1,75.
+Gün korelasyonu 0,52, aynı yön %76; 17/18/20 Ara'da ters (bt +3,3/+2,8/−1,4, demo −0,2/−1,8/+3,3) — gün kayması değil, ayrı incelenmeli.
+7 Kas → 21 Ara: backtest −%8,28 · demo −%9,48 (fark 1,2 puan; önceki BTW farkıyla uyumlu). Sonuç: genel olarak aynı yolda.
