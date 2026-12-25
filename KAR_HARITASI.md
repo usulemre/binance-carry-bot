@@ -10120,3 +10120,9 @@ Taban: Sh 3,68 (3,19 / 4,42) · dd −15,2 · 2026 +305 · Eki→9 Ara −18,7 �
 ZS10: Sh 3,36 (3,07 / 3,82) · dd −21,3 · 2024 108 · 2026 162 · Eki→9 Ara −19,5 · Ara +0,21.
 ZS30: Sh 3,12 (2,89 / 3,49) · dd −23,1 · 2026 124 · Eki→9 Ara −21,2 · Ara −2,16. (Eşit risk nan: esit_kur bu dd'de tanımsız; Sh ve dd ölçütleri zaten düşüyor.)
 Okuma: 889'un fiyat-yalnız teşhisi (zararla kapanan short 30 g sonra ort +%2,5) motorda tersine dönüyor: (1) zarardaki short'ta funding çoğu kez negatife dönmüş — tutmak funding ÖDETİYOR; (2) tutulan ağırlık yeni, yüksek funding'li short'lardan çalınıyor (fırsat maliyeti); (3) kuyruk: dd −15 → −21/−23. Motive edici Eki-Ara'da bile kötü. Elle işlemde (funding'siz, tek coin, kullanıcının seçimi) farklı olabilir; bot için kapanır. ZS_TUT varsayılan 0 kalır.
+
+## MADDE 891 — ÖN KAYIT: POMPA SHORT'U + FUNDING FİLTRESİ (kullanıcı: "yaklaşım bul kâr için"; Al-Sat Aralık +%64,6; FIGHT dersi)
+872'nin AYNI olayları, AYNI A / B çıkışları (TP −10/stop +25/18 bar; TP −20/stop +40/42 bar), AYNI maliyet / funding / portföy. Tek yeni boyut:
+giriş barından önceki 24 sa (sinyal barı t dahil 6 bar) ODE toplamı. F+ = > 0 (long'lar ödüyor: kalabalık LONG, short funding ALIR) · F− = ≤ 0 (kalabalık SHORT, squeeze yakıtı).
+Kollar: A+ ve B+ (yalnız F+ olaylar). F− karşılaştırma için raporlanır.
+Hüküm 872 ölçütüyle (2020-07 → 2026-09; Eki-Ara 2026 ayrı): ort > 0 VE t(gün) > 2 VE 2021-26'nın ≥ 4/6 yılı > 0 VE en kötü %1 ≥ −40 VE portföy dd > −30. Geçen → ileri kâğıt izleme + elle kural önerisi.
