@@ -10126,3 +10126,11 @@ Okuma: 889'un fiyat-yalnız teşhisi (zararla kapanan short 30 g sonra ort +%2,5
 giriş barından önceki 24 sa (sinyal barı t dahil 6 bar) ODE toplamı. F+ = > 0 (long'lar ödüyor: kalabalık LONG, short funding ALIR) · F− = ≤ 0 (kalabalık SHORT, squeeze yakıtı).
 Kollar: A+ ve B+ (yalnız F+ olaylar). F− karşılaştırma için raporlanır.
 Hüküm 872 ölçütüyle (2020-07 → 2026-09; Eki-Ara 2026 ayrı): ort > 0 VE t(gün) > 2 VE 2021-26'nın ≥ 4/6 yılı > 0 VE en kötü %1 ≥ −40 VE portföy dd > −30. Geçen → ileri kâğıt izleme + elle kural önerisi.
+**SONUÇ 891 (`arastirma_m891_pompa_funding.py`): RED — funding filtresi pompa short'unu kurtarmıyor.** (veri 2026-12-21'e kadar)
+| kol | n | kazanma | ort | medyan | t | en kötü %1 | portföy Sh / dd | Eki-Ara 2026 ort |
+|---|---|---|---|---|---|---|---|---|
+| A+ (F+) | 2.111 | %67 | −0,69 | +9,80 | −1,22 | −25,6 | −0,79 / −66,4 | −0,47 |
+| A− (F−) | 1.595 | %69 | −0,88 | +8,71 | −1,74 | −29,6 | −0,86 / −60,6 | +0,98 |
+| B+ (F+) | 1.859 | %64 | −0,04 | +15,40 | −0,04 | −41,5 | −0,16 / −43,0 | +1,26 |
+| B− (F−) | 1.369 | %66 | −0,52 | +13,33 | −0,41 | −50,2 | −0,21 / −57,3 | +2,97 |
+F+ yalnız B'de kuyruğu biraz inceltiyor (%1 −50 → −41; dd −57 → −43), ortalamayı sıfıra çekiyor ama artıya değil; yıllar 3/6. Eki-Ara 2026'da tersine F− daha iyi. Pompa short'u ailesi (195/197/203/872/891) sistematik olarak kapalı; kullanıcının Al-Sat başarısı seçim + dönem (Eki-Ara alt ayısı) + elle yönetim, kurala dökülemedi.
