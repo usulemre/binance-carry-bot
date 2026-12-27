@@ -1368,7 +1368,7 @@ th{color:var(--soluk);font-weight:500}td.l,th.l{text-align:left}.tablo{overflow-
 .isl .irz{font-size:12px;font-weight:650;color:color-mix(in srgb,var(--uyari) 78%,var(--yazi));background:color-mix(in srgb,var(--uyari) 13%,transparent);border-radius:999px;padding:2px 9px}
 .isl .ifr{display:flex;align-items:baseline;gap:8px;margin-top:2px;font-variant-numeric:tabular-nums}.isl .ifr #islfiy{font-size:30px;font-weight:700;letter-spacing:-.6px}.isl .ifr .art,.isl .ifr .eks{font-weight:650;font-size:14px}
 .isl .igk{margin:0 -16px;padding:0 8px 4px;border-bottom:1px solid var(--cizgi)}.isl .igb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 8px 6px}
-.isl .igr{width:100%;min-height:220px}.isl .igr svg{display:block;width:100%;height:auto;overflow:visible}.isl .igbos{height:220px;display:grid;place-items:center;color:var(--soluk);font-size:13px}
+.isl .igr{width:100%;min-height:240px}.isl .igr svg{display:block;width:100%;height:auto;overflow:visible}.isl .igbos{height:240px;display:grid;place-items:center;color:var(--soluk);font-size:13px}
 .isl .igiz{stroke:var(--cizgi);stroke-width:1}.isl .igt{fill:var(--soluk);font-size:10px}
 .isl .igu{stroke:var(--art);stroke-width:1}.isl .igd{stroke:var(--eks);stroke-width:1}.isl .igub{fill:var(--art)}.isl .igdb{fill:var(--eks)}
 .isl .igcu{stroke:var(--art);stroke-width:2}.isl .igcd{stroke:var(--eks);stroke-width:2}.isl .igua{stop-color:var(--art)}.isl .igda{stop-color:var(--eks)}
@@ -2489,6 +2489,8 @@ function islGrafik(W, H){
       const adim = z[0] - D[D.length-2][0]; z = [z[0] + adim, z[4], z[4], z[4], z[4], z[5] + adim]; D.push(z); D.shift();
       if (Date.now() - (M.yeni||0) > 5e3){ M.yeni = Date.now(); setTimeout(()=>islMumYukle(true), 1500); } }
     if (Date.now() <= z[5]){ z[4] = f; z[2] = Math.max(z[2], f); z[3] = Math.min(z[3], f); } }
+  // madde 945: mumda bar başına en az ~8 px — dar ekranda daha az, ama okunur mum (eskisi için tam ekran); çizgi görünümü hepsini gösterir
+  if (I.gtur != "cizgi") D.splice(0, Math.max(0, D.length - Math.max(30, Math.floor((W - 66) / 8))));
   const P = I.poz && I.poz.pozisyon, T = (I.poz && I.poz.tpsl) || [], cizgi = [];
   const ekle = (v, ad, cls, kesik) => { v = +v; if (v > 0) cizgi.push({v, ad, cls, kesik}); };
   if (P && P.adet){ ekle(P.giris, "Giriş", "gir"); if (P.likidasyon > 0) ekle(P.likidasyon, "Likidasyon", "lik", true); }
@@ -2500,9 +2502,11 @@ function islGrafik(W, H){
   for (const a of ALM) if (a.s == I.s) ekle(a.f, "Alarm", "alm", true);   // madde 900
   const sag = 66, alt = 18, w = W - sag, h = H - alt, n = D.length, t0 = D[0][0], adimT = n > 1 ? (D[1][0] - D[0][0]) : 3600e3, t1 = D[n-1][0] + adimT;
   let lo = Math.min(...D.map(x=>x[3])), hi = Math.max(...D.map(x=>x[2]));
-  for (const c of cizgi) if (c.v > lo * 0.7 && c.v < hi * 1.3){ lo = Math.min(lo, c.v); hi = Math.max(hi, c.v); }   // çok uzak çizgi ekseni ezmesin
+  // madde 945: ölçeği mumlar belirler; çizgi ancak mum aralığını en çok %35 büyütüyorsa içeri alınır, uzaktaki kenarda ok + uzaklıkla yazılır
+  const mlo = lo, mhi = hi, izin = Math.max(mhi - mlo, mhi * 0.004) * 0.35;
+  for (const c of cizgi) if (c.v >= mlo - izin && c.v <= mhi + izin){ lo = Math.min(lo, c.v); hi = Math.max(hi, c.v); }
   const pad = (hi - lo) * 0.08 || hi * 0.01; lo -= pad; hi += pad;
-  const Y = v => h - (v - lo) / (hi - lo) * h, X = t => (t - t0) / (t1 - t0) * w, bw = Math.max(1, w / n * 0.66);
+  const Y = v => h - (v - lo) / (hi - lo) * h, X = t => (t - t0) / (t1 - t0) * w, bw = Math.max(1, w / n * 0.7);
   let g = "";
   for (let i = 0; i <= 4; i++){ const v = lo + (hi - lo) * i / 4, y = Y(v); g += `<line x1="0" x2="${w}" y1="${y}" y2="${y}" class="igiz"/>`; }
   const TZ = a => { const d = new Date(a), sa = `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;   // madde 874: 1 sa (5 gün) tarihle
@@ -2517,14 +2521,16 @@ function islGrafik(W, H){
   for (const tr of (I.poz && I.poz.islemler) || []){ if (tr.t < t0 || tr.t > t1 || !(tr.fiyat > 0)) continue;
     const x = X(tr.t), y = Y(tr.fiyat), al = tr.yon=="AL";
     g += `<path d="${al ? `M${x-5},${y+12} L${x+5},${y+12} L${x},${y+4} Z` : `M${x-5},${y-12} L${x+5},${y-12} L${x},${y-4} Z`}" class="${al?"igal":"igsat"}"><title>${tr.yon} ${tr.adet} @ ${piyFiyat(tr.fiyat)}</title></path>`; }
-  const et = [];
-  for (const c of cizgi){ const y = Y(c.v); if (y < -2 || y > h + 2){ et.push({y: y < 0 ? 6 : h - 6, c, disari: true}); continue; }
+  const et = [], kx = {u: 2, a: 2}, simdi_ = f > 0 ? f : D[n-1][4];
+  for (const c of cizgi){ const y = Y(c.v); if (y < -2 || y > h + 2){ const u = y < 0; et.push({y: u ? 7.5 + Math.max(-1, y / 1e4) : h - 7.5 + Math.min(1, (y - h) / 1e4), c, disari: true, u});
+      const fark = Math.abs(c.v / simdi_ - 1) * 100, yz = `${u ? "↑" : "↓"} ${c.ad} %${fark.toFixed(fark < 10 ? 1 : 0).replace(".", ",")}`, tw = yz.length * 5.8 + 10, x = u ? kx.u : kx.a; if (u) kx.u += tw + 4; else kx.a += tw + 4;
+      g += `<g class="igad ${c.cls}"><rect x="${x}" y="${u ? 0 : h - 16}" width="${tw}" height="16" rx="4"/><text x="${x + 5}" y="${u ? 12 : h - 4}">${yz}</text><title>${c.ad} ${piyFiyat(c.v)} — şimdiki fiyattan ${yz.split("%")[1]}% uzakta, grafiğin dışında</title></g>`; continue; }
     g += `<line x1="0" x2="${w}" y1="${y}" y2="${y}" class="igl ${c.cls}" ${c.kesik?'stroke-dasharray="5 4"':""}/>`; et.push({y, c});
     const tw = c.ad.length * 6 + 10; g += `<g class="igad ${c.cls}"><rect x="2" y="${y - 8}" width="${tw}" height="16" rx="4"/><text x="7" y="${y + 4}">${c.ad}</text></g>`; }
   if (f > 0){ const y = Y(f); g += `<line x1="0" x2="${w}" y1="${y}" y2="${y}" class="igl simdi" stroke-dasharray="2 3"/>`; et.push({y, c: {v: f, ad: "", cls: "simdi"}}); }
   et.sort((a,b)=>a.y-b.y); for (let i = 1; i < et.length; i++) if (et[i].y - et[i-1].y < 15) et[i].y = et[i-1].y + 15;
   for (let i = et.length - 1; i >= 0; i--){ if (et[i].y > h - 7) et[i].y = h - 7; if (i < et.length - 1 && et[i+1].y - et[i].y < 15) et[i].y = et[i+1].y - 15; }
-  for (const e of et){ const c = e.c; g += `<g class="ige ${c.cls}"><rect x="${w + 2}" y="${e.y - 7.5}" width="${sag - 3}" height="15" rx="3"/><text x="${w + 6}" y="${e.y + 4}">${e.disari ? (e.y < h/2 ? "↑" : "↓") : ""}${piyFiyat(c.v)}</text>${e.disari ? `<title>${c.ad} ${piyFiyat(c.v)} (grafik dışında)</title>` : ""}</g>`; }
+  for (const e of et){ const c = e.c; g += `<g class="ige ${c.cls}"><rect x="${w + 2}" y="${e.y - 7.5}" width="${sag - 3}" height="15" rx="3"/><text x="${w + 6}" y="${e.y + 4}">${e.disari ? (e.u ? "↑" : "↓") : ""}${piyFiyat(c.v)}</text>${e.disari ? `<title>${c.ad} ${piyFiyat(c.v)} (grafik dışında)</title>` : ""}</g>`; }
   // madde 924: gezinme — mum ortası, kapanışa yapışan nokta; balonda zaman + açılış / yüksek / düşük / kapanış + mumun değişimi;
   // imleç hizasında yatay çizgi ve o seviyenin fiyatı (sağ sütunda)
   const mz = t => I.aralik == "1d" ? gzTarih(t) : `${gzTarih(t)} ${gzSaat(t)}`;
@@ -2940,7 +2946,7 @@ function islAkisBagla(s){
   ws.onclose = () => { if (ISL_WS === ws){ ISL_WS = null; if (ISL && ISL.s == s) setTimeout(()=>{ if (ISL && ISL.s == s && !ISL_WS) islAkisBagla(s); }, 4000); } };
 }
 function islAkisKapat(){ if (ISL_WS){ const w = ISL_WS; ISL_WS = null; w.onclose = null; try { w.close(); } catch(_){} } }
-function islGrafikCiz(){ const el = $("#islgraf"); if (!el || !ISL) return; const W = Math.round(el.clientWidth || 320); el.innerHTML = islGrafik(W, 220);
+function islGrafikCiz(){ const el = $("#islgraf"); if (!el || !ISL) return; const W = Math.round(el.clientWidth || 320); el.innerHTML = islGrafik(W, 240);
   islFiyatBoya(); }
 // MADDE 836: AKIŞ — 1) ayarla (canlı tahmin)  2) ONAY ekranı: özet + PIN + BASILI TUT (yanlışlıkla dokunuşla emir gitmez). Kapat / TP-stop / sil
 // da aynı onay ekranından geçer. PIN pencere açık kaldıkça bellekte kalır (kaydedilmez). Boyut iki yolla: tutar ($) ya da RİSK ($): stop'a kadar
