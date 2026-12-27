@@ -1421,7 +1421,7 @@ th{color:var(--soluk);font-weight:500}td.l,th.l{text-align:left}.tablo{overflow-
 .dnm{margin-top:12px;padding:6px 12px;border-radius:12px;background:var(--kart2);font-size:13px}.dnm .dnh,.dnm .dnr{display:grid;grid-template-columns:62px 58px minmax(0,1fr) 54px;gap:8px;align-items:center}.dnm .dnh{font-size:11px;color:var(--soluk);padding:4px 0;margin:0}.dnr{padding:7px 0;border-top:1px solid var(--cizgi)}.dna{font-weight:600;line-height:1.2}.dnz{min-width:0}.dnb{position:relative;display:block;height:6px;border-radius:3px;background:var(--cizgi)}.dnb i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--vurgu);border:2px solid var(--kart2)}.dnu{display:flex;justify-content:space-between;font-size:11px;color:var(--soluk);margin-top:3px;gap:4px}.dns{width:54px;height:22px}
 .asg{width:100%;height:auto;display:block;margin:4px 0 6px}.asgt{font-size:11px;fill:var(--soluk)}.kart.kat{padding:0;overflow:hidden}.katb{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 16px;border:0;background:none;color:var(--yazi);font:inherit;font-size:15px;text-align:left;cursor:pointer}.katb small{font-size:12.5px;color:var(--soluk);margin-left:8px}
 .katb>i{flex:none;width:8px;height:8px;border-right:2px solid var(--soluk);border-bottom:2px solid var(--soluk);transform:rotate(45deg);margin:-4px 3px 0 0;transition:transform .18s}.katb.ac>i{transform:rotate(-135deg);margin-top:4px}.katb:focus-visible{outline:2px solid var(--vurgu);outline-offset:-2px}
-.kati{padding:0 16px 16px}.egt{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.02em}.egd{font-size:14px;margin:3px 0 8px}.asg{overflow:visible}.asg .asgt{font-variant-numeric:tabular-nums}.asg .asgr{paint-order:stroke;stroke:var(--kart);stroke-width:4px;stroke-linejoin:round}.asega{display:flex;margin:8px 0 14px}.asega button{flex:1}.egdu{border-top:1px solid var(--cizgi)}
+.kati{padding:0 16px 16px}.egt{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.02em}.egd{font-size:14px;margin:3px 0 8px}.asg{overflow:visible}.asg .asgt{font-variant-numeric:tabular-nums}.asg .asgr{paint-order:stroke;stroke:var(--kart);stroke-width:4px;stroke-linejoin:round}.asega{display:flex;margin:8px 0 14px}.asega button{flex:1}.egdu{border-top:1px solid var(--cizgi)}#asbak{container-type:inline-size;margin:0 0 12px}.asb2.kart{padding:0;margin:0;overflow:hidden}.abg{padding:20px 16px 16px}.abg1{font-size:14px;font-weight:500;color:var(--soluk)}.abg2{font-size:46px;font-weight:700;line-height:1.1;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}.abg2 span{font-size:.55em;font-weight:600;color:var(--soluk);letter-spacing:-.01em}.abg3{font-size:15px;line-height:1.4;color:var(--soluk);margin-top:6px;min-height:21px}.abg3 b{font-weight:650;font-variant-numeric:tabular-nums}.abu2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}.abm{width:300px;flex:none;text-align:right;font-size:12.5px;color:var(--soluk)}.abm svg{display:block;width:100%;height:auto;margin-bottom:6px}.abm b{font-variant-numeric:tabular-nums}.abn{font-size:12.5px;line-height:1.45;padding-bottom:6px}.ab2c{display:flex;gap:4px;height:12px;margin:20px 0 14px}.ab2c i{display:block;border-radius:6px;min-width:8px}.abqs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.abq{min-width:0;padding:4px 16px}.abq:first-child{padding-left:0}.abq+.abq{border-left:1px solid var(--cizgi)}.abq1{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--soluk)}.abq1:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--r);flex:none}.abq b{display:block;font-size:22px;font-weight:700;letter-spacing:-.015em;margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}.abq b.art{color:var(--art)}.abq b.eks{color:var(--eks)}.abq small{display:block;font-size:12px;line-height:1.35;color:var(--soluk);margin-top:3px}.abz{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--cizgi);font-size:14px}.abz small{display:block;font-size:12px;line-height:1.35;color:var(--soluk);margin-top:1px}.abz:has(+:not(.abz)){border-bottom:0}.abz b{white-space:nowrap;font-variant-numeric:tabular-nums}@container (max-width:560px){.abg{padding:18px 16px 16px}.abg2{font-size:38px}.abm{display:none}.abq{padding:2px 10px}.abq1{font-size:12px;gap:5px;white-space:nowrap}.abq b{font-size:16px;margin-top:4px}.abq small{display:none}}/*abson*/
 .aseka{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}.aseka span{display:block;font-size:12px;color:var(--soluk)}.aseka b{font-size:14px;font-variant-numeric:tabular-nums}
 .knh,.knr{display:grid;grid-template-columns:minmax(0,1fr) 40px 64px;gap:0 10px;align-items:center}.knh{font-size:12px;color:var(--soluk);padding:0 0 6px}.knr+.knh{margin-top:18px}.knh span:nth-child(n+2){text-align:right}.knr{padding:9px 0;border-top:1px solid var(--cizgi);font-size:14px}.knr small{font-size:12px;color:var(--soluk);margin-left:6px;white-space:nowrap}.knr>b,.kny{text-align:right;font-variant-numeric:tabular-nums}
 .knb{grid-row:2;grid-column:1/-1;height:3px;border-radius:2px;background:var(--kart2);margin-top:7px;overflow:hidden}.knb i{display:block;height:100%;border-radius:2px;background:var(--vurgu)}.knaz{opacity:.6}.knn{font-size:12px;line-height:1.4;margin-top:12px}
@@ -2184,6 +2184,23 @@ function asCanliBoya(){   // canliBoya her saniye: Pozisyonlarım satırları + 
 }
 // MADDE 860: Al-Sat bakiye özeti — toplam bakiye (özkaynak), pozisyonlara bağlı teminat (+ toplam pozisyon büyüklüğü), boşta bakiye.
 // Açık K/Z işaret fiyatı akışıyla canlı: özkaynak ve boşta bakiye canlı K/Z farkı kadar kayar (Binance'te kullanılabilir bakiye de açık K/Z'yi içerir).
+// madde 947: bugünkü sonuç = şimdiki bakiye − önceki günün kapanışı (Geçmiş ile aynı gün: 03:00). Geçmiş verisi 5 dk'da bir tazelenir.
+function asBugun(oz){
+  const bg = new Date().toISOString().slice(0,10), yas = Date.now() - ((AS_GEC||{})._t||0), G = (AS_GEC && !AS_GEC.hata && AS_GEC.gunler) || [], s = G[G.length-1];
+  if (yas > 3e5 || (yas > 6e4 && (!s || s.t != bg))) asGecmisYukle();
+  if (!s) return null;
+  const once = s.t != bg ? s.oz : G.length > 1 ? G[G.length-2].oz : AS_GEC.baslangic;
+  return once != null ? {usd: oz - once, oran: once > 0 ? (oz - once) / once : null} : null;
+}
+function asMini(oz){   // son 7 günün ince bakiye çizgisi (yalnız geniş kartta görünür)
+  const A = AS_GEC; if (!A || A.hata || !A.egri || A.egri.length < 3) return "";
+  const E = [...egriKes(A.egri, A.gunler, "hafta").slice(0, -1), [Date.now(), oz]]; if (E.length < 3) return "";
+  const D = seyrelt(E, 70), W = 300, H = 64, V = D.map(x=>x[1]), mn = Math.min(...V), mx = Math.max(...V), t0 = D[0][0], t1 = D[D.length-1][0], fk = oz - E[0][1], r = fk >= 0 ? "var(--art)" : "var(--eks)";
+  const P = D.map(x=>[2 + (x[0] - t0) / Math.max(1, t1 - t0) * (W - 8), 5 + (mx - x[1]) / (mx - mn || 1) * (H - 12)]), yol = yumusak(P), [x, y] = P[P.length-1];
+  return `<div class="abm"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Son 7 gün bakiye: ${isaretli(fk)}"><defs><linearGradient id="abmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${r}" stop-opacity=".25"/><stop offset="1" style="stop-color:${r}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${yol}L${x.toFixed(1)} ${H}L2 ${H}Z" fill="url(#abmg)"/><path d="${yol}" fill="none" style="stroke:${r}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" style="fill:${r}"/></svg>
+    <div>son 7 gün <b class="${sinif(fk)}">${isaretli(fk)}</b></div></div>`;
+}
 function asBakiye(E, P){   // madde 861: görsel — halka (pozisyonlarda / boşta) + büyük bakiye + açıklamalı satırlar
   const H = E && E.hesap; if (!H || H.ozkaynak == null) return "";
   const fark = P.reduce((a,x)=>a + x.kz, 0) - (E.pozisyonlar||[]).reduce((a,x)=>a + x.kz, 0);
@@ -2197,25 +2214,30 @@ function asBakiye(E, P){   // madde 861: görsel — halka (pozisyonlarda / boş
   const bos = H.bosta != null ? Math.max(0, H.bosta + fark - farkIzo) : Math.max(0, oz - tem);
   const izoKz = izoAyr ? oz - bos - tem : 0;
   const pay = tem + bos > 0 ? tem / (tem + bos) : 0, yz = v => "%" + Math.round(v * 100);
-  const R = 42, C = 2 * Math.PI * R, d = pay * C, kal = oz > 0 && H.buyukluk ? H.buyukluk / oz : null;
-  const renkT = pay > 0.8 ? "var(--eks)" : pay > 0.6 ? "var(--uyari)" : "var(--vurgu)";
-  const halka = `<svg viewBox="0 0 100 100" class="abh" role="img" aria-label="Bakiyenin ${yz(pay)} pozisyonlarda">
-    <circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--art)" stroke-opacity=".85" stroke-width="11"/>
-    ${pay > 0 ? `<circle cx="50" cy="50" r="${R}" fill="none" stroke="${renkT}" stroke-width="11" stroke-dasharray="${d.toFixed(2)} ${(C - d).toFixed(2)}" transform="rotate(-90 50 50)" stroke-linecap="${pay < 0.995 ? "butt" : "round"}"/>` : ""}
-    <text x="50" y="49" text-anchor="middle" class="abh1">${yz(pay)}</text><text x="50" y="64" text-anchor="middle" class="abh2">kullanımda</text></svg>`;
-  const satir = (renk, ad, v, alt) => `<div class="abs"><i style="background:${renk}"></i><span>${ad}<small>${alt}</small></span><b>${para(v)}</b></div>`;
-  return `<div class="asbak kart" id="asbak">${halka}<div class="abk">
-      <div class="abu">Toplam bakiye</div><div class="abt">${para(oz)}</div>
-      <div class="abkz ${sinif(acik)}">${acik>=0?"▲":"▼"}\u00a0${isaretli(acik)} <span>açık K/Z${H.cuzdan != null ? ` · cüzdan ${para(H.cuzdan)}` : ""}</span></div>
-    </div><div class="abr">
-      ${satir(renkT, "Pozisyonlarda", tem, yz(pay) + (izoAyr ? ` · çapraz ${para(H.capraz_teminat||0)} + izole ${para(H.izole_cuzdan)}` : " · teminat"))}
-      ${satir("var(--art)", "Boşta", bos, yz(1 - pay) + " · yeni işleme hazır" + (izoAyr ? " · çapraz K/Z dahil" : ""))}
-      ${izoAyr ? satir(izoKz >= 0 ? "var(--art)" : "var(--eks)", "İzole açık K/Z", izoKz, "kapanınca boştaya geçer") : ""}
-      ${izoAyr ? `<div class="abs abtop"><i></i><span>Toplam<small>boşta + teminat${izoAyr ? " + izole K/Z" : ""}</small></span><b>${para(bos + tem + izoKz)}</b></div>` : ""}
-    </div>
-    ${asDenge(P)}
-    ${asFunding(P)}
-    <div class="abc">${H.buyukluk ? `<span>büyüklük ${para(H.buyukluk)}</span>` : ""}${kal != null ? `<span>kaldıraç ${kal.toFixed(2).replace(".",",")}x</span>` : ""}</div></div>`;
+  // madde 947: sade dil — toplam = kullanabileceğin para + işlemlere ayrılan para ± açık işlemlerin kâr / zararı; terimler kapalı "Ayrıntılar"da
+  const kal = oz > 0 && H.buyukluk ? H.buyukluk / oz : null, n = (P||[]).length, renkT = pay > 0.8 ? "var(--eks)" : pay > 0.6 ? "var(--uyari)" : "var(--vurgu)";
+  const yz1 = o => "%" + Math.abs(o * 100).toFixed(Math.abs(o) < 0.1 ? 1 : 0).replace(".", ",");
+  const kz = izoAyr ? izoKz : acik, ac = KAT.has("asbd"), capVar = izoAyr && (H.capraz_teminat||0) > 0, kzR = kz >= 0 ? "var(--art)" : "var(--eks)";
+  const kutu = (renk, ad, v, alt, isr) => `<div class="abq" style="--r:${renk}"><span class="abq1">${ad}</span><b class="${isr ? sinif(v) : ""}">${isr ? isaretli(v) : para(v)}</b><small>${alt}</small></div>`;
+  const det = (ad, v, alt) => `<div class="abz"><span>${ad}<small>${alt}</small></span><b>${v}</b></div>`;
+  const B = asBugun(oz), [tam, kus] = para(oz).replace(/\s*\$$/, "").split(",");
+  return `<div id="asbak"><div class="kart asb2"><div class="abg"><div class="abu2"><div>
+      <div class="abg1">Toplam bakiye</div><div class="abg2">${tam}<span>${kus ? "," + kus : ""} $</span></div>
+      <div class="abg3">${B ? `<b class="${sinif(B.usd)}">${B.usd >= 0 ? "▲" : "▼"} ${isaretli(B.usd)}${B.oran != null ? ` (${yz1(B.oran)})` : ""}</b> bugün` : AS_GEC && AS_GEC.hata ? "" : "bugünkü sonuç yükleniyor…"}</div>
+      </div>${asMini(oz)}</div>
+      <div class="ab2c" role="img" aria-label="Paranın ${yz(1 - pay)} kadarı boşta, ${yz(pay)} kadarı işlemlerde">${pay < 0.995 ? `<i style="flex:${(1 - pay).toFixed(4)};background:var(--art)"></i>` : ""}${pay > 0.005 ? `<i style="flex:${pay.toFixed(4)};background:${renkT}"></i>` : ""}</div>
+      <div class="abqs">
+        ${kutu("var(--art)", "Boşta", bos, "yeni işlem için kullanabilirsin" + (capVar || (!izoAyr && n) ? ", açık kâr / zarar dahil" : ""))}
+        ${n || tem > 0 ? kutu(renkT, "İşlemlerde", tem, `${n} açık işlemin güvencesi`) : ""}
+        ${n && izoAyr ? kutu(kzR, kz >= 0 ? "Şu anki kâr" : "Şu anki zarar", kz, "kapatana kadar değişir", true) : ""}
+      </div></div>
+    ${!n ? "" : `<div class="egdu">${katBas("asbd", "Ayrıntılar", ac ? "" : "cüzdan · büyüklük · funding")}${!ac ? "" : `<div class="kati">
+      <div class="k abn">Toplam bakiye, bütün işlemlerini şimdi kapatsan elinde kalacak para (kapatma komisyonu hariç). Bugün, 03:00'ten beri.</div>
+      ${H.cuzdan != null ? det("Cüzdan", para(H.cuzdan), "açık işlemlerin kâr / zararı katılmadan önceki para") : ""}
+      ${H.buyukluk ? det("İşlemlerin toplam büyüklüğü", para(H.buyukluk), "açık işlemlerinin piyasa değeri; ayırdığın paradan büyük olabilir") : ""}
+      ${kal != null ? det("Kaldıraç", kal.toFixed(2).replace(".",",") + " kat", "büyüklük ÷ toplam bakiye; yükseldikçe risk artar") : ""}
+      ${capVar ? det("Çapraz teminat", para(H.capraz_teminat), "zararı bütün boş bakiyeden karşılanan işlemler") + det("İzole teminat", para(H.izole_cuzdan), "zararı yalnız kendi teminatıyla sınırlı işlemler") : ""}
+      ${asDenge(P)}${asFunding(P)}</div>`}</div>`}</div></div>`;
 }
 // MADDE 896: Al-Sat sıradaki funding — işaret akışındaki oran (r) ve ödeme zamanı (T); en yakın ödeme anındaki coinlerin toplamı
 // (+ alırsın / − ödersin = −adet × işaret × oran) ve 24 saatlik tahmin (her coin kendi ödeme sıklığıyla, oran sabit varsayılır).
