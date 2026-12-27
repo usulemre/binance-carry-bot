@@ -1300,6 +1300,9 @@ th{color:var(--soluk);font-weight:500}td.l,th.l{text-align:left}.tablo{overflow-
 .pk2 .pkd.art{color:#fff!important;background:#0a7d45}.pk2 .pkd.eks{color:#fff!important;background:#c42b20}
 .pky{width:36px;height:40px;border:0;background:none;color:var(--soluk);font-size:19px;cursor:pointer;padding:0}.pky.on{color:#f5a524}
 .pkdaha{width:100%;margin-top:8px;height:42px;border-radius:12px;border:1px dashed var(--cizgi);background:none;color:var(--vurgu);font:inherit;font-weight:600;cursor:pointer}
+.pk2 .pkseg{margin-top:12px}.pk2 .gdon.pkseg button{flex:1 1 auto;padding:0 6px}@media (max-width:360px){.pk2 .gdon.pkseg button{padding:0 2px;font-size:12px}}.pksz .katb{padding:0 2px;min-height:48px;font-size:14px}.pkszi{padding:0 0 12px}.pkszi .pkdon button{font-size:12.5px}.pksh{font-size:12.5px;color:var(--soluk);line-height:1.4;margin:12px 2px 6px}
+.pk2 .pkl{gap:0}.pk2 .pkr{background:none;border-radius:0;border-top:1px solid var(--cizgi);padding:10px 0 10px 2px;min-height:60px}.pk2 .pkd,.pk2 .pkd.art,.pk2 .pkd.eks{background:none;min-width:0;padding:4px 6px;border-radius:8px;font-size:15px;transition:background .5s}.pk2 .pkd.art{color:var(--art)!important}.pk2 .pkd.eks{color:var(--eks)!important}
+.pk2 .pkd.fy{box-shadow:none;background:color-mix(in srgb,var(--art) 16%,transparent)!important}.pk2 .pkd.fa{box-shadow:none;background:color-mix(in srgb,var(--eks) 16%,transparent)!important}.pk2 .pksn{display:inline;margin:0}
 .pkbos{padding:22px 14px;text-align:center;border-radius:12px;background:var(--kart2);color:var(--soluk);font-size:13.5px;line-height:1.5}
 .pknot{margin-top:12px;font-size:11.5px;color:var(--soluk);line-height:1.5}
 @media (max-width:380px){.pkhac>span{display:none}.pkdon button{min-width:32px;padding:0 6px}}
@@ -1426,7 +1429,7 @@ th{color:var(--soluk);font-weight:500}td.l,th.l{text-align:left}.tablo{overflow-
 .knh,.knr{display:grid;grid-template-columns:minmax(0,1fr) 40px 64px;gap:0 10px;align-items:center}.knh{font-size:12px;color:var(--soluk);padding:0 0 6px}.knr+.knh{margin-top:18px}.knh span:nth-child(n+2){text-align:right}.knr{padding:9px 0;border-top:1px solid var(--cizgi);font-size:14px}.knr small{font-size:12px;color:var(--soluk);margin-left:6px;white-space:nowrap}.knr>b,.kny{text-align:right;font-variant-numeric:tabular-nums}
 .knb{grid-row:2;grid-column:1/-1;height:3px;border-radius:2px;background:var(--kart2);margin-top:7px;overflow:hidden}.knb i{display:block;height:100%;border-radius:2px;background:var(--vurgu)}.knaz{opacity:.6}.knn{font-size:12px;line-height:1.4;margin-top:12px}
 .isn{border:1px solid var(--cizgi);border-radius:12px;margin-top:10px;font-size:14px;overflow:hidden}.isn .katb{min-height:44px;padding:0 12px;font-size:14px}.isn>.k{display:block;font-size:12.5px;line-height:1.4;padding:0 12px 11px}
-.pksn{display:block;font-size:12px;font-weight:600;line-height:1.35;margin-top:2px}.sny{color:var(--art)}.snu{color:var(--uyari)}.snk{color:var(--eks)}.isn{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}.isn b{display:block}.isn .k{font-size:12.5px;line-height:1.4;display:block;margin-top:2px}
+.pksn{display:block;font-size:12px;font-weight:600;line-height:1.35;margin-top:2px}.sny{color:var(--art)}.snu{color:var(--uyari)}.snk{color:var(--eks)}
 .asoz{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.asb{font-size:20px;font-weight:700;margin-top:2px}.asb .k{font-size:12px;font-weight:500}
 .elp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--kart2);font-size:13.5px}.elh{font-weight:700;margin-bottom:6px}.elr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;line-height:1.4}.elr .r{text-align:right}.eld{margin-top:8px}.eld summary{cursor:pointer;color:var(--soluk);font-size:13px;padding:4px 0}
 .elk{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:13.5px;line-height:1.5;background:color-mix(in srgb,var(--vurgu) 12%,transparent)}.elk li{margin:3px 0}.elkb{margin-top:10px;width:100%;min-height:44px;border:0;border-radius:10px;font:inherit;font-weight:600;background:var(--vurgu);color:var(--bg);cursor:pointer}
@@ -1800,7 +1803,8 @@ function sinyal(o){   // null = veri yok ya da %20'den az yükselmiş
   if (v.fon <= -0.01) return {k: "fon", ek: `Short son 24 saatte %${(-v.fon*100).toFixed(1).replace(".",",")} ödedi`};
   return {k: v.alici >= 0.5 ? "alici" : "satici", ek: `Son 3 saatte alışlar %${(v.alici*100).toFixed(1).replace(".",",")}`};
 }
-function sinyalSatir(o){ const g = sinyal(o); return g ? `<span class="pksn ${SNY_G[g.k][0]}">${SNY_G[g.k][1]}</span>` : ""; }
+const SNY_K = {yeni: "yeni coin", fon: "funding pahalı", alici: "alıcı baskın", satici: "satıcı baskın"};   // madde 941: listede kısa ad (tek satıra sığsın)
+function sinyalSatir(o){ const g = sinyal(o); return g ? `<span class="pksn nw ${SNY_G[g.k][0]}">${SNY_K[g.k]}</span>` : ""; }
 function sinyalKutu(s){
   const o = PIY[s]; if (!sinyalUygun(o)) return ""; if (!SNY[s] || Date.now() - SNY[s].t > SNY_MS) sinyalYukle(s).then(()=>{ const e = $("#islsny"); if (e && ISL && ISL.s == s) e.innerHTML = sinyalKutu(s); });
   const g = sinyal(o); if (!g) return ""; const [c, ad, kaz, ort] = SNY_G[g.k];
@@ -1818,11 +1822,13 @@ function piySatir(o, R){   // madde 866: kart satır — tamamına dokun = al / 
   const benim = ((ELLE_OZ && ELLE_OZ.pozisyonlar) || []).find(x=>x.sembol == o.s);
   const fon = PIY_SEKME == "fund", ana = fon ? (o.r==null ? null : o.r*100) : o.d, anaM = ana==null ? "—" : fon ? piyYz(ana, 3) : piyYz(ana);
   const rz = (benim ? `<span class="pkz sen ${benim.adet>0?"L":"S"}" title="bu coinde ${benim.adet>0?"long":"short"} pozisyonun var">${benim.adet>0?"L":"S"}</span>` : "") + (R[o.s] && !(ISL_DURUM||{}).ayri ? `<span class="pkz">${R[o.s]}</span>` : "") + (yok ? `<span class="pkz yok" title="${ISL_DURUM.mod=="live"?"bu hesapta":"demo hesapta"} işlem görmüyor">yok</span>` : "");
-  const alt = `<span class="nw">${piyFiyat(o.f)}</span> <i>·</i> <span class="nw">${piyHac(o.q)}$</span>` + (fon ? ` <i>·</i> <span class="nw ${sinif(o.d)}">${piyYz(o.d)}</span>` : (o.r!=null && Math.abs(o.r) >= 0.0003 ? ` <i>·</i> <span class="nw ${o.r<0?"eks":""}" title="funding (8 sa)">fon ${piyYz(o.r*100, 3)}</span>` : ""));
+  // madde 941: iki satır — ad, sonra fiyat + tek ek bilgi (Funding'de 24 sa değişim, En çok işlemde hacim, diğerlerinde sinyal ya da pahalı funding)
+  const sn = sinyalSatir(o), ek = fon ? `<span class="nw ${sinif(o.d)}">${piyYz(o.d)}</span>` : PIY_SEKME == "hac" && !PIY_ARA ? `<span class="nw">${piyHac(o.q)}$</span>` : sn || (o.r!=null && Math.abs(o.r) >= 0.001 ? `<span class="nw ${o.r<0?"eks":""}" title="funding oranı">fon ${piyYz(o.r*100, 2)}</span>` : "");
+  const alt = `<span class="nw">${piyFiyat(o.f)}</span>${ek ? ` <i>·</i> ${ek}` : ""}`;
   const ac = isl ? `islAc('${o.s}')` : `window.open('https://www.binance.com/tr/futures/${o.s}','_blank','noopener')`;
   return `<div class="pkr ${yok?"pyok":""}" role="button" tabindex="0" onclick="${ac}" onkeydown="if(event.key=='Enter')${ac}" aria-label="${ad} ${isl?"al / sat":"Binance'te aç"}">
     ${coinIkon(ad)}
-    <span class="pkm"><span class="pkt"><b>${ea(ad)}</b>${rz}</span><span class="pks">${alt}</span>${sinyalSatir(o)}</span>
+    <span class="pkm"><span class="pkt"><b>${ea(ad)}</b>${rz}</span><span class="pks">${alt}</span></span>
     <span class="pkd ${ana==null?"":ana>0?"art":ana<0?"eks":""} ${fl>0?"fy":fl<0?"fa":""}">${anaM}</span>
     <button class="pky ${yd?"on":""}" onclick="event.stopPropagation();piyIzle('${o.s}')" aria-pressed="${yd}" aria-label="${ad} ${yd?"izleme listesinden çıkar":"izleme listesine ekle"}">${yd?"★":"☆"}</button></div>`;
 }
@@ -1839,25 +1845,28 @@ function piyListe(k){   // madde 866: tek liste — seçili sekme (yükselen / d
   else if (PIY_SEKME == "fund"){ L = H.filter(o=>o.r!=null && o.r!=0).sort((a,b)=>Math.abs(b.r)-Math.abs(a.r)); bas = "Funding en uç olanlar · artı: short'a ödenir, eksi: long'a"; m = "Bu süzgeçte coin yok."; }
   else { L = H.filter(o=>o.d>0).sort((a,b)=>b.d-a.d); bas = `${PIY_DBAS[PIY_DONEM]} en çok yükselenler`; m = "Bu süzgeçte yükselen coin yok."; }
   const n = L.length, G = L.slice(0, PIY_N), yuk = piyYukNot(); sinyalListe(G);
-  return `<div class="pkb"><span>${bas}</span>${yuk ? `<span>${yuk}</span>` : ""}</div>
+  return `${PIY_ARA || yuk ? `<div class="pkb"><span>${PIY_ARA ? bas : ""}</span>${yuk ? `<span>${yuk}</span>` : ""}</div>` : ""}
     <div class="pkl">${n ? G.map(o=>piySatir(o, R)).join("") : bos(m + (PIY_SEKME!="izle" && !PIY_ARA && PIY_HACIM > 1e6 ? " Hacim sınırını düşürmeyi dene." : ""))}</div>
     ${n > G.length ? `<button class="pkdaha" onclick="PIY_N+=25;piyasaBoya(true)">Daha fazla göster (${n - G.length})</button>` : ""}`;
 }
 function piyYukNot(){ return PIY_DONEM != 1 && PIY_GYUK.calis ? `${PIY_DONEM ? "geçmiş" : "gün açılışı"} yükleniyor ${PIY_GYUK.bit}/${PIY_GYUK.bek}` : ""; }
 function piyasaSayfa(k){   // madde 866: sade — arama, tek sekme satırı, tek ayar satırı, tek liste
-  const SK = [["yuk","Yükselenler"],["dus","Düşenler"],["hac","En çok işlem"],["fund","Funding"],["izle",`★ İzlediklerim${PIY_IZLE.size ? ` ${PIY_IZLE.size}` : ""}`]];
-  const donemli = PIY_SEKME=="yuk" || PIY_SEKME=="dus" || PIY_SEKME=="izle";
-  const D = ISL_DURUM;
+  const SK = [["yuk","Yükselen"],["dus","Düşen"],["hac","İşlem"],["fund","Funding"],["izle","★"]];
+  const donemli = PIY_SEKME=="yuk" || PIY_SEKME=="dus" || PIY_SEKME=="izle", hacimli = PIY_SEKME != "izle";
+  const D = ISL_DURUM, DA = {0:"Bugün",1:"24 saat",3:"3 gün",7:"1 hafta",30:"1 ay"}, HA = [[1e6,"1 M$"],[10e6,"10 M$"],[50e6,"50 M$"],[200e6,"200 M$"]];
+  const ha = !hacimli ? "" : `hacim ${(HA.find(h=>h[0] == PIY_HACIM) || [0, piyHac(PIY_HACIM) + "$"])[1]} üstü`;
   return `<div class="kart pyk pk2">
     <div class="pkara"><span aria-hidden="true">⌕</span><input id="piyara" type="search" aria-label="Coin ara" placeholder="Coin ara" autocomplete="off" autocapitalize="characters" value="${PIY_ARA}" oninput="piyAra(this.value);piySekmeGoster()">
       <span class="k" id="piyd" role="status"></span></div>
     <div id="piysk" ${PIY_ARA ? "hidden" : ""}>
-    <div class="pksek" role="tablist">${SK.map(([v,ad])=>`<button role="tab" aria-selected="${PIY_SEKME==v}" class="${PIY_SEKME==v?"on":""}" onclick="piySekme('${v}')">${ad}</button>`).join("")}</div>
-    <div class="pkay">${donemli ? `<div class="pkdon">${[0,1,3,7,30].map(d=>`<button class="${PIY_DONEM==d?"on":""}" onclick="piyDonem(${d})" title="${PIY_DBAS[d]}">${{0:"Bugün",1:"24s",3:"3g",7:"1h",30:"1a"}[d]}</button>`).join("")}</div>` : `<span></span>`}
-      ${PIY_SEKME!="izle" ? `<label class="pkhac"><span>hacim ≥</span><select onchange="piyHacim(+this.value)" aria-label="en düşük 24 sa hacim">${[[1e6,"1 M$"],[10e6,"10 M$"],[50e6,"50 M$"],[200e6,"200 M$"]].map(([v,a])=>`<option value="${v}" ${PIY_HACIM==v?"selected":""}>${a}</option>`).join("")}</select></label>` : ""}</div>
+    <div class="gdon pkseg" role="tablist">${SK.map(([v,a])=>`<button role="tab" aria-selected="${PIY_SEKME==v}" ${v=="izle" ? 'aria-label="İzlediklerim"' : ""} class="${PIY_SEKME==v?"on":""}" onclick="piySekme('${v}')">${a}</button>`).join("")}</div>
+    <div class="pksz">${katBas("piysz", donemli ? DA[PIY_DONEM] : "24 saat", ha)}
+      ${!KAT.has("piysz") ? "" : `<div class="pkszi">${donemli ? `<div class="pkdon">${[0,1,3,7,30].map(d=>`<button class="${PIY_DONEM==d?"on":""}" onclick="piyDonem(${d})" title="${PIY_DBAS[d]}">${DA[d]}</button>`).join("")}</div>` : ""}
+      ${hacimli ? `<div class="pksh">En az 24 saatlik hacim</div><div class="pkdon">${HA.map(([v,a])=>`<button class="${PIY_HACIM==v?"on":""}" onclick="piyHacim(${v})">${a}</button>`).join("")}</div>` : ""}
+      ${PIY_SEKME == "fund" ? `<div class="pksh">Artı: short'a ödenir · eksi: long'a</div>` : ""}
+      <div class="pksh">Gerçek Binance fiyatları. ${D && D.acik ? `Coine dokun → al / sat (${D.mod=="live"?"canlı":"demo"} hesap).` : "Coine dokununca Binance'te açılır."}</div></div>`}</div>
     </div>
     <div id="piyic">${piyListe(k)}</div>
-    <div class="pknot">Gerçek Binance fiyatları, canlı. ${D && D.acik ? `Coine dokun → <b>al / sat</b> (${D.mod=="live"?"canlı":"demo"} hesap).` : "Coine dokununca Binance'te açılır."} ☆ listesi bu cihazda saklanır.</div>
   </div>`;
 }
 function piySekme(v){ PIY_SEKME = v; PIY_N = 25; PIY_DEP("carry_piy_sekme", v); if (v=="fund") PIY_MOD = "fund"; else PIY_MOD = "deg"; PIY_DEP("carry_piy_mod", PIY_MOD); ciz(); piyGecmisYukle(); }
