@@ -2518,9 +2518,15 @@ function islGrafik(W, H){
       + `<path d="M${pts[0].split(",")[0]},${h} L${pts.join(" L")} L${pts[n-1].split(",")[0]},${h} Z" fill="url(#igalan)"/><polyline points="${pts.join(" ")}" class="${yuk?"igcu":"igcd"}" fill="none"/>`;
   } else for (const [t, o, hh, l, c] of D){ const x = X(t) + (w / n) / 2, yu = c >= o; const y1 = Y(Math.max(o, c)), y2 = Y(Math.min(o, c));
     g += `<line x1="${x}" x2="${x}" y1="${Y(hh)}" y2="${Y(l)}" class="${yu?"igu":"igd"}"/><rect x="${x - bw/2}" y="${y1}" width="${bw}" height="${Math.max(1, y2 - y1)}" class="${yu?"igub":"igdb"}"/>`; }
-  for (const tr of (I.poz && I.poz.islemler) || []){ if (tr.t < t0 || tr.t > t1 || !(tr.fiyat > 0)) continue;
-    const x = X(tr.t), y = Y(tr.fiyat), al = tr.yon=="AL";
-    g += `<path d="${al ? `M${x-5},${y+12} L${x+5},${y+12} L${x},${y+4} Z` : `M${x-5},${y-12} L${x+5},${y-12} L${x},${y-4} Z`}" class="${al?"igal":"igsat"}"><title>${tr.yon} ${tr.adet} @ ${piyFiyat(tr.fiyat)}</title></path>`; }
+  // madde 946: mum + yön başına TEK ok (tam ekran grafikteki gibi, madde 926) — satış mumun üstünde, alış altında; sayı / ortalama / tutar balonda
+  const IG = {};
+  for (const tr of (I.poz && I.poz.islemler) || []){ if (tr.t < t0 || tr.t >= t1 || !(tr.fiyat > 0)) continue;
+    let i = n - 1; while (i > 0 && D[i][0] > tr.t) i--;
+    const al = tr.yon=="AL", k = i + (al ? "A" : "S"), q = IG[k] = IG[k] || {i, al, n: 0, adet: 0, usd: 0, kz: 0}, ad_ = Math.abs(+tr.adet || 0); q.n++; q.adet += ad_; q.usd += ad_ * tr.fiyat; q.kz += +tr.kz || 0; }
+  const okB = Math.min(5, Math.max(3, w / n / 2 - 0.4)), okH = okB * 1.7;
+  for (const q of Object.values(IG)){ const m = D[q.i], x = X(m[0]) + (w / n) / 2, cz = I.gtur=="cizgi", y = q.al ? Math.min(h - okH, Y(cz ? m[4] : m[3]) + 4) : Math.max(okH, Y(cz ? m[4] : m[2]) - 4);
+    g += `<path d="M${(x-okB).toFixed(1)},${(q.al ? y + okH : y - okH).toFixed(1)} L${(x+okB).toFixed(1)},${(q.al ? y + okH : y - okH).toFixed(1)} L${x.toFixed(1)},${y.toFixed(1)} Z" class="${q.al?"igal":"igsat"}"/>`; }
+  const igYaz = i => ["S", "A"].map(y=>IG[i + y]).filter(Boolean).map(q=>`\n${q.al ? "▲ Alış" : "▼ Satış"}${q.n > 1 ? ` ${q.n} dolum` : ""} · ort. ${piyFiyat(q.usd / q.adet)} · ${Math.round(q.usd).toLocaleString("tr-TR")} $${Math.abs(q.kz) >= 0.005 ? ` · K/Z ${isaretli(q.kz)}` : ""}`).join("");
   const et = [], kx = {u: 2, a: 2}, simdi_ = f > 0 ? f : D[n-1][4];
   for (const c of cizgi){ const y = Y(c.v); if (y < -2 || y > h + 2){ const u = y < 0; et.push({y: u ? 7.5 + Math.max(-1, y / 1e4) : h - 7.5 + Math.min(1, (y - h) / 1e4), c, disari: true, u});
       const fark = Math.abs(c.v / simdi_ - 1) * 100, yz = `${u ? "↑" : "↓"} ${c.ad} %${fark.toFixed(fark < 10 ? 1 : 0).replace(".", ",")}`, tw = yz.length * 5.8 + 10, x = u ? kx.u : kx.a; if (u) kx.u += tw + 4; else kx.a += tw + 4;
@@ -2535,7 +2541,7 @@ function islGrafik(W, H){
   // imleç hizasında yatay çizgi ve o seviyenin fiyatı (sağ sütunda)
   const mz = t => I.aralik == "1d" ? gzTarih(t) : `${gzTarih(t)} ${gzSaat(t)}`;
   const gz = gzKayit("isl", {px: D.map(x=>X(x[0]) + (w / n) / 2), py: D.map(x=>Y(x[4])), w, alt: h, renk: "var(--yazi)",
-    lab: D.map(([t, o, hh, l, c])=>`${mz(t)}   ${c >= o ? "+" : "−"}%${Math.abs((c / o - 1) * 100).toFixed(2).replace(".", ",")}\nA ${piyFiyat(o)}  Y ${piyFiyat(hh)}  D ${piyFiyat(l)}  K ${piyFiyat(c)}`),
+    lab: D.map(([t, o, hh, l, c], i)=>`${mz(t)}   ${c >= o ? "+" : "−"}%${Math.abs((c / o - 1) * 100).toFixed(2).replace(".", ",")}\nA ${piyFiyat(o)}  Y ${piyFiyat(hh)}  D ${piyFiyat(l)}  K ${piyFiyat(c)}${igYaz(i)}`),
     fiyat: vy => piyFiyat(lo + (h - vy) / h * (hi - lo))});
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${I.s} fiyat grafiği"${gz}>${g}</svg>`;
 }
