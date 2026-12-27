@@ -1421,7 +1421,7 @@ th{color:var(--soluk);font-weight:500}td.l,th.l{text-align:left}.tablo{overflow-
 .dnm{margin-top:12px;padding:6px 12px;border-radius:12px;background:var(--kart2);font-size:13px}.dnm .dnh,.dnm .dnr{display:grid;grid-template-columns:62px 58px minmax(0,1fr) 54px;gap:8px;align-items:center}.dnm .dnh{font-size:11px;color:var(--soluk);padding:4px 0;margin:0}.dnr{padding:7px 0;border-top:1px solid var(--cizgi)}.dna{font-weight:600;line-height:1.2}.dnz{min-width:0}.dnb{position:relative;display:block;height:6px;border-radius:3px;background:var(--cizgi)}.dnb i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--vurgu);border:2px solid var(--kart2)}.dnu{display:flex;justify-content:space-between;font-size:11px;color:var(--soluk);margin-top:3px;gap:4px}.dns{width:54px;height:22px}
 .asg{width:100%;height:auto;display:block;margin:4px 0 6px}.asgt{font-size:11px;fill:var(--soluk)}.kart.kat{padding:0;overflow:hidden}.katb{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 16px;border:0;background:none;color:var(--yazi);font:inherit;font-size:15px;text-align:left;cursor:pointer}.katb small{font-size:12.5px;color:var(--soluk);margin-left:8px}
 .katb>i{flex:none;width:8px;height:8px;border-right:2px solid var(--soluk);border-bottom:2px solid var(--soluk);transform:rotate(45deg);margin:-4px 3px 0 0;transition:transform .18s}.katb.ac>i{transform:rotate(-135deg);margin-top:4px}.katb:focus-visible{outline:2px solid var(--vurgu);outline-offset:-2px}
-.kati{padding:0 16px 16px}.egt{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.02em}.egd{font-size:14px;margin:3px 0 8px}.asg .asgt{font-variant-numeric:tabular-nums}.asega{display:flex;margin:8px 0 14px}.asega button{flex:1}
+.kati{padding:0 16px 16px}.egt{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.02em}.egd{font-size:14px;margin:3px 0 8px}.asg{overflow:visible}.asg .asgt{font-variant-numeric:tabular-nums}.asg .asgr{paint-order:stroke;stroke:var(--kart);stroke-width:4px;stroke-linejoin:round}.asega{display:flex;margin:8px 0 14px}.asega button{flex:1}
 .aseka{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}.aseka span{display:block;font-size:12px;color:var(--soluk)}.aseka b{font-size:14px;font-variant-numeric:tabular-nums}
 .knh,.knr{display:grid;grid-template-columns:minmax(0,1fr) 40px 64px;gap:0 10px;align-items:center}.knh{font-size:12px;color:var(--soluk);padding:0 0 6px}.knr+.knh{margin-top:18px}.knh span:nth-child(n+2){text-align:right}.knr{padding:9px 0;border-top:1px solid var(--cizgi);font-size:14px}.knr small{font-size:12px;color:var(--soluk);margin-left:6px;white-space:nowrap}.knr>b,.kny{text-align:right;font-variant-numeric:tabular-nums}
 .knb{grid-row:2;grid-column:1/-1;height:3px;border-radius:2px;background:var(--kart2);margin-top:7px;overflow:hidden}.knb i{display:block;height:100%;border-radius:2px;background:var(--vurgu)}.knaz{opacity:.6}.knn{font-size:12px;line-height:1.4;margin-top:12px}
@@ -1934,20 +1934,22 @@ function asEgri(E, G){
   const sg = G && G.length ? G[G.length-1].t : "";
   const donAd = {gun: "bugün, 03:00'ten beri", hafta: "son 7 gün", ay: sg ? AYAD[+sg.slice(5,7)-1] : "bu ay", tum: "başlangıçtan beri"}[AS_EGA];
   E = egriKes(E, G, AS_EGA);
-  const W = Math.max(260, Math.min(920, (($("#icerik")||{}).clientWidth || 390) - 32)), H = W > 600 ? 270 : 200, ust = 14, alt = H - 26, PW = W - 42;
+  // madde 943: eğri kartın sağ kenarına kadar uzanır (sağda rakam şeridi yok); rakamlar grafiğin içinde, çizgiye daha az değen kenarda
+  const W = Math.max(260, (($("#icerik")||{}).clientWidth || 390) - 34), H = W > 600 ? 300 : 210, ust = 18, alt = H - 26, PW = W;
   const t0 = E[0][0], t1 = E[E.length-1][0], bas = E[0][1], son = E[E.length-1][1], V = E.map(x=>x[1]), mx = Math.max(...V), mn = Math.min(...V), fk = son - bas;
   // zaman eşit aralığa: son 2 gün 10 dk'lık, öncesi saatlik; uzun aralıkta hepsi saatlik (yoksa sağ uç sıkışır)
   const sa_ = t1 - t0 > 2 * 864e5 ? E.filter((x,i)=>i == 0 || i == E.length-1 || x[1] === mx || x[1] === mn || Math.floor(x[0] / 36e5) != Math.floor(E[i+1][0] / 36e5)) : E;
-  const D = seyrelt(sa_, W > 600 ? 110 : 64), pay = Math.max(mx - mn, mx * 0.004) * 0.1, lo = mn - pay, hi = mx + pay;
-  const ham_ = (hi - lo) / 3, us = 10 ** Math.floor(Math.log10(ham_)), ad = [1,2,2.5,5,10].map(k=>k*us).find(k=>k >= ham_), iz = [];
+  const D = seyrelt(sa_, Math.round(W / 4)), pay = Math.max(mx - mn, mx * 0.004) * 0.1, lo = mn - pay, hi = mx + pay;
+  const ham_ = (hi - lo) / 4, us = 10 ** Math.floor(Math.log10(ham_)), ad = [1,2,2.5,5,10].map(k=>k*us).find(k=>k >= ham_), iz = [];
   for (let v = Math.ceil(lo / ad) * ad; v <= hi; v += ad) iz.push(v);
-  const X = t => 1 + (t - t0) / Math.max(1, t1 - t0) * (PW - 9), Y = v => alt - (v - lo) / (hi - lo) * (alt - ust);
+  const X = t => 1 + (t - t0) / Math.max(1, t1 - t0) * (PW - 6), Y = v => alt - (v - lo) / (hi - lo) * (alt - ust);
   const renk = css(fk >= 0 ? "--art" : "--eks"), sy = v => v.toLocaleString("tr-TR", {maximumFractionDigits: ad < 1 ? 2 : ad < 10 ? 1 : 0});
   const gu = t => { const g = new Date(t); return `${g.getDate()} ${AYAD[g.getMonth()].slice(0,3)}`; }, sa = t => new Date(t).toLocaleTimeString("tr-TR", {hour:"2-digit", minute:"2-digit"});
   const SA = 36e5, sure = t1 - t0, et = sure < 1.5 * 864e5 ? sa : gu;   // yuvarlak saat / gün başı etiketleri (gün = 03:00)
   const adim = [SA/2, SA, 3*SA, 6*SA, 24*SA, 48*SA, 120*SA, 240*SA, 720*SA, 2160*SA].find(a=>sure / a <= 5) || sure / 4, tk = [];
   for (let t = Math.ceil(t0 / adim) * adim; t < t1; t += adim) if (X(t) < PW - 52 && (X(t) > 40 || t - t0 < 6e4)) tk.push(t);
-  const P = D.map(x=>[X(x[0]), Y(x[1])]), yol = yumusak(P), dd = enDerin(E), xs = X(t1).toFixed(1), ys = Y(son).toFixed(1);
+  const P = D.map(x=>[X(x[0]), Y(x[1])]), yol = yumusak(P), dd = enDerin(E),
+    carp = (x0, x1) => iz.filter(v=>P.some(p=>p[0] >= x0 && p[0] <= x1 && p[1] > Y(v) - 20 && p[1] < Y(v) + 2)).length, sagda = carp(PW - 52, PW) <= carp(0, 52), xs = X(t1).toFixed(1), ys = Y(son).toFixed(1);
   const gz = gzKayit("asegri", {px: P.map(p=>p[0]), py: P.map(p=>p[1]), lab: D.map((x,i)=>`${i == D.length-1 ? "şimdi" : `${gu(x[0])} ${sa(x[0])}`} · ${para(x[1])}`), renk, ust, alt, w: PW});
   return `<div class="kart kat">${bas_}<div class="kati">
     <div class="egt">${para(son)}</div><div class="egd"><b class="${sinif(fk)}">${isaretli(fk)}${bas > 0 ? ` · %${Math.abs(fk / bas * 100).toFixed(1).replace(".",",")}` : ""}</b> <span class="k">${donAd}</span></div>
@@ -1957,7 +1959,7 @@ function asEgri(E, G){
     <path d="${yol}L${xs} ${alt}L${X(t0).toFixed(1)} ${alt}Z" fill="url(#egg)"/>
     <line x1="0" x2="${PW}" y1="${Y(bas).toFixed(1)}" y2="${Y(bas).toFixed(1)}" stroke="${css("--soluk")}" stroke-opacity=".7" stroke-dasharray="2 5" stroke-linecap="round"/>
     <path d="${yol}" fill="none" stroke="${renk}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>
-    ${iz.map(v=>`<text x="${W}" y="${(Y(v)+4).toFixed(1)}" class="asgt" text-anchor="end">${sy(v)}</text>`).join("")}
+    ${iz.filter(v=>Y(v) > 14).map(v=>`<text x="${sagda ? PW - 2 : 2}" y="${(Y(v)-5).toFixed(1)}" class="asgt asgr" text-anchor="${sagda ? "end" : "start"}">${sy(v)}</text>`).join("")}
     <circle cx="${xs}" cy="${ys}" r="8" fill="${renk}" opacity=".22"/><circle cx="${xs}" cy="${ys}" r="4" fill="${renk}"/>
     ${tk.map(t=>`<text x="${X(t).toFixed(1)}" y="${H - 6}" class="asgt" text-anchor="${X(t) < 20 ? "start" : "middle"}">${et(t)}</text>`).join("")}<text x="${PW}" y="${H - 6}" class="asgt" text-anchor="end">şimdi</text></svg>
     <div class="gdon asega" role="group" aria-label="Eğri aralığı">${Object.entries(AS_EGL).map(([a,x])=>`<button class="${AS_EGA==a?"on":""}" aria-pressed="${AS_EGA==a}" onclick="asEgAralik('${a}')">${x}</button>`).join("")}</div>
