@@ -1995,10 +1995,15 @@ function asKapanis(L){
   const ac = ACIK.has("askap"), G = ac ? L : L.slice(0, 8), kaz = L.filter(x=>x.net > 0), kay = L.filter(x=>x.net <= 0);
   const ort = a => a.length ? a.reduce((t,x)=>t+x.net, 0) / a.length : null, T = L.reduce((t,x)=>t+x.net, 0);
   const iyi = L.reduce((p,x)=>x.net>p.net?x:p), kot = L.reduce((p,x)=>x.net<p.net?x:p);
-  const tarih = t => { const d = new Date(t), b = new Date(); const g = Math.round((new Date(b.toDateString()) - new Date(d.toDateString()))/864e5);
+  // madde 942: "bugün" gün listesiyle aynı — 03:00'te başlar (00:00 UTC); üstte bugünün ve dünün kapanış sayısı + net tutarı
+  const gf = t => Math.floor(Date.now()/864e5) - Math.floor(t/864e5);
+  const tarih = t => { const d = new Date(t), g = gf(t);
     return (g==0 ? "bugün" : g==1 ? "dün" : `${d.getDate()} ${AYAD[d.getMonth()].slice(0,3)}`) + " " + d.toLocaleTimeString("tr-TR", {hour:"2-digit", minute:"2-digit"}); };
+  const gunSat = (g, ad) => { const X = L.filter(x=>gf(x.t)==g), t = X.reduce((a,x)=>a+x.net, 0), k = X.filter(x=>x.net > 0).length;
+    return `<div class="elr"><span><b>${ad}</b> ${X.length ? `${X.length} işlem kapandı <span class="k">· ${k} kârlı${X.length > k ? `, ${X.length - k} zararlı` : ""}</span>` : `<span class="k">kapanan işlem yok</span>`}</span>${X.length ? `<b class="r nw ${sinif(t)}">${isaretli(t)}</b>` : ""}</div>`; };
   const sat = x => `<div class="acr"><span class="acn">${coinIkon(x.s, "kucuk")}<b>${ea(x.s)}</b></span><span class="aca">${tarih(x.t)}${x.n > 1 ? ` · ${x.n} dolum` : ""}${Math.abs(x.net - x.kz) >= 0.005 ? ` · komisyon ${isaretli(x.net - x.kz)}` : ""}</span><b class="act ${sinif(x.net)}">${isaretli(x.net)}</b>${x.not ? `<span class="acnt" role="button" tabindex="0" onclick="this.classList.toggle('acik')">📝 ${ea(x.not)}</span>` : ""}</div>`;
   return `<div class="kart acl"><div class="apkh"><div><b>Kapanan işlemler</b><span class="say">${L.length}</span></div><b class="${sinif(T)}">${isaretli(T)}</b></div>
+    <div class="elp" title="gün 03:00'te başlar">${gunSat(0, "Bugün")}${gunSat(1, "Dün")}</div>
     <div class="apko"><span class="art">${kaz.length} kârlı</span><span class="eks">${kay.length} zararlı</span><span>%${Math.round(kaz.length / L.length * 100)} isabet · son 90 gün, komisyon dahil</span></div>
     <div class="kpi"><div><span>ort. kazanç</span><b class="art">${ort(kaz)==null ? "—" : isaretli(ort(kaz))}</b></div><div><span>ort. kayıp</span><b class="eks">${ort(kay)==null ? "—" : isaretli(ort(kay))}</b></div>
       <div><span>en iyi</span><b class="${sinif(iyi.net)}">${isaretli(iyi.net)}</b><i>${ea(iyi.s)}</i></div><div><span>en kötü</span><b class="${sinif(kot.net)}">${isaretli(kot.net)}</b><i>${ea(kot.s)}</i></div></div>
