@@ -10176,3 +10176,11 @@ F7 TS trend: ilk N {2,10,20} × bakış {20,60,120,karma} = 12 · F8 BTC piyasa 
 SEÇİM: 2020-07 → 2024-12 Sharpe'ına göre ilk 3. SINAV ÖLÇÜTÜ (ön kayıt): bir deneme "BULUNDU" ⇔ örnek içi DSR ≥ 0,95 VE sınav Sharpe ≥ 0,7 VE sınav yıllık getirisi
 (20 % oynaklığa ölçeklenmiş, ölçek örnek içi oynaklıktan) > %5 VE sınavda Eki-Ara 2026 toplamı ≥ 0. Hiçbiri geçmezse sonuç "BULUNAMADI" olarak yazılır; liste GENİŞLETİLMEZ.
 Bulunsa bile: 2025-26 rejimi bu projede zaten görüldü (aile seçimi tam kör değil) → gerçek para yok, ayrı demo ≥ 3 ay.
+**SONUÇ 954 (`arastirma_m954_genis_tarama.py`; 82 deneme, örnek içi 1.645 gün): BULUNAMADI.**
+Örnek içinde bile hiçbir deneme çoklu test eşiğini geçmedi: DSR eşiği yıllık Sharpe 1,68; en iyi deneme F3 carry L7 h7 n20 Sh 1,73 → DSR 0,54 (≥ 0,95 gerekirdi).
+Aile en iyileri (örnek içi Sh): F3 carry 1,73 (medyan 0,97) · F7 trend 1,16 (BTC/ETH 120 g) · F12 trend+carry 1,06 · F10 carry+mom 0,96 · F1 mom 0,52 · F8 0,39 · F5 0,05 · F4 −0,04 ·
+F2 dönüş −0,10 · F9 −0,22 · F6 büyüklük −1,05.
+SINAV (seçilen 3, hepsi sade funding carry, σ %20 ölçekli): L7h7n20 Sh −0,88 · yıllık −38,9 · dd −67 · Eki-Ara −51 | L3h3n20 −0,68 · −25,5 · −52 · −46 | L7h3n20 −0,68 · −31,4 · −59 · −50.
+Yıllar (L7h7n20): 2021 +109 · 2023 +34 · 2024 +44 · 2025 −7 · 2026 −60 → sade carry 2025'ten beri ÇALIŞMIYOR. Motor backtest'inin 2025-26'daki +342 / +287'si (869) aynı dönemde
+sade carry'nin −7 / −60'ı ile çelişiyor: fark motorun bu veride seçilmiş katmanlarından → motor backtest'inin 2025-26 kısmı da iyimser okunmalı (868 okuması güçlendi).
+Ön kayıt gereği liste GENİŞLETİLMEDİ. Bu panelin (fiyat + hacim + funding) basit faktörlerinde 2025-26'da çalışan kenar YOK. Bot / demo DEĞİŞMEDİ.
