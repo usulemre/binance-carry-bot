@@ -10162,3 +10162,17 @@ sıkışmalarla çöküyor — en kötü coinler MYX −0,43 · BTW −0,38 · E
 Motorun short bacağı (869: 2025 +129, 2026 +204) bunu stop / tavan / filtrelerle atlatıyor → carry'nin değeri sinyalde değil RİSK KATMANINDA; korumasız short carry ayrı strateji olamaz.
 (3) K3: alt coin nakit-taşıma 2020-21'de güzel (+10 / +28), 2022'den beri her yıl eksi — funding primi baz değişimi + maliyetten küçük (816'nın BTC/ETH bulgusu altlarda da geçerli; prim kapsaması %97-100).
 Genel: üç yapısal olarak farklı mimari de 2025-26'da para kazanmıyor; "başka mimari" tek başına çözüm değil. Bot / demo DEĞİŞMEDİ.
+
+## Madde 954 ÖN KAYIT (2026-12-30 ~01:25 UTC, hiçbir koşu yapılmadan; kullanıcı: "doğru yaklaşımı veride her şeyi deneyerek bulmaya çalış, bulana kadar durma") — GENİŞ TARAMA, KİLİTLİ SINAVLI
+Tuzak açıkça yazılı: sınırsız arama her zaman örnek içi bir "kazanan" üretir (bu projenin 900 maddesinin dersi). Bu yüzden: (1) deneme listesi AŞAĞIDA SABİT, 82 deneme, sonradan eklenmez;
+(2) SEÇİM yalnız 2020-07 → 2024-12; (3) SINAV 2025-01 → 2026-12-28, yalnız seçilen 3 deneme için BİR KEZ açılır; (4) çoklu test düzeltmesi: Bailey & López de Prado deflated Sharpe
+(DSR, 82 deneme, Sharpe tahminlerinin denemeler arası varyansı, çarpıklık / basıklık). Panel ve maliyet 953 ile aynı (evren ≥ 20 M $ hacim, yaş ≥ 60 g, 5 bp × devir, funding gerçek).
+Kesitsel (CS) kitaplar: her gün long n / short n eşit ağırlık, her taraf brüt 0,5; tutuş h → h örtüşen dilim. Zaman serisi (TS) 953 K1 biçiminde.
+F1 CS momentum (long en yüksek L g getiri): L {7,14,30,60,90} × h {1,7} × n {10,20} = 20 · F2 CS kısa vade dönüş (long en düşük): L {1,3,7} × h {1,3} × n {10,20} = 12 ·
+F3 CS funding carry (long en düşük L g ort. funding): L {1,3,7} × h {1,3,7} × n {10,20} = 18 · F4 CS düşük oynaklık (long düşük σ): pencere {30,60} × n {10,20}, h 7 = 4 ·
+F5 CS hacim şoku (7 g / 60 g hacim; long düşük şok): h {1,7} × n {10,20} = 4 · F6 CS büyüklük (long yüksek 30 g hacim): n {10,20}, h 7 = 2 ·
+F7 TS trend: ilk N {2,10,20} × bakış {20,60,120,karma} = 12 · F8 BTC piyasa funding zamanlaması: evren medyan funding'in 7 g ort.'nın z puanı (pencere {90,180}), BTC pozisyonu
+= −işaret(z) (kalabalığa karşı) ya da +işaret(z) = 4 · F9 BTC+ETH kısa vade dönüş: L {1,3,7} = 3 · F10 harman ½ F3(L3,h3,n10) + ½ F1(L30,h7,n10) = 1 · F11 F3(L3,h3,n10) + F4(60,n10) yarı yarıya = 1 · F12 F7(20, karma) + F3(L3,h3,n10) yarı yarıya = 1. Toplam 82.
+SEÇİM: 2020-07 → 2024-12 Sharpe'ına göre ilk 3. SINAV ÖLÇÜTÜ (ön kayıt): bir deneme "BULUNDU" ⇔ örnek içi DSR ≥ 0,95 VE sınav Sharpe ≥ 0,7 VE sınav yıllık getirisi
+(20 % oynaklığa ölçeklenmiş, ölçek örnek içi oynaklıktan) > %5 VE sınavda Eki-Ara 2026 toplamı ≥ 0. Hiçbiri geçmezse sonuç "BULUNAMADI" olarak yazılır; liste GENİŞLETİLMEZ.
+Bulunsa bile: 2025-26 rejimi bu projede zaten görüldü (aile seçimi tam kör değil) → gerçek para yok, ayrı demo ≥ 3 ay.
