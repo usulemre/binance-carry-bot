@@ -10134,3 +10134,20 @@ Hüküm 872 ölçütüyle (2020-07 → 2026-09; Eki-Ara 2026 ayrı): ort > 0 VE 
 | B+ (F+) | 1.859 | %64 | −0,04 | +15,40 | −0,04 | −41,5 | −0,16 / −43,0 | +1,26 |
 | B− (F−) | 1.369 | %66 | −0,52 | +13,33 | −0,41 | −50,2 | −0,21 / −57,3 | +2,97 |
 F+ yalnız B'de kuyruğu biraz inceltiyor (%1 −50 → −41; dd −57 → −43), ortalamayı sıfıra çekiyor ama artıya değil; yıllar 3/6. Eki-Ara 2026'da tersine F− daha iyi. Pompa short'u ailesi (195/197/203/872/891) sistematik olarak kapalı; kullanıcının Al-Sat başarısı seçim + dönem (Eki-Ara alt ayısı) + elle yönetim, kurala dökülemedi.
+
+## Madde 953 ÖN KAYIT (2026-12-30 ~01:20 UTC, Eki-Ara 2026 verisi kurulurken, HİÇBİR sonuç görülmeden; kullanıcı: "kurmadan önce geçmişe dönük verilerle test yap yeni kitaplar yaklaşımlar dene") — ÜÇ YENİ MİMARİ, AYARSIZ
+Neden: 814 / 868 — aynı veride kural / ML / harman araması tükendi; kayıp carry'nin LONG bacağından (Eki-Ara alt ayısı). Burada kural aranmaz: üç YAPISAL olarak farklı kitap,
+ders kitabı varsayılanlarıyla, TEK tanım, parametre taraması YOK. Motor (g33) değil, bağımsız günlük panel (`arastirma_m953_yeni_mimari.py`): 4 sa mum + funding → UTC günü.
+Ortak: evren = USDT perp, son 30 g ort. günlük quote hacmi ≥ 20 M $, yaş ≥ 60 g; karar t−1 kapanışı, getiri t günü (ileri bakış yok); perp maliyeti 5 bp × |Δağırlık|; funding gerçek (long öder / short alır).
+**K1 TREND20 — çok varlıklı zaman serisi trend (686'nın genişletilmişi; 686 yalnız BTC/ETH idi):** her gün 30 g hacmine göre ilk 20 coin; sinyal s = ort(işaret(20 g), işaret(60 g), işaret(120 g) getiri);
+ağırlık w = s × (0,20 / σ60) / 20 (σ60 = 60 g yıllık oynaklık), brüt tavan 2,0. Kenar kaynağı: trend primi (CTA). Short açabilir → ayı rejiminde çalışmalı.
+**K2 KISA+KORUMA — yalnız short carry, BTC beta korumalı (869 short bacağının dolar değil BETA-korumalı, sade hali):** her gün son 3 g ort. funding'i en yüksek 10 coin (funding > 0), eşit ağırlık
+short; 3 dilim örtüşen tutuş (her dilim 3 g); BTC long = Σ(short ağırlık × 60 g beta), beta [0, 2] kırpılır; BTC kendi short listesinden çıkarılır.
+**K3 ALT NAKİT-TAŞIMA — delta-nötr (spot long + perp short) yüksek funding'li ALT coinlerde (816 yalnız BTC/ETH idi; alt hiç ölçülmedi):** spotu Binance'te o gün listeli
+(data_spot_ilk_gun ≤ t−1) coinlerden 3 g ort. funding'i yıllık > %10 olan en yüksek 10; tutulan coin sıradan ilk 20'den düşerse ya da 3 g funding ≤ 0 olursa çıkar (histerezis);
+getiri = funding − Δ(perp primi) (premiumIndex 4 sa, varsa; yoksa 0) − maliyet (spot %0,10 + perp %0,05 her yön); sermaye = spot 1 + perp teminatı 0,5 (2x) → getiri 1,5 birime bölünür.
+1000-önekli semboller (spot adı farklı) DIŞARIDA. Kenar kaynağı: perakendenin long kaldıraç talebi; fiyat yönünden bağımsız.
+Dönemler (rapor): A 2020-07 → 2024-12 · B 2025-01 → 2026-09 · C 2026-10-01 → 2026-12-29 (canlı carry'nin kaybettiği rejim; bu kitaplar bu dönem için AYARLANMADI).
+Kıyas: carry kanonik referans `referans_getiri.csv` (2022-07 → 2026-08) korelasyonu; stabil coin tabanı yıllık %5.
+**HÜKÜM (ön kayıt):** bir kitap "AYRI DEMO ADAYI" ⇔ Sharpe A ≥ 0,8 VE Sharpe B ≥ 0,8 VE C dönemi toplamı ≥ 0 VE tüm dönem maks düşüş ≥ −%30 VE yıllık getiri (A+B) > %5 (stabil taban).
+Aday olsa bile gerçek para YOK: ayrı demo hesapta ≥ 3 ay ileri izleme (870 kuralı). Sapma olursa (veri / hata) ayrı satırda yazılır, tanım değişmez.
