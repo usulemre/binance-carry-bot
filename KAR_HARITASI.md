@@ -10151,3 +10151,14 @@ Dönemler (rapor): A 2020-07 → 2024-12 · B 2025-01 → 2026-09 · C 2026-10-0
 Kıyas: carry kanonik referans `referans_getiri.csv` (2022-07 → 2026-08) korelasyonu; stabil coin tabanı yıllık %5.
 **HÜKÜM (ön kayıt):** bir kitap "AYRI DEMO ADAYI" ⇔ Sharpe A ≥ 0,8 VE Sharpe B ≥ 0,8 VE C dönemi toplamı ≥ 0 VE tüm dönem maks düşüş ≥ −%30 VE yıllık getiri (A+B) > %5 (stabil taban).
 Aday olsa bile gerçek para YOK: ayrı demo hesapta ≥ 3 ay ileri izleme (870 kuralı). Sapma olursa (veri / hata) ayrı satırda yazılır, tanım değişmez.
+**SONUÇ 953 (`arastirma_m953_yeni_mimari.py`; panel 2020-07 → 2026-12-28, 702 coin, evren medyan 117; ileri bakış testi: 2024-06-30'da kesilen veriyle ağırlık farkı 0, üç kitap): ÜÇÜ DE RED.**
+| kitap | tüm yıllık · Sh · dd | A 2020-24 yıllık · Sh | B 2025-26/09 yıllık · Sh | C Eki-Ara 2026 | carry kor. |
+|---|---|---|---|---|---|
+| K1 TREND20 | +4,7 · 0,58 · −12,6 | +5,8 · 0,69 | +3,7 · 0,51 | −2,1 (−3,0 / +1,7 / −0,7) | −0,03 |
+| K2 KISA+KORUMA | −18,6 · 0,15 · **−98,3** | +53,8 · 1,00 | −62,9 · −0,37 | **−78,7** | +0,05 |
+| K3 ALT NAKİT-TAŞIMA | +2,3 · 1,40 · −19,3 | +4,6 · 2,46 | −3,2 · −3,76 | −0,2 | +0,04 |
+Okuma: (1) K1 trend dürüst ama küçük: yıllık ~%5, stabil coin tabanı kadar; 686'daki BTC/ETH sonucu (Sh 0,99) genişletince İYİLEŞMEDİ. (2) K2: sade "en yüksek funding'i short'la" 2025-26'da
+sıkışmalarla çöküyor — en kötü coinler MYX −0,43 · BTW −0,38 · EVAA −0,34 · AKE −0,33 (canlı botu yakanlarla AYNI), en kötü gün 2025-09-12 −%34; BTC korunması da BTC düşüşünde −0,59 kaybettirdi.
+Motorun short bacağı (869: 2025 +129, 2026 +204) bunu stop / tavan / filtrelerle atlatıyor → carry'nin değeri sinyalde değil RİSK KATMANINDA; korumasız short carry ayrı strateji olamaz.
+(3) K3: alt coin nakit-taşıma 2020-21'de güzel (+10 / +28), 2022'den beri her yıl eksi — funding primi baz değişimi + maliyetten küçük (816'nın BTC/ETH bulgusu altlarda da geçerli; prim kapsaması %97-100).
+Genel: üç yapısal olarak farklı mimari de 2025-26'da para kazanmıyor; "başka mimari" tek başına çözüm değil. Bot / demo DEĞİŞMEDİ.
