@@ -10184,3 +10184,9 @@ SINAV (seçilen 3, hepsi sade funding carry, σ %20 ölçekli): L7h7n20 Sh −0,
 Yıllar (L7h7n20): 2021 +109 · 2023 +34 · 2024 +44 · 2025 −7 · 2026 −60 → sade carry 2025'ten beri ÇALIŞMIYOR. Motor backtest'inin 2025-26'daki +342 / +287'si (869) aynı dönemde
 sade carry'nin −7 / −60'ı ile çelişiyor: fark motorun bu veride seçilmiş katmanlarından → motor backtest'inin 2025-26 kısmı da iyimser okunmalı (868 okuması güçlendi).
 Ön kayıt gereği liste GENİŞLETİLMEDİ. Bu panelin (fiyat + hacim + funding) basit faktörlerinde 2025-26'da çalışan kenar YOK. Bot / demo DEĞİŞMEDİ.
+
+## Madde 955 — OCAK BAŞI KONTROLÜ (zamanlanmış görev 2027-01-02 07:07 UTC): ÇALIŞTIRILAMADI, yalnız HLP raporlandı
+Oturum kabı değişmiş: /tmp/zu, /tmp/m783s, /tmp/zemin.pkl, /home/claude/is (hat9.sh, saatlik veri) ve python-binance YOK. Veri hattı repoda değil, kabla birlikte kayboldu.
+Bu yüzden 871-tipi Aralık backtest'i, 875 (802 ileri), 870 (kağıt yollar) ve 884 (P60/P100 Aralık) YAPILAMADI; veri yeniden kurulunca (kullanıcı onayıyla) yapılacak.
+885 HLP Aralık (vaultDetails yeniden indirildi, "month" geçmişi 40 aralık): +%0,59 (yıllık ≈ %7). 953-954 (başka oturum, 30 Ara) okundu: yeni mimariler ve 82 denemelik tarama BULUNAMADI; sade carry 2025 −7 / 2026 −60 vs motor +342/+287 → motorun 2025-26'sı da iyimser olabilir (ayrı incelenmeli). Botta değişiklik yok.
+Ders: veri hattı betiği (hat*.sh) repoya alınmalı.
